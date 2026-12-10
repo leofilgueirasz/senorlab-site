@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SenorLab — Engenharia de Software & Produtos Digitais</title>
+  <meta name="description" content="Engenharia de software sob medida, aplicativos, plataformas web e automação inteligente com IA para empresas de todos os portes." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-border: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--surface-border);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--muted); background: var(--surface); }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 80px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.14), transparent 55%);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      max-width: 860px;
+      margin: 0 auto 20px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Pillars */
+    .section { padding: 80px 0; border-top: 1px solid var(--surface-border); }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .section-header h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .section-header p { color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-2px); }
+    .card-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Stack / Architecture */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .metric strong { display: block; font-size: 1.75rem; color: var(--text); margin-bottom: 4px; }
+    .metric span { color: var(--muted); font-size: 0.9rem; }
+
+    /* CTA */
+    .cta-box {
+      background: linear-gradient(135deg, #111827, #0f172a);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 18px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+    .cta-box h2 { font-size: 2rem; margin-bottom: 12px; }
+    .cta-box p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 48px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Senor<span>Lab</span></a>
+      <nav class="nav-links">
+        <a href="#solucoes">Soluções</a>
+        <a href="#arquitetura">Engenharia</a>
+        <a href="mailto:contato@senorlab.com.br" class="btn">Iniciar Projeto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Engenharia de Software &amp; Produtos Digitais</div>
+        <h1>Velocidade de startup, arquitetura de grande empresa.</h1>
+        <p>
+          Projetamos e desenvolvemos plataformas web, aplicativos mobile, sistemas sob medida e agentes autônomos de IA para empresas que precisam escalar com eficiência e segurança.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:contato@senorlab.com.br?subject=Novo%20Projeto%20-%20SenorLab" class="btn">Solicitar Proposta Técnica</a>
+          <a href="#solucoes" class="btn btn-outline">Conhecer Soluções</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Do primeiro MVP à escala corporativa</h2>
+          <p>Soluções de ponta a ponta desenhadas para negócios em crescimento e operações de alta demanda.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-tag">01 • Web &amp; Conversão</span>
+            <h3>Plataformas Web &amp; Portais</h3>
+            <p>Sites institucionais de alta performance, portais corporativos e landing pages otimizadas para SEO, velocidade e geração de receita.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">02 • Mobile &amp; SaaS</span>
+            <h3>Aplicativos &amp; Sistemas Sob Medida</h3>
+            <p>Desenvolvimento de aplicativos mobile, painéis administrativos e plataformas SaaS com arquitetura em nuvem preparada para milhares de usuários.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">03 • Automação &amp; IA</span>
+            <h3>Agentes Inteligentes &amp; APIs</h3>
+            <p>Integração de sistemas, fluxos automatizados e agentes baseados em LLMs para eliminar gargalos operacionais e reduzir custos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitetura" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Padrão técnico de engenharia</h2>
+          <p>Infraestrutura moderna, código auditável e foco total em disponibilidade e retorno sobre investimento.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <strong>Cloud-Native</strong>
+            <span>Arquitetura escalável em AWS, Google Cloud e Cloudflare</span>
+          </div>
+          <div class="metric">
+            <strong>API-First</strong>
+            <span>Integração nativa com ERPs, CRMs, pagamentos e WhatsApp</span>
+          </div>
+          <div class="metric">
+            <strong>AI-Ready</strong>
+            <span>Pipelines modernos com Python, Node.js e modelos generativos</span>
+          </div>
+          <div class="metric">
+            <strong>100% Sob Medida</strong>
+            <span>Propriedade intelectual e código entregues ao cliente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Pronto para tirar seu projeto do papel ou escalar sua operação?</h2>
+          <p>Envie os detalhes da sua demanda para nossa equipe de engenharia e receba um diagnóstico técnico objetivo.</p>
+          <a href="mailto:contato@senorlab.com.br?subject=Diagnostico%20Tecnico%20-%20SenorLab" class="btn">Falar com a Engenharia</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text);">SenorLab — Engenharia de Software &amp; Produtos Digitais</strong><br />
+        <span>CNPJ: 70.548.448/0001-20 • Rio de Janeiro, Brasil • <a href="mailto:contato@senorlab.com.br">contato@senorlab.com.br</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="#solucoes">Soluções</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="mailto:contato@senorlab.com.br">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
