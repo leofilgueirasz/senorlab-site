@@ -3,283 +3,790 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SenorLab — Engenharia de Software & Produtos Digitais</title>
-  <meta name="description" content="Engenharia de software sob medida, aplicativos, plataformas web e automação inteligente com IA para empresas de todos os portes." />
+  <title>SenorLab. | Engenharia de Software, Automação & Infraestrutura</title>
+  <meta name="description" content="Engenharia de software, agentes de IA no WhatsApp, criação de sites, implantação de CRM, redes Wi-Fi Mesh e montagem de workstations sob medida." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090d16;
-      --surface: #111827;
-      --surface-border: #1f2937;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --emerald: #10b981;
+      --bg-dark: #111318;
+      --bg-slate: #1C1F26;
+      --bg-light: #F4F5F7;
+      --gold: #E5B842;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F5F7;
+      color: #111318;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-    /* Header */
-    header {
-      border-bottom: 1px solid var(--surface-border);
-      background: rgba(9, 13, 22, 0.85);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    .brand-logo {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.04em;
     }
-    .nav {
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(17, 19, 24, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 19, 24, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 72px;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
     }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .animate-marquee:hover {
+      animation-play-state: paused;
     }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; align-items: center; font-size: 0.95rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 8px;
-      transition: background 0.2s;
+    .service-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .btn:hover { background: var(--accent-hover); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--surface-border);
-      color: var(--text);
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #111318;
+      box-shadow: 0 14px 30px -10px rgba(17, 19, 24, 0.14);
     }
-    .btn-outline:hover { border-color: var(--muted); background: var(--surface); }
-
-    /* Hero */
-    .hero {
-      padding: 96px 0 80px;
-      text-align: center;
-      background: radial-gradient(circle at top, rgba(59, 130, 246, 0.14), transparent 55%);
+    .page-fade {
+      animation: fadeIn 0.22s ease-out;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      color: #93c5fd;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 24px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      max-width: 860px;
-      margin: 0 auto 20px;
-    }
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 36px;
-    }
-    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-    /* Pillars */
-    .section { padding: 80px 0; border-top: 1px solid var(--surface-border); }
-    .section-header { text-align: center; max-width: 680px; margin: 0 auto 56px; }
-    .section-header h2 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
-    .section-header p { color: var(--muted); }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 14px;
-      padding: 32px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-2px); }
-    .card-tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: block;
-    }
-    .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
-    .card p { color: var(--muted); font-size: 0.96rem; }
-
-    /* Stack / Architecture */
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 36px;
-    }
-    .metric strong { display: block; font-size: 1.75rem; color: var(--text); margin-bottom: 4px; }
-    .metric span { color: var(--muted); font-size: 0.9rem; }
-
-    /* CTA */
-    .cta-box {
-      background: linear-gradient(135deg, #111827, #0f172a);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 18px;
-      padding: 56px 32px;
-      text-align: center;
-    }
-    .cta-box h2 { font-size: 2rem; margin-bottom: 12px; }
-    .cta-box p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--surface-border);
-      padding: 48px 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .footer-grid {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a:hover { color: var(--text); }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#111318] selection:text-white">
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="logo">Senor<span>Lab</span></a>
-      <nav class="nav-links">
-        <a href="#solucoes">Soluções</a>
-        <a href="#arquitetura">Engenharia</a>
-        <a href="mailto:contato@senorlab.com.br" class="btn">Iniciar Projeto</a>
+  <!-- CABEÇALHO INSTITUCIONAL -->
+  <header class="sticky top-0 z-40 bg-[#111318] text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex items-center justify-between">
+      <button type="button" onclick="navigateTo('home')" class="brand-logo text-2xl sm:text-3xl flex items-baseline focus:outline-none group">
+        <span class="font-extrabold text-white tracking-tight">Senor</span><span class="font-light text-zinc-300">Lab</span><span class="text-[#E5B842] font-extrabold">.</span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <button type="button" onclick="navigateTo('home')" id="nav-home" class="nav-link text-white transition-colors">Início</button>
+        <button type="button" onclick="navigateTo('solucoes')" id="nav-solucoes" class="nav-link text-zinc-400 hover:text-white transition-colors">Soluções</button>
+        <button type="button" onclick="navigateTo('segmentos')" id="nav-segmentos" class="nav-link text-zinc-400 hover:text-white transition-colors">Segmentos</button>
+        <button type="button" onclick="navigateTo('planos')" id="nav-planos" class="nav-link text-zinc-400 hover:text-white transition-colors">Planos</button>
+        <button type="button" onclick="navigateTo('proposta')" class="bg-white text-[#111318] hover:bg-zinc-200 px-4 py-2 rounded-lg font-semibold transition-colors">
+          Solicitar Proposta
+        </button>
       </nav>
+
+      <!-- Menu Mobile -->
+      <div class="flex md:hidden items-center gap-2">
+        <button type="button" onclick="navigateTo('solucoes')" class="text-xs text-zinc-300 px-2.5 py-1.5 border border-white/15 rounded-md">Soluções</button>
+        <button type="button" onclick="navigateTo('proposta')" class="text-xs bg-white text-[#111318] font-semibold px-3 py-1.5 rounded-md">Proposta</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="badge">Engenharia de Software &amp; Produtos Digitais</div>
-        <h1>Velocidade de startup, arquitetura de grande empresa.</h1>
-        <p>
-          Projetamos e desenvolvemos plataformas web, aplicativos mobile, sistemas sob medida e agentes autônomos de IA para empresas que precisam escalar com eficiência e segurança.
+  <!-- CONTEÚDO PRINCIPAL (TROCA NA MESMA ABA) -->
+  <main id="app-root" class="flex-grow"></main>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a href="https://wa.me/5521999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SenorLab.%20e%20gostaria%20de%20um%20or%C3%A7amento."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar no WhatsApp"
+     class="fixed bottom-5 right-5 z-50 bg-[#111318] hover:bg-[#1C1F26] text-white border border-white/15 shadow-xl rounded-full px-4 py-3 flex items-center gap-2.5 transition-transform hover:scale-105">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="text-xs font-semibold tracking-wide hidden sm:inline">WhatsApp Direto</span>
+  </a>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-[#111318] text-zinc-400 border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <div class="brand-logo text-2xl flex items-baseline mb-3">
+          <span class="font-extrabold text-white">Senor</span><span class="font-light text-zinc-300">Lab</span><span class="text-[#E5B842] font-extrabold">.</span>
+        </div>
+        <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+          Engenharia de software, automação comercial com inteligência artificial, presença web de alta conversão e suporte técnico lógico em redes e hardware.
         </p>
-        <div class="hero-actions">
-          <a href="mailto:contato@senorlab.com.br?subject=Novo%20Projeto%20-%20SenorLab" class="btn">Solicitar Proposta Técnica</a>
-          <a href="#solucoes" class="btn btn-outline">Conhecer Soluções</a>
-        </div>
+        <p class="text-xs text-zinc-500 mt-4">contato@senorlab.com.br · Niterói & Rio de Janeiro, RJ</p>
       </div>
-    </section>
 
-    <section id="solucoes" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Do primeiro MVP à escala corporativa</h2>
-          <p>Soluções de ponta a ponta desenhadas para negócios em crescimento e operações de alta demanda.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-tag">01 • Web &amp; Conversão</span>
-            <h3>Plataformas Web &amp; Portais</h3>
-            <p>Sites institucionais de alta performance, portais corporativos e landing pages otimizadas para SEO, velocidade e geração de receita.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">02 • Mobile &amp; SaaS</span>
-            <h3>Aplicativos &amp; Sistemas Sob Medida</h3>
-            <p>Desenvolvimento de aplicativos mobile, painéis administrativos e plataformas SaaS com arquitetura em nuvem preparada para milhares de usuários.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">03 • Automação &amp; IA</span>
-            <h3>Agentes Inteligentes &amp; APIs</h3>
-            <p>Integração de sistemas, fluxos automatizados e agentes baseados em LLMs para eliminar gargalos operacionais e reduzir custos.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="arquitetura" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Padrão técnico de engenharia</h2>
-          <p>Infraestrutura moderna, código auditável e foco total em disponibilidade e retorno sobre investimento.</p>
-        </div>
-        <div class="metrics">
-          <div class="metric">
-            <strong>Cloud-Native</strong>
-            <span>Arquitetura escalável em AWS, Google Cloud e Cloudflare</span>
-          </div>
-          <div class="metric">
-            <strong>API-First</strong>
-            <span>Integração nativa com ERPs, CRMs, pagamentos e WhatsApp</span>
-          </div>
-          <div class="metric">
-            <strong>AI-Ready</strong>
-            <span>Pipelines modernos com Python, Node.js e modelos generativos</span>
-          </div>
-          <div class="metric">
-            <strong>100% Sob Medida</strong>
-            <span>Propriedade intelectual e código entregues ao cliente</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="cta-box">
-          <h2>Pronto para tirar seu projeto do papel ou escalar sua operação?</h2>
-          <p>Envie os detalhes da sua demanda para nossa equipe de engenharia e receba um diagnóstico técnico objetivo.</p>
-          <a href="mailto:contato@senorlab.com.br?subject=Diagnostico%20Tecnico%20-%20SenorLab" class="btn">Falar com a Engenharia</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-grid">
       <div>
-        <strong style="color: var(--text);">SenorLab — Engenharia de Software &amp; Produtos Digitais</strong><br />
-        <span>CNPJ: 70.548.448/0001-20 • Rio de Janeiro, Brasil • <a href="mailto:contato@senorlab.com.br">contato@senorlab.com.br</a></span>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Navegação</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</button></li>
+          <li><button type="button" onclick="navigateTo('solucoes')" class="hover:text-white transition-colors">Soluções & Serviços</button></li>
+          <li><button type="button" onclick="navigateTo('segmentos')" class="hover:text-white transition-colors">Segmentos Atendidos</button></li>
+          <li><button type="button" onclick="navigateTo('planos')" class="hover:text-white transition-colors">Pacotes & Planos</button></li>
+        </ul>
       </div>
-      <div class="footer-links">
-        <a href="#solucoes">Soluções</a>
-        <a href="#arquitetura">Arquitetura</a>
-        <a href="mailto:contato@senorlab.com.br">Contato</a>
+
+      <div>
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Atendimento</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button type="button" onclick="navigateTo('proposta')" class="hover:text-white transition-colors">Solicitar Diagnóstico</button></li>
+          <li><a href="mailto:contato@senorlab.com.br" class="hover:text-white transition-colors">contato@senorlab.com.br</a></li>
+          <li class="text-xs text-zinc-500 pt-1">Seg a Sáb · 08h às 20h</li>
+        </ul>
       </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-zinc-500">
+      © 2026 SenorLab. Engenharia de Software & Produtos Digitais. Todos os direitos reservados.
     </div>
   </footer>
 
+  <script>
+    const SERVICES_CATALOG = [
+      {
+        id: "automacoes-ia",
+        code: "01",
+        title: "Automações & Agentes de IA",
+        shortDesc: "Atendimento inteligente 24/7 no WhatsApp, qualificação automática de leads e fluxos conectados sem trabalho manual.",
+        fullDesc: "Desenvolvemos agentes treinados com os dados da sua empresa para atender clientes no WhatsApp, tirar dúvidas, enviar catálogos, agendar horários e registrar cada conversa automaticamente.",
+        tags: ["n8n", "WhatsApp API", "Claude AI", "Webhooks"],
+        deliverables: [
+          "Atendente virtual 24/7 integrado ao WhatsApp comercial",
+          "Triagem automática de leads e encaminhamento para vendedores",
+          "Disparo de lembretes, confirmações e follow-up automático"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>`
+      },
+      {
+        id: "criacao-sites",
+        code: "02",
+        title: "Criação de Sites & Landing Pages",
+        shortDesc: "Sites institucionais e páginas de alta conversão com carregamento ultrarrápido, design limpo e foco em gerar contatos.",
+        fullDesc: "Projetamos sites modernos, responsivos para celular e otimizados para o Google, com arquitetura limpa, botões diretos de conversão e hospedagem de alta velocidade.",
+        tags: ["HTML5 / Tailwind", "Cloudflare", "SEO Técnico", "Mobile First"],
+        deliverables: [
+          "Design exclusivo alinhado à identidade visual da empresa",
+          "Carregamento rápido com certificado SSL e proteção CDN",
+          "Integração direta com WhatsApp, formulários e Google Analytics"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>`
+      },
+      {
+        id: "vendas-crm",
+        code: "03",
+        title: "Vendas & Implantação de CRM",
+        shortDesc: "Organize seu funil comercial do primeiro contato ao fechamento, eliminando planilhas perdidas e leads esquecidos.",
+        fullDesc: "Implantamos e configuramos sistemas de CRM completos para sua equipe visualizar cada oportunidade em tempo real, com histórico de atendimento e alertas de retorno.",
+        tags: ["Chatwoot", "Pipedrive", "Funil Kanban", "Omnichannel"],
+        deliverables: [
+          "Estruturação das etapas do funil de vendas sob medida",
+          "Entrada automática de leads vindos do site, Instagram e WhatsApp",
+          "Treinamento prático da equipe comercial para uso diário"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`
+      },
+      {
+        id: "sistemas-web",
+        code: "04",
+        title: "Sistemas Web & SaaS Sob Medida",
+        shortDesc: "Painéis administrativos, portais de clientes, agendamentos e plataformas web construídas especificamente para sua regra de negócio.",
+        fullDesc: "Quando ferramentas prontas não atendem sua operação, desenvolvemos sistemas web sob medida com banco de dados seguro, controle de usuários e relatórios gerenciais.",
+        tags: ["Python", "APIs REST", "PostgreSQL", "Dashboards"],
+        deliverables: [
+          "Arquitetura limpa com painel administrativo intuitivo",
+          "Controle de permissões, logs e relatórios exportáveis",
+          "Hospedagem escalável e manutenção evolutiva"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>`
+      },
+      {
+        id: "integracoes-apis",
+        code: "05",
+        title: "Integrações & APIs Corporativas",
+        shortDesc: "Conecte meios de pagamento, planilhas, ERPs e ferramentas internas para que os dados fluam sozinhos entre sistemas.",
+        fullDesc: "Eliminamos a redigitação manual criando pontes automáticas entre seu gateway de pagamento, emissão de cobranças, planilhas financeiras e notificações internas.",
+        tags: ["Pagamentos Pix", "Google Sheets", "REST / JSON", "Automação"],
+        deliverables: [
+          "Baixa automática de pagamentos e envio de comprovantes",
+          "Sincronização em tempo real entre formulários, CRM e planilhas",
+          "Monitoramento de falhas e alertas instantâneos"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>`
+      },
+      {
+        id: "cloud-seguranca",
+        code: "06",
+        title: "Cloud, Segurança & Performance",
+        shortDesc: "Migração para nuvem, blindagem contra ataques, certificados SSL e aceleração global de sites e aplicações.",
+        fullDesc: "Configuramos sua infraestrutura em nuvem com foco em estabilidade, proteção contra quedas e controle rigoroso de custos operacionais.",
+        tags: ["AWS", "Google Cloud", "Cloudflare WAF", "SSL / DNS"],
+        deliverables: [
+          "Configuração de DNS, CDN e firewall de aplicação web (WAF)",
+          "Otimização de servidores Linux e backups automatizados",
+          "Monitoramento de disponibilidade e alertas de orçamento"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`
+      },
+      {
+        id: "redes-wifi",
+        code: "07",
+        title: "Redes Wi-Fi & Configuração de Roteadores",
+        shortDesc: "Configuração lógica de modens, roteadores e redes Mesh para eliminar quedas e zonas sem sinal (sem passagem de cabos externos).",
+        fullDesc: "Atendimento técnico presencial ou remoto focado na configuração inteligente de equipamentos de rede já existentes, separação de bandas, rede de visitantes e segurança lógica — sem obras ou cabeamento externo.",
+        tags: ["Wi-Fi Mesh", "Roteadores", "DNS Seguro", "Sem Cabeamento"],
+        deliverables: [
+          "Otimização de canais, frequências (2.4 GHz / 5 GHz) e repetidores",
+          "Configuração de rede isolada para clientes/visitantes",
+          "Blindagem de senhas, DNS seguro e diagnóstico de velocidade"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>`
+      },
+      {
+        id: "montagem-computadores",
+        code: "08",
+        title: "Montagem de Computadores & Workstations",
+        shortDesc: "Consultoria de peças, montagem limpa, organização interna de cabos e instalação completa para escritórios ou uso pessoal.",
+        fullDesc: "Montamos máquinas sob medida para produtividade comercial, edição, engenharia ou uso pessoal/gamer, garantindo compatibilidade total de hardware, fluxo térmico otimizado e sistema pronto para trabalhar.",
+        tags: ["PC Corporativo", "Workstation", "Upgrade SSD/RAM", "Setup Limpo"],
+        deliverables: [
+          "Lista de peças otimizada pelo melhor custo-benefício para seu objetivo",
+          "Montagem física cuidadosa com organização interna (cable management)",
+          "Instalação limpa do sistema operacional, drivers e testes de estresse"
+        ],
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>`
+      }
+    ];
+
+    const DEMO_TABS = {
+      ia: {
+        badge: "FLUXO ATIVO · WHATSAPP + CLAUDE AI",
+        title: "Atendimento & Triagem em 3 Segundos",
+        steps: [
+          { time: "09:14:02", label: "Lead envia mensagem no WhatsApp", detail: "\"Olá, preciso de orçamento para site e automação.\"" },
+          { time: "09:14:04", label: "Agente IA SenorLab qualifica", detail: "Identifica segmento, urgência e coleta e-mail corporativo." },
+          { time: "09:14:06", label: "Card criado no CRM + Alerta enviado", detail: "Oportunidade registrada no funil com resumo pronto para fechar." }
+        ]
+      },
+      web: {
+        badge: "ARQUITETURA WEB · CLOUDFLARE EDGE",
+        title: "Site de Alta Conversão & Performance",
+        steps: [
+          { time: "0.4s", label: "Tempo de carregamento global", detail: "Páginas leves otimizadas para 4G/5G no celular do cliente." },
+          { time: "100%", label: "Blindagem SSL & Proteção DNS", detail: "Certificado ativo e mitigação automática contra tráfego malicioso." },
+          { time: "+3.2x", label: "Taxa de cliques para WhatsApp", detail: "Chamadas estratégicas e formulário direto sem fricção." }
+        ]
+      },
+      infra: {
+        badge: "INFRAESTRUTURA LÓGICA & HARDWARE",
+        title: "Redes Wi-Fi Estáveis & Workstations",
+        steps: [
+          { time: "Wi-Fi", label: "Configuração lógica Mesh & Roteadores", detail: "Eliminação de interferência e rede separada para visitantes." },
+          { time: "Hardware", label: "Montagem sob medida comercial/pessoal", detail: "Escolha técnica de peças, montagem limpa e testes térmicos." },
+          { time: "Zero Obra", label: "Foco total em configuração e desempenho", detail: "Sem passagem de cabos externos ou quebra-quebra no local." }
+        ]
+      }
+    };
+
+    let currentDemo = "ia";
+    let preselectedService = "Automações & Agentes de IA";
+
+    function updateActiveNav(page) {
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.classList.remove('text-white', 'underline', 'decoration-[#E5B842]', 'underline-offset-8', 'decoration-2');
+        el.classList.add('text-zinc-400');
+      });
+      const activeEl = document.getElementById(`nav-${page}`);
+      if (activeEl) {
+        activeEl.classList.remove('text-zinc-400');
+        activeEl.classList.add('text-white', 'underline', 'decoration-[#E5B842]', 'underline-offset-8', 'decoration-2');
+      }
+    }
+
+    function selectDemoTab(tabKey) {
+      currentDemo = tabKey;
+      renderDemoBox();
+    }
+
+    function renderDemoBox() {
+      const box = document.getElementById('demo-panel-content');
+      if (!box) return;
+      const data = DEMO_TABS[currentDemo];
+
+      ['ia', 'web', 'infra'].forEach(k => {
+        const btn = document.getElementById(`demo-btn-${k}`);
+        if (!btn) return;
+        if (k === currentDemo) {
+          btn.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[#111318] text-white transition-colors";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-md text-xs font-medium text-zinc-600 hover:text-[#111318] transition-colors";
+        }
+      });
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b border-zinc-200 pb-3 mb-4">
+          <span class="text-[11px] font-bold tracking-wider uppercase text-zinc-500">${data.badge}</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
+          </span>
+        </div>
+        <h3 class="text-base font-bold text-[#111318] mb-4">${data.title}</h3>
+        <div class="space-y-3">
+          ${data.steps.map(s => `
+            <div class="bg-[#F4F5F7] border border-zinc-200/80 rounded-lg p-3 flex items-start gap-3">
+              <span class="text-[11px] font-mono font-bold bg-[#111318] text-white px-2 py-0.5 rounded shrink-0 mt-0.5">${s.time}</span>
+              <div>
+                <p class="text-xs font-semibold text-[#111318]">${s.label}</p>
+                <p class="text-xs text-zinc-600 mt-0.5">${s.detail}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderServiceCards(limit = null) {
+      const list = limit ? SERVICES_CATALOG.slice(0, limit) : SERVICES_CATALOG;
+      return list.map(srv => `
+        <div class="service-card bg-white border border-zinc-200 rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-lg bg-[#111318] flex items-center justify-center shadow-sm">
+                ${srv.icon}
+              </div>
+              <span class="text-xs font-mono font-semibold text-zinc-400">${srv.code}</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#111318] mb-2 leading-snug">${srv.title}</h3>
+            <p class="text-sm text-zinc-600 leading-relaxed mb-4">${srv.shortDesc}</p>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${srv.tags.map(t => `<span class="text-[11px] font-medium bg-[#F4F5F7] text-zinc-700 border border-zinc-200 px-2.5 py-0.5 rounded-md">${t}</span>`).join('')}
+            </div>
+          </div>
+          <button type="button" onclick="requestService('${srv.title}')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] hover:text-zinc-600 transition-colors pt-3 border-t border-zinc-100">
+            Solicitar orçamento <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function requestService(serviceTitle) {
+      preselectedService = serviceTitle;
+      navigateTo('proposta');
+    }
+
+    function renderHomePage() {
+      return `
+        <div class="page-fade">
+          <!-- HERO ARQUITETÔNICO EM ESCALAS DE CINZA -->
+          <section class="arch-grid border-b border-zinc-200 bg-[#F4F5F7]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 bg-white border border-zinc-300 rounded-full px-3.5 py-1 text-xs font-semibold text-[#111318] mb-6 shadow-xs">
+                  <span class="w-2 h-2 rounded-full bg-[#E5B842]"></span>
+                  Engenharia de Software · IA · Redes & Hardware
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-[#111318] tracking-tight leading-[1.12] mb-5">
+                  Tecnologia sob medida para automatizar vendas e estruturar sua operação.
+                </h1>
+                <p class="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed mb-8">
+                  Da criação de sites e agentes inteligentes no WhatsApp até a implantação de CRM, configuração lógica de redes Wi-Fi e montagem de computadores de alto desempenho.
+                </p>
+                <div class="flex flex-wrap items-center gap-3.5">
+                  <button type="button" onclick="navigateTo('proposta')" class="bg-[#111318] hover:bg-[#1C1F26] text-white px-6 py-3.5 rounded-lg text-sm font-semibold transition-colors shadow-sm">
+                    Solicitar Diagnóstico Gratuito
+                  </button>
+                  <button type="button" onclick="navigateTo('solucoes')" class="bg-white hover:bg-zinc-100 text-[#111318] border border-zinc-300 px-6 py-3.5 rounded-lg text-sm font-semibold transition-colors">
+                    Explorar Todas as Soluções
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-zinc-200/90 max-w-lg">
+                  <div>
+                    <p class="text-xl sm:text-2xl font-extrabold text-[#111318]">24/7</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">Atendimento com IA</p>
+                  </div>
+                  <div>
+                    <p class="text-xl sm:text-2xl font-extrabold text-[#111318]">8 Áreas</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">Software, Redes & PCs</p>
+                  </div>
+                  <div>
+                    <p class="text-xl sm:text-2xl font-extrabold text-[#111318]">100%</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">Foco em Resultado</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PAINEL TÉCNICO INTERATIVO -->
+              <div class="lg:col-span-5">
+                <div class="bg-white border border-zinc-300 rounded-2xl p-5 sm:p-6 shadow-lg">
+                  <div class="flex items-center justify-between gap-2 bg-[#F4F5F7] p-1 rounded-lg border border-zinc-200 mb-5">
+                    <button type="button" id="demo-btn-ia" onclick="selectDemoTab('ia')">IA & Fluxos</button>
+                    <button type="button" id="demo-btn-web" onclick="selectDemoTab('web')">Web & Cloud</button>
+                    <button type="button" id="demo-btn-infra" onclick="selectDemoTab('infra')">Wi-Fi & PCs</button>
+                  </div>
+                  <div id="demo-panel-content"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FAIXA MARQUEE CONTÍNUA -->
+          <div class="bg-[#111318] text-zinc-300 py-3 overflow-hidden border-b border-white/10">
+            <div class="animate-marquee flex items-center gap-8 text-xs font-medium tracking-wider uppercase">
+              <span>Agentes de IA no WhatsApp</span><span class="text-[#E5B842]">•</span>
+              <span>Criação de Sites & Landing Pages</span><span class="text-[#E5B842]">•</span>
+              <span>Vendas & Implantação de CRM</span><span class="text-[#E5B842]">•</span>
+              <span>Sistemas Web Sob Medida</span><span class="text-[#E5B842]">•</span>
+              <span>Redes Wi-Fi Mesh & Roteadores</span><span class="text-[#E5B842]">•</span>
+              <span>Montagem de Workstations & PCs</span><span class="text-[#E5B842]">•</span>
+              <span>Cloudflare & Segurança DNS</span><span class="text-[#E5B842]">•</span>
+              <span>Agentes de IA no WhatsApp</span><span class="text-[#E5B842]">•</span>
+              <span>Criação de Sites & Landing Pages</span><span class="text-[#E5B842]">•</span>
+              <span>Vendas & Implantação de CRM</span><span class="text-[#E5B842]">•</span>
+              <span>Sistemas Web Sob Medida</span><span class="text-[#E5B842]">•</span>
+              <span>Redes Wi-Fi Mesh & Roteadores</span><span class="text-[#E5B842]">•</span>
+              <span>Montagem de Workstations & PCs</span><span class="text-[#E5B842]">•</span>
+            </div>
+          </div>
+
+          <!-- GRADE DE 8 SOLUÇÕES -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Portfólio Técnico</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111318] mt-1">
+                  Soluções completas em software, nuvem, redes e hardware
+                </h2>
+              </div>
+              <button type="button" onclick="navigateTo('solucoes')" class="text-sm font-semibold text-[#111318] hover:underline self-start md:self-auto">
+                Ver especificações detalhadas →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${renderServiceCards()}
+            </div>
+          </section>
+
+          <!-- CHAMADA DE CONVERSÃO FINAL -->
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+            <div class="bg-[#111318] text-white rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+              <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#E5B842]">Próximo Passo</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 mb-3">
+                  Pronto para modernizar sua empresa ou estruturar seu equipamento?
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  Conte qual gargalo você quer resolver hoje — atendimento automático, novo site, organização de CRM, configuração de roteadores ou montagem de computador — e enviamos um plano objetivo.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-3 shrink-0">
+                <button type="button" onclick="navigateTo('proposta')" class="bg-white text-[#111318] hover:bg-zinc-200 px-6 py-3.5 rounded-lg text-sm font-bold transition-colors">
+                  Solicitar Proposta Agora
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSolucoesPage() {
+      return `
+        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-[#111318] mb-6">
+            ← Voltar ao Início
+          </button>
+          <div class="max-w-3xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Catálogo Detalhado</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Nossas Soluções & Entregáveis</h1>
+            <p class="text-base text-zinc-600 leading-relaxed">
+              Cada serviço da SenorLab. possui escopo claro, tecnologias consolidadas e entrega orientada a desempenho.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            ${SERVICES_CATALOG.map(srv => `
+              <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7">
+                  <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-lg bg-[#111318] flex items-center justify-center shrink-0">
+                      ${srv.icon}
+                    </div>
+                    <span class="text-xs font-mono font-bold text-zinc-400">SERVIÇO ${srv.code}</span>
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-[#111318] mb-2">${srv.title}</h2>
+                  <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-4">${srv.fullDesc}</p>
+                  <div class="flex flex-wrap gap-2">
+                    ${srv.tags.map(t => `<span class="text-xs font-medium bg-[#F4F5F7] text-zinc-700 border border-zinc-200 px-3 py-1 rounded-md">${t}</span>`).join('')}
+                  </div>
+                </div>
+                <div class="lg:col-span-5 bg-[#F4F5F7] border border-zinc-200 rounded-xl p-5">
+                  <p class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">O que está incluído:</p>
+                  <ul class="space-y-2.5 text-sm text-zinc-700 mb-5">
+                    ${srv.deliverables.map(item => `
+                      <li class="flex items-start gap-2">
+                        <span class="text-[#111318] font-bold">✓</span>
+                        <span>${item}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                  <button type="button" onclick="requestService('${srv.title}')" class="w-full bg-[#111318] hover:bg-[#1C1F26] text-white py-2.5 px-4 rounded-lg text-sm font-semibold transition-colors">
+                    Solicitar Proposta deste Serviço →
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSegmentosPage() {
+      const segments = [
+        {
+          title: "Clínicas, Consultórios & Saúde",
+          desc: "Agendamento automático no WhatsApp, confirmação de consultas sem fila na recepção, site institucional profissional e Wi-Fi separado para pacientes.",
+          solutions: ["Automações & Agentes de IA", "Criação de Sites & Landing Pages", "Redes Wi-Fi & Configuração de Roteadores"]
+        },
+        {
+          title: "Imobiliárias & Corretores",
+          desc: "Atendimento imediato 24/7 para leads de portais imobiliários, triagem de perfil de compra/locação e envio direto para o funil do CRM.",
+          solutions: ["Vendas & Implantação de CRM", "Automações & Agentes de IA", "Criação de Sites & Landing Pages"]
+        },
+        {
+          title: "Escritórios de Advocacia & Contabilidade",
+          desc: "Coleta automatizada de documentos iniciais, site de alta credibilidade, organização de prazos e montagem de estações de trabalho rápidas.",
+          solutions: ["Sistemas Web & SaaS Sob Medida", "Montagem de Computadores & Workstations", "Cloud, Segurança & Performance"]
+        },
+        {
+          title: "Comércio, Lojas & Prestadores de Serviço",
+          desc: "Landing pages para campanhas locais, catálogo digital no WhatsApp, configuração de roteadores no ponto de venda e máquinas para caixa/gestão.",
+          solutions: ["Criação de Sites & Landing Pages", "Redes Wi-Fi & Configuração de Roteadores", "Montagem de Computadores & Workstations"]
+        },
+        {
+          title: "Profissionais Autônomos & Home Office",
+          desc: "Montagem de computadores sob medida para trabalho ou uso pessoal, otimização de rede Wi-Fi residencial e presença digital profissional.",
+          solutions: ["Montagem de Computadores & Workstations", "Redes Wi-Fi & Configuração de Roteadores", "Criação de Sites & Landing Pages"]
+        }
+      ];
+
+      return `
+        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-[#111318] mb-6">
+            ← Voltar ao Início
+          </button>
+          <div class="max-w-3xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Aplicação Prática</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Segmentos Atendidos</h1>
+            <p class="text-base text-zinc-600 leading-relaxed">
+              Adaptamos nossas soluções de software, automação e hardware à rotina real de cada tipo de operação.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${segments.map(seg => `
+              <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <h2 class="text-xl font-bold text-[#111318] mb-3">${seg.title}</h2>
+                  <p class="text-sm text-zinc-600 leading-relaxed mb-5">${seg.desc}</p>
+                  <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Soluções recomendadas:</p>
+                  <div class="flex flex-wrap gap-2 mb-6">
+                    ${seg.solutions.map(s => `<span class="text-xs font-medium bg-[#F4F5F7] text-[#111318] border border-zinc-200 px-3 py-1 rounded-md">${s}</span>`).join('')}
+                  </div>
+                </div>
+                <button type="button" onclick="requestService('${seg.solutions[0]}')" class="text-sm font-semibold text-[#111318] hover:underline self-start">
+                  Solicitar projeto para este segmento →
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlanosPage() {
+      const plans = [
+        {
+          name: "Pacote Start Digital",
+          tag: "Presença & Conversão",
+          desc: "Ideal para empresas e profissionais que precisam ir para o ar rápido com visual profissional e atendimento direto.",
+          items: [
+            "Site Institucional ou Landing Page de Alta Conversão",
+            "Integração direta com WhatsApp e formulário de leads",
+            "Configuração de domínio, SSL e hospedagem rápida",
+            "Suporte técnico inicial pós-publicação"
+          ],
+          cta: "Criação de Sites & Landing Pages"
+        },
+        {
+          name: "Pacote Growth IA + CRM",
+          tag: "Mais Procurado",
+          featured: true,
+          desc: "Estrutura completa para escalar atendimento e vendas no automático sem perder nenhum contato.",
+          items: [
+            "Agente de IA 24/7 no WhatsApp para triagem e agendamento",
+            "Implantação e configuração de CRM com funil Kanban",
+            "Integração automática entre site, WhatsApp e CRM",
+            "Acompanhamento e ajustes de fluxo nos primeiros 30 dias"
+          ],
+          cta: "Automações & Agentes de IA"
+        },
+        {
+          name: "Infraestrutura & Hardware",
+          tag: "Redes & Estações",
+          desc: "Atendimento especializado para estabilizar sua conexão Wi-Fi ou montar máquinas sob medida.",
+          items: [
+            "Configuração lógica de roteadores, repetidores e Wi-Fi Mesh",
+            "Otimização de canais, DNS seguro e rede para visitantes",
+            "Consultoria de peças e montagem limpa de PCs / Workstations",
+            "Instalação de sistema operacional e testes de desempenho"
+          ],
+          cta: "Montagem de Computadores & Workstations"
+        }
+      ];
+
+      return `
+        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-[#111318] mb-6">
+            ← Voltar ao Início
+          </button>
+          <div class="max-w-3xl mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Formatos de Contratação</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Pacotes & Escopos Sob Medida</h1>
+            <p class="text-base text-zinc-600 leading-relaxed">
+              Escolha o formato mais próximo da sua necessidade atual ou solicite um orçamento personalizado combinando serviços.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            ${plans.map(p => `
+              <div class="${p.featured ? 'bg-[#111318] text-white border-[#111318] shadow-xl' : 'bg-white text-[#111318] border-zinc-200'} border rounded-2xl p-7 flex flex-col justify-between">
+                <div>
+                  <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 ${p.featured ? 'bg-[#E5B842] text-[#111318]' : 'bg-[#F4F5F7] text-zinc-700'}">
+                    ${p.tag}
+                  </span>
+                  <h2 class="text-2xl font-extrabold mb-2">${p.name}</h2>
+                  <p class="text-sm ${p.featured ? 'text-zinc-300' : 'text-zinc-600'} leading-relaxed mb-6">${p.desc}</p>
+                  <ul class="space-y-3 text-sm mb-8">
+                    ${p.items.map(i => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="${p.featured ? 'text-[#E5B842]' : 'text-[#111318]'} font-bold">✓</span>
+                        <span class="${p.featured ? 'text-zinc-200' : 'text-zinc-700'}">${i}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+                <button type="button" onclick="requestService('${p.cta}')" class="w-full py-3 px-4 rounded-lg text-sm font-bold transition-colors ${p.featured ? 'bg-white text-[#111318] hover:bg-zinc-200' : 'bg-[#111318] text-white hover:bg-[#1C1F26]'}">
+                  Cotar ${p.name} →
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPropostaPage() {
+      return `
+        <div class="page-fade max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-[#111318] mb-6">
+            ← Voltar ao Início
+          </button>
+
+          <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+            <span class="text-xs font-bold uppercase tracking-widest text-zinc-500">Atendimento Direto</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111318] mt-1 mb-2">Solicitar Proposta ou Diagnóstico</h1>
+            <p class="text-sm sm:text-base text-zinc-600 mb-8">
+              Preencha os dados abaixo para enviarmos uma proposta objetiva com prazo e escopo definidos.
+            </p>
+
+            <form onsubmit="handleProposalSubmit(event)" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Seu Nome *</label>
+                  <input type="text" id="lead-name" required placeholder="Ex.: Carlos Mendes" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#111318]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Empresa (ou Uso Pessoal)</label>
+                  <input type="text" id="lead-company" placeholder="Ex.: Clínica Vida / Uso Pessoal" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#111318]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">WhatsApp / Telefone *</label>
+                  <input type="tel" id="lead-phone" required placeholder="(21) 99999-9999" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#111318]" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Serviço Principal *</label>
+                  <select id="lead-service" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#111318]">
+                    ${SERVICES_CATALOG.map(s => `<option value="${s.title}" ${s.title === preselectedService ? 'selected' : ''}>${s.title}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Descreva brevemente sua necessidade *</label>
+                <textarea id="lead-notes" rows="4" required placeholder="Conte o que você precisa estruturar, automatizar ou montar..." class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#111318]"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-zinc-500">Resposta rápida em horário comercial · contato@senorlab.com.br</p>
+                <button type="submit" class="w-full sm:w-auto bg-[#111318] hover:bg-[#1C1F26] text-white px-8 py-3.5 rounded-lg text-sm font-bold transition-colors">
+                  Enviar Solicitação →
+                </button>
+              </div>
+            </form>
+
+            <div id="proposal-feedback" class="hidden mt-6 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-5 text-sm"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleProposalSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const company = document.getElementById('lead-company').value.trim() || 'Não informado';
+      const phone = document.getElementById('lead-phone').value.trim();
+      const service = document.getElementById('lead-service').value;
+      const notes = document.getElementById('lead-notes').value.trim();
+
+      const feedback = document.getElementById('proposal-feedback');
+      feedback.classList.remove('hidden');
+      feedback.innerHTML = `
+        <p class="font-bold text-base mb-1">Solicitação registrada com sucesso, ${name}!</p>
+        <p class="mb-3">Preparamos o resumo do seu pedido para <strong>${service}</strong>. Se preferir atendimento imediato, clique abaixo para abrir direto no WhatsApp da SenorLab.:</p>
+        <a target="_blank" rel="noopener noreferrer"
+           href="https://wa.me/5521999999999?text=${encodeURIComponent(`Olá! Sou ${name} (${company}). Gostaria de proposta para: ${service}.\nDetalhes: ${notes}\nContato: ${phone}`)}"
+           class="inline-flex items-center gap-2 bg-[#111318] text-white px-4 py-2 rounded-lg text-xs font-bold">
+          Continuar no WhatsApp →
+        </a>
+      `;
+    }
+
+    function navigateTo(page) {
+      const root = document.getElementById('app-root');
+      updateActiveNav(page);
+
+      if (page === 'solucoes') {
+        root.innerHTML = renderSolucoesPage();
+      } else if (page === 'segmentos') {
+        root.innerHTML = renderSegmentosPage();
+      } else if (page === 'planos') {
+        root.innerHTML = renderPlanosPage();
+      } else if (page === 'proposta') {
+        root.innerHTML = renderPropostaPage();
+      } else {
+        root.innerHTML = renderHomePage();
+        renderDemoBox();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicialização
+    navigateTo('home');
+  </script>
 </body>
 </html>
