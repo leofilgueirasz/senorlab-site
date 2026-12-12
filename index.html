@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SenorLab. | Engenharia de Software, Automação & Infraestrutura</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SenorLab. | Engenharia de Software, Automação &amp; Infraestrutura</title>
   <meta name="description" content="Engenharia de software, agentes de IA no WhatsApp, criação de sites, implantação de CRM, redes Wi-Fi Mesh e montagem de workstations sob medida." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000080'/%3E%3Ctext x='10' y='44' font-family='sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF' letter-spacing='-1'%3ESL%3C/text%3E%3Ccircle cx='51' cy='41' r='4.5' fill='%23E5B842'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000080'/%3E%3Ctext x='10' y='44' font-family='sans-serif' font-weight='800' font-size='30' fill='%23FFFFFF' letter-spacing='-1'%3ESL%3C/text%3E%3Ccircle cx='51' cy='41' r='4.5' fill='%23E5B842'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --brand-navy: #000080;
@@ -19,23 +19,38 @@
       --bg-dark: #111318;
       --bg-light: #F4F5F7;
     }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #FFFFFF;
       color: #111318;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
     .brand-logo {
-      font-family: 'Outfit', sans-serif;
-      letter-spacing: -0.04em;
+      font-family: 'Josefin Sans', sans-serif;
+      letter-spacing: -0.03em;
+      line-height: 1;
     }
     .service-card {
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: #000080;
-      box-shadow: 0 16px 34px -12px rgba(0, 0, 128, 0.16);
+    @media (hover: hover) {
+      .service-card:hover {
+        transform: translateY(-4px);
+        border-color: #000080;
+        box-shadow: 0 16px 34px -12px rgba(0, 0, 128, 0.16);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     .page-fade {
       animation: fadeIn 0.24s ease-out;
@@ -44,32 +59,66 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes kenBurnsSlow {
-      0% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
-      100% { transform: scale(1) translate3d(0, 0, 0); }
+    .slide-enter {
+      animation: slideFade 0.35s ease-out;
+    }
+    @keyframes slideFade {
+      from { opacity: 0.45; transform: scale(0.995); }
+      to { opacity: 1; transform: scale(1); }
     }
     .ken-burns-bg {
-      animation: kenBurnsSlow 18s ease-in-out infinite;
+      animation: kenBurnsMotion 16s ease-in-out infinite alternate;
+      will-change: transform;
     }
-    .slide-content-enter {
-      animation: contentRise 0.4s ease-out;
+    @keyframes kenBurnsMotion {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
     }
-    @keyframes contentRise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .fallback-banner-1 {
+      background-color: #08090D;
+      background-image:
+        radial-gradient(circle at 72% 45%, rgba(229, 184, 66, 0.34) 0%, rgba(217, 119, 6, 0.16) 35%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23D97706' stop-opacity='0.2'/%3E%3Cstop offset='55%25' stop-color='%23E5B842' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23FDE68A' stop-opacity='0.4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-50 480 C 220 120, 480 520, 780 280 C 1020 90, 1240 340, 1500 140' fill='none' stroke='url(%23g1)' stroke-width='3'/%3E%3Cpath d='M-50 510 C 240 160, 500 540, 800 310 C 1040 120, 1260 360, 1500 170' fill='none' stroke='url(%23g1)' stroke-width='2' stroke-dasharray='6 6'/%3E%3Cpath d='M-50 440 C 200 80, 460 490, 760 250 C 1000 60, 1220 310, 1500 110' fill='none' stroke='url(%23g1)' stroke-width='1.5' opacity='0.7'/%3E%3Ccircle cx='540' cy='380' r='4' fill='%23FFF'/%3E%3Ccircle cx='980' cy='210' r='3' fill='%23E5B842'/%3E%3Ccircle cx='1180' cy='260' r='5' fill='%23F59E0B'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+    .fallback-banner-2 {
+      background-color: #0B120E;
+      background-image:
+        radial-gradient(circle at 68% 48%, rgba(229, 184, 66, 0.38) 0%, rgba(16, 185, 129, 0.14) 40%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'%3E%3Cdefs%3E%3CradialGradient id='b2' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23FDE047' stop-opacity='0.65'/%3E%3Cstop offset='60%25' stop-color='%23E5B842' stop-opacity='0.2'/%3E%3Cstop offset='100%25' stop-color='%23000' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='960' cy='290' r='170' fill='url(%23b2)'/%3E%3Ccircle cx='760' cy='310' r='110' fill='url(%23b2)' opacity='0.6'/%3E%3Ccircle cx='1160' cy='310' r='120' fill='url(%23b2)' opacity='0.7'/%3E%3Cellipse cx='960' cy='275' rx='72' ry='92' fill='none' stroke='%23FDE68A' stroke-width='2.5' opacity='0.75'/%3E%3Crect x='932' y='365' width='56' height='36' rx='6' fill='%231F2937' stroke='%23E5B842' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+    .fallback-banner-3 {
+      background-color: #070B14;
+      background-image:
+        radial-gradient(circle at 70% 52%, rgba(56, 189, 248, 0.30) 0%, rgba(229, 184, 66, 0.22) 38%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'%3E%3Cpath d='M650 380 Q 880 180 1120 380' fill='none' stroke='%2338BDF8' stroke-width='2' opacity='0.6'/%3E%3Cpath d='M760 380 Q 1020 140 1280 380' fill='none' stroke='%2338BDF8' stroke-width='2' opacity='0.5'/%3E%3Crect x='820' y='250' width='22' height='130' fill='%23E5B842' opacity='0.45'/%3E%3Crect x='870' y='210' width='28' height='170' fill='%2338BDF8' opacity='0.35'/%3E%3Crect x='930' y='190' width='24' height='190' fill='%23E5B842' opacity='0.55'/%3E%3Crect x='985' y='230' width='32' height='150' fill='%2338BDF8' opacity='0.4'/%3E%3Crect x='1045' y='260' width='22' height='120' fill='%23E5B842' opacity='0.45'/%3E%3Cline x1='600' y1='382' x2='1350' y2='382' stroke='%23E5B842' stroke-width='2' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+    .fallback-banner-4 {
+      background-color: #060C18;
+      background-image:
+        radial-gradient(circle at 65% 50%, rgba(0, 0, 128, 0.55) 0%, rgba(229, 184, 66, 0.22) 45%, transparent 75%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 600'%3E%3Cg fill='none' stroke-width='2.5'%3E%3Cpath d='M520 520 L 720 340 L 1060 340 L 1220 200' stroke='%23E5B842' opacity='0.75'/%3E%3Cpath d='M580 560 L 770 385 L 1110 385 L 1290 220' stroke='%23E5B842' opacity='0.55'/%3E%3Cpath d='M480 440 L 660 280 L 980 280 L 1120 150' stroke='%2338BDF8' opacity='0.6'/%3E%3Cpath d='M640 580 L 820 425 L 1180 425 L 1360 260' stroke='%2338BDF8' opacity='0.45'/%3E%3Ccircle cx='720' cy='340' r='5' fill='%23E5B842'/%3E%3Ccircle cx='1060' cy='340' r='5' fill='%23E5B842'/%3E%3Ccircle cx='980' cy='280' r='4' fill='%2338BDF8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#000080] selection:text-white">
 
-  <!-- CABEÇALHO SLIM & EXECUTIVO -->
+  <!-- CABEÇALHO SLIM & EXECUTIVO COM MENU MOBILE RETRÁTIL -->
   <header class="sticky top-0 z-40 bg-[#111318] text-white border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-      <button type="button" onclick="navigateTo('home')" class="brand-logo text-2xl sm:text-3xl flex items-baseline focus:outline-none">
-        <span class="font-extrabold text-white tracking-tight">Senor</span><span class="font-light text-zinc-300">Lab</span><span class="text-[#E5B842] font-extrabold">.</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between">
+      <button type="button" onclick="navigateTo('home')" class="brand-logo text-2xl sm:text-3xl flex items-baseline focus:outline-none group">
+        <span class="font-bold text-white tracking-tight">Senor</span><span class="font-normal text-zinc-300">Lab</span>
+        <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E5B842] ml-1 mb-0.5 transition-transform duration-200 group-hover:scale-125"></span>
       </button>
 
+      <!-- Navegação Desktop -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
         <button type="button" onclick="navigateTo('home')" id="nav-home" class="nav-link text-white transition-colors">Início</button>
         <button type="button" onclick="navigateTo('solucoes')" id="nav-solucoes" class="nav-link text-zinc-400 hover:text-white transition-colors">Soluções</button>
@@ -80,10 +129,40 @@
         </button>
       </nav>
 
-      <!-- Menu Mobile -->
+      <!-- Controles Mobile (Botão Proposta + Hambúrguer) -->
       <div class="flex md:hidden items-center gap-2">
-        <button type="button" onclick="navigateTo('solucoes')" class="text-xs text-zinc-300 px-2.5 py-1.5 border border-white/15 rounded-md">Soluções</button>
-        <button type="button" onclick="navigateTo('proposta')" class="text-xs bg-[#000080] text-white font-semibold px-3 py-1.5 rounded-md">Proposta</button>
+        <button type="button" onclick="navigateTo('proposta')" class="text-xs bg-[#000080] active:bg-[#0000A8] text-white border border-white/15 font-semibold px-3 py-2 rounded-lg">
+          Proposta
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" class="w-9 h-9 rounded-lg border border-white/15 bg-white/5 flex items-center justify-center text-white focus:outline-none">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Gaveta de Navegação Mobile -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-[#161922] border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+      <button type="button" onclick="navigateTo('home')" id="mnav-home" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-white bg-white/10">
+        Início
+      </button>
+      <button type="button" onclick="navigateTo('solucoes')" id="mnav-solucoes" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">
+        Soluções &amp; Serviços
+      </button>
+      <button type="button" onclick="navigateTo('segmentos')" id="mnav-segmentos" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">
+        Segmentos Atendidos
+      </button>
+      <button type="button" onclick="navigateTo('planos')" id="mnav-planos" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white">
+        Pacotes &amp; Planos
+      </button>
+      <div class="pt-2">
+        <button type="button" onclick="navigateTo('proposta')" class="w-full text-center bg-[#000080] text-white border border-white/15 py-3 rounded-lg text-sm font-bold shadow-sm">
+          Solicitar Diagnóstico Gratuito →
+        </button>
       </div>
     </div>
   </header>
@@ -91,42 +170,44 @@
   <!-- CONTEÚDO PRINCIPAL (NAVEGAÇÃO NA MESMA ABA) -->
   <main id="app-root" class="flex-grow"></main>
 
-  <!-- FAIXA SOCIAL: CONECTE-SE COM A SENORLAB -->
-  <section class="border-t border-zinc-200 bg-[#F4F5F7] mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-5">
-      <div class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#E5B842]"></span>
-        <span class="text-sm sm:text-base font-bold text-[#111318]">Conecte-se com a SenorLab.</span>
-        <span class="hidden md:inline text-xs text-zinc-500">Acompanhe novidades, bastidores de projetos e atendimento direto</span>
+  <!-- FAIXA SOCIAL: CONECTE-SE COM A SENORLAB (GRID 2x2 SIMÉTRICO NO MOBILE) -->
+  <section class="border-t border-zinc-200 bg-[#F4F5F7] mt-14 sm:mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#E5B842] shrink-0"></span>
+        <div>
+          <span class="text-sm sm:text-base font-bold text-[#111318] block sm:inline">Conecte-se com a SenorLab.</span>
+          <span class="block md:inline text-xs text-zinc-500 sm:ml-2">Bastidores de projetos, novidades e atendimento direto</span>
+        </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
         <!-- WhatsApp -->
         <a href="https://wa.me/5521999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SenorLab.%20e%20gostaria%20de%20conversar."
            target="_blank" rel="noopener noreferrer" aria-label="WhatsApp SenorLab"
-           class="inline-flex items-center gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+           class="inline-flex items-center justify-center sm:justify-start gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2.5 sm:py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
           WhatsApp
         </a>
 
         <!-- Instagram -->
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram SenorLab"
-           class="inline-flex items-center gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+           class="inline-flex items-center justify-center sm:justify-start gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2.5 sm:py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           Instagram
         </a>
 
         <!-- Facebook -->
         <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook SenorLab"
-           class="inline-flex items-center gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+           class="inline-flex items-center justify-center sm:justify-start gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2.5 sm:py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
           Facebook
         </a>
 
         <!-- X (Twitter) -->
         <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X SenorLab"
-           class="inline-flex items-center gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+           class="inline-flex items-center justify-center sm:justify-start gap-2 bg-white hover:bg-[#000080] text-[#111318] hover:text-white border border-zinc-300 hover:border-[#000080] px-3.5 py-2.5 sm:py-2 rounded-lg text-xs font-semibold transition-colors shadow-2xs">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           X
         </a>
       </div>
@@ -138,8 +219,8 @@
      target="_blank"
      rel="noopener noreferrer"
      aria-label="Falar no WhatsApp"
-     class="fixed bottom-5 right-5 z-50 bg-[#000080] hover:bg-[#0000A8] text-white border border-white/20 shadow-xl rounded-full px-4 py-3 flex items-center gap-2.5 transition-transform hover:scale-105">
-    <span class="w-2.5 h-2.5 rounded-full bg-[#E5B842] animate-pulse"></span>
+     class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 bg-[#000080] hover:bg-[#0000A8] text-white border border-white/20 shadow-xl rounded-full p-3.5 sm:px-4 sm:py-3 flex items-center gap-2.5 transition-transform active:scale-95 sm:hover:scale-105">
+    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E5B842] animate-pulse"></span>
     <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
       <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
     </svg>
@@ -148,96 +229,92 @@
 
   <!-- RODAPÉ -->
   <footer class="bg-[#111318] text-zinc-400 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
       <div class="md:col-span-2">
         <div class="brand-logo text-2xl flex items-baseline mb-3">
-          <span class="font-extrabold text-white">Senor</span><span class="font-light text-zinc-300">Lab</span><span class="text-[#E5B842] font-extrabold">.</span>
+          <span class="font-bold text-white">Senor</span><span class="font-normal text-zinc-300">Lab</span>
+          <span class="inline-block w-2 h-2 rounded-full bg-[#E5B842] ml-1"></span>
         </div>
         <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
           Engenharia de software, automação comercial com inteligência artificial, presença web de alta conversão e suporte técnico lógico em redes e hardware.
         </p>
-        <p class="text-xs text-zinc-500 mt-4">contato@senorlab.com.br · Niterói & Rio de Janeiro, RJ</p>
+        <p class="text-xs text-zinc-500 mt-4">contato@senorlab.com.br · Niterói &amp; Rio de Janeiro, RJ</p>
       </div>
 
-      <div>
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Navegação</h4>
-        <ul class="space-y-2 text-sm">
-          <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</button></li>
-          <li><button type="button" onclick="navigateTo('solucoes')" class="hover:text-white transition-colors">Soluções & Serviços</button></li>
-          <li><button type="button" onclick="navigateTo('segmentos')" class="hover:text-white transition-colors">Segmentos Atendidos</button></li>
-          <li><button type="button" onclick="navigateTo('planos')" class="hover:text-white transition-colors">Pacotes & Planos</button></li>
-        </ul>
-      </div>
+      <div class="grid grid-cols-2 md:col-span-2 gap-6">
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Navegação</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition-colors">Início</button></li>
+            <li><button type="button" onclick="navigateTo('solucoes')" class="hover:text-white transition-colors">Soluções &amp; Serviços</button></li>
+            <li><button type="button" onclick="navigateTo('segmentos')" class="hover:text-white transition-colors">Segmentos Atendidos</button></li>
+            <li><button type="button" onclick="navigateTo('planos')" class="hover:text-white transition-colors">Pacotes &amp; Planos</button></li>
+          </ul>
+        </div>
 
-      <div>
-        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Atendimento</h4>
-        <ul class="space-y-2 text-sm">
-          <li><button type="button" onclick="navigateTo('proposta')" class="hover:text-white transition-colors">Solicitar Diagnóstico</button></li>
-          <li><a href="mailto:contato@senorlab.com.br" class="hover:text-white transition-colors">contato@senorlab.com.br</a></li>
-          <li class="text-xs text-zinc-500 pt-1">Seg a Sáb · 08h às 20h</li>
-        </ul>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3">Atendimento</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button type="button" onclick="navigateTo('proposta')" class="hover:text-white transition-colors">Solicitar Diagnóstico</button></li>
+            <li><a href="mailto:contato@senorlab.com.br" class="hover:text-white transition-colors break-all">contato@senorlab.com.br</a></li>
+            <li class="text-xs text-zinc-500 pt-1">Seg a Sáb · 08h às 20h</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="border-t border-white/10 py-4 text-center text-xs text-zinc-500">
-      © 2026 SenorLab. Engenharia de Software & Produtos Digitais. Todos os direitos reservados.
+    <div class="border-t border-white/10 py-4 px-4 text-center text-xs text-zinc-500">
+      © 2026 SenorLab. Engenharia de Software &amp; Produtos Digitais. Todos os direitos reservados.
     </div>
   </footer>
 
   <script>
-    const FALLBACK_BG = {
-      waves: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='70%25' cy='45%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23D97706' stop-opacity='0.55'/%3E%3Cstop offset='45%25' stop-color='%2392400E' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23090A0F' stop-opacity='1'/%3E%3C/radialGradient%3E%3ClinearGradient id='w1' x1='0%25' y1='50%25' x2='100%25' y2='30%25'%3E%3Cstop offset='0%25' stop-color='%23F59E0B' stop-opacity='0.15'/%3E%3Cstop offset='50%25' stop-color='%23FBBF24' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23F97316' stop-opacity='0.4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='%23090A0F'/%3E%3Crect width='1600' height='900' fill='url(%23g1)'/%3E%3Cg fill='none' stroke='url(%23w1)'%3E%3Cpath d='M-100 650 Q 300 280, 680 540 T 1450 320 T 1800 450' stroke-width='3' opacity='0.8'/%3E%3Cpath d='M-100 680 Q 320 310, 700 560 T 1470 350 T 1800 480' stroke-width='2' opacity='0.6'/%3E%3Cpath d='M-100 710 Q 340 340, 720 580 T 1490 380 T 1800 510' stroke-width='1.5' opacity='0.45'/%3E%3Cpath d='M-100 620 Q 280 250, 660 520 T 1430 290 T 1800 420' stroke-width='2.2' opacity='0.7'/%3E%3Cpath d='M-100 590 Q 260 220, 640 500 T 1410 260 T 1800 390' stroke-width='1.2' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E",
-      bulbs: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3CradialGradient id='b1' cx='62%25' cy='48%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23EAB308' stop-opacity='0.48'/%3E%3Cstop offset='50%25' stop-color='%2314532D' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%23070D0A' stop-opacity='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='%23070D0A'/%3E%3Crect width='1600' height='900' fill='url(%23b1)'/%3E%3Ccircle cx='980' cy='420' r='160' fill='%23FACC15' opacity='0.14'/%3E%3Ccircle cx='1260' cy='460' r='110' fill='%23EAB308' opacity='0.1'/%3E%3Ccircle cx='740' cy='450' r='95' fill='%2322C55E' opacity='0.12'/%3E%3C/svg%3E",
-      holo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3CradialGradient id='h1' cx='68%25' cy='52%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230284C7' stop-opacity='0.45'/%3E%3Cstop offset='45%25' stop-color='%23D97706' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%23080B12' stop-opacity='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='%23080B12'/%3E%3Crect width='1600' height='900' fill='url(%23h1)'/%3E%3Cg stroke='%2338BDF8' stroke-opacity='0.28' fill='none'%3E%3Cpath d='M750 560 Q 1080 340, 1420 560' stroke-width='2.5'/%3E%3Cpath d='M820 560 Q 1080 400, 1350 560' stroke-width='2'/%3E%3Cline x1='920' y1='250' x2='920' y2='580' stroke-width='1.5'/%3E%3Cline x1='1080' y1='210' x2='1080' y2='580' stroke-width='2'/%3E%3Cline x1='1240' y1='270' x2='1240' y2='580' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E",
-      circuit: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3CradialGradient id='c1' cx='65%25' cy='45%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%231D4ED8' stop-opacity='0.5'/%3E%3Cstop offset='55%25' stop-color='%230F172A' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23060913' stop-opacity='1'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='%23060913'/%3E%3Crect width='1600' height='900' fill='url(%23c1)'/%3E%3Cg stroke='%23F59E0B' stroke-width='2.5' stroke-opacity='0.65' fill='none'%3E%3Cpath d='M600 780 L 920 520 L 1450 520'/%3E%3Cpath d='M680 820 L 980 570 L 1520 570'/%3E%3Cpath d='M760 860 L 1040 620 L 1580 620'/%3E%3Ccircle cx='920' cy='520' r='6' fill='%23FBBF24'/%3E%3Ccircle cx='980' cy='570' r='6' fill='%23FBBF24'/%3E%3Ccircle cx='1040' cy='620' r='6' fill='%23FBBF24'/%3E%3C/g%3E%3C/svg%3E"
-    };
-
     const HERO_SLIDES = [
       {
         badge: "OFERTA EM DESTAQUE · IA + CRM",
         badgeStyle: "bg-[#E5B842] text-[#111318]",
-        bgImage: "banner-1.jpg",
-        fallbackImage: FALLBACK_BG.waves,
+        imageSrc: "./banner-1.jpg",
+        fallbackClass: "fallback-banner-1",
         title: "Agente de IA 24/7 + CRM Conectado",
         desc: "Atenda leads no WhatsApp em segundos, qualifique oportunidades automaticamente e organize todo o seu funil comercial sem planilhas manuais.",
-        ctaLabel: "Aproveitar oferta",
-        ctaService: "Automações & Agentes de IA",
+        ctaLabel: "Conhecer solução",
+        serviceId: "automacoes-ia",
         ctaBtnClass: "bg-[#000080] hover:bg-[#0000A8] text-white border border-white/25",
         visualType: "ia-crm"
       },
       {
         badge: "PRESENÇA DIGITAL & PERFORMANCE",
-        badgeStyle: "bg-[#E5B842] text-[#111318]",
-        bgImage: "banner-2.jpg",
-        fallbackImage: FALLBACK_BG.bulbs,
+        badgeStyle: "bg-white/15 text-[#E5B842] border border-white/20 backdrop-blur-xs",
+        imageSrc: "./banner-2.jpg",
+        fallbackClass: "fallback-banner-2",
         title: "Sites Profissionais & Landing Pages",
         desc: "Páginas ultrarrápidas, design moderno e blindagem Cloudflare projetadas para transformar visitantes em pedidos reais todos os dias.",
-        ctaLabel: "Solicitar meu site",
-        ctaService: "Criação de Sites & Landing Pages",
+        ctaLabel: "Ver detalhes do serviço",
+        serviceId: "criacao-sites",
         ctaBtnClass: "bg-white hover:bg-zinc-100 text-[#111318]",
         visualType: "web-cloud"
       },
       {
-        badge: "ARQUITETURA DE SOFTWARE & APIS",
+        badge: "ENGENHARIA & INTEGRAÇÃO DE DADOS",
         badgeStyle: "bg-[#E5B842] text-[#111318]",
-        bgImage: "banner-3.jpg",
-        fallbackImage: FALLBACK_BG.holo,
-        title: "Sistemas Web & Integrações Sob Medida",
-        desc: "Conectamos pagamentos Pix, painéis administrativos, planilhas e CRMs em um ecossistema único que opera no piloto automático.",
-        ctaLabel: "Solicitar sistema",
-        ctaService: "Sistemas Web & SaaS Sob Medida",
+        imageSrc: "./banner-3.jpg",
+        fallbackClass: "fallback-banner-3",
+        title: "Sistemas Web & Integrações Corporativas",
+        desc: "Portais sob medida, dashboards executivos e automação via APIs conectando pagamentos, planilhas e operação em tempo real.",
+        ctaLabel: "Explorar sistemas",
+        serviceId: "sistemas-web",
         ctaBtnClass: "bg-[#000080] hover:bg-[#0000A8] text-white border border-white/25",
-        visualType: "apis-flow"
+        visualType: "systems-api"
       },
       {
         badge: "INFRAESTRUTURA LÓGICA & HARDWARE",
-        badgeStyle: "bg-[#E5B842] text-[#111318]",
-        bgImage: "banner-4.jpg",
-        fallbackImage: FALLBACK_BG.circuit,
-        title: "Workstations Sob Medida & Wi-Fi Mesh",
-        desc: "Montagem limpa de computadores comerciais ou pessoais e configuração lógica de roteadores sem passagem de cabos externos.",
-        ctaLabel: "Montar meu projeto",
-        ctaService: "Montagem de Computadores & Workstations",
-        ctaBtnClass: "bg-white hover:bg-zinc-100 text-[#111318]",
+        badgeStyle: "bg-white/15 text-[#E5B842] border border-white/20 backdrop-blur-xs",
+        imageSrc: "./banner-4.jpg",
+        fallbackClass: "fallback-banner-4",
+        title: "Infraestrutura Lógica & Hardware Sob Medida",
+        desc: "Montagem limpa de computadores comerciais ou pessoais e configuração lógica de roteadores Wi-Fi Mesh sem passagem de cabos externos.",
+        ctaLabel: "Ver projeto técnico",
+        serviceId: "montagem-computadores",
+        ctaBtnClass: "bg-[#E5B842] hover:bg-amber-300 text-[#111318]",
         visualType: "hardware-grid"
       }
     ];
@@ -246,122 +323,298 @@
       {
         id: "automacoes-ia",
         code: "01",
+        category: "INTELIGÊNCIA ARTIFICIAL & ATENDIMENTO",
         title: "Automações & Agentes de IA",
-        shortDesc: "Atendimento inteligente 24/7 no WhatsApp, qualificação automática de leads e fluxos conectados sem trabalho manual.",
-        fullDesc: "Desenvolvemos agentes treinados com os dados da sua empresa para atender clientes no WhatsApp, tirar dúvidas, enviar catálogos, agendar horários e registrar cada conversa automaticamente.",
+        shortDesc: "Atendimento inteligente 24/7 no WhatsApp, qualificação de leads e fluxos sem trabalho manual.",
+        heroHeadline: "Atenda, qualifique e agende clientes no WhatsApp 24 horas por dia com Inteligência Artificial",
+        fullDesc: "Desenvolvemos agentes virtuais treinados exclusivamente com os dados, serviços, preços e regras da sua empresa. Seu cliente recebe respostas humanizadas em segundos, tira dúvidas, envia informações e sai pronto para o fechamento — mesmo de madrugada ou aos finais de semana.",
         tags: ["n8n", "WhatsApp API", "Claude AI", "Webhooks"],
-        ctaText: "Automatizar atendimento",
-        deliverables: [
-          "Atendente virtual 24/7 integrado ao WhatsApp comercial",
-          "Triagem automática de leads e encaminhamento para vendedores",
-          "Disparo de lembretes, confirmações e follow-up automático"
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer automação",
+        finalCtaText: "Automatizar meu atendimento agora",
+        valueHighlight: "Redução de até 80% no tempo de primeira resposta e zero leads perdidos fora do horário comercial.",
+        painPoints: [
+          "Clientes chamando no WhatsApp e desistindo porque demoram horas para receber a primeira resposta.",
+          "Equipe comercial gastando o dia inteiro respondendo perguntas repetitivas sobre preços, horários e endereço.",
+          "Falta de acompanhamento (follow-up) com orçamentos enviados que acabam esfriando por esquecimento.",
+          "Atendimento despadronizado dependendo de quem está disponível no momento."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>`
+        deliverables: [
+          "Agente de IA treinado com a base de conhecimento real do seu negócio (PDFs, tabelas, regras e tom de voz).",
+          "Triagem automática de leads identificando urgência, serviço desejado e perfil antes de passar ao humano.",
+          "Agendamento integrado com agenda ou envio direto dos dados qualificados para o seu CRM.",
+          "Disparo automático de confirmações, lembretes de consulta/reunião e mensagens de retorno.",
+          "Painel de controle e transferência imediata para um atendente humano sempre que necessário."
+        ],
+        steps: [
+          { num: "01", title: "Mapeamento do Fluxo", desc: "Analisamos suas perguntas frequentes, regras comerciais e o caminho ideal do cliente até a venda." },
+          { num: "02", title: "Treinamento & Conexão", desc: "Configuramos a IA no n8n/API oficial do WhatsApp e conectamos com sua agenda ou planilha." },
+          { num: "03", title: "Testes & Operação Assistida", desc: "Validamos cenários reais de conversa e acompanhamos os primeiros atendimentos ajustando respostas." }
+        ],
+        faqs: [
+          { q: "O robô parece engessado com aquelas opções 'Digite 1 ou 2'?", a: "Não. Utilizamos modelos avançados de IA que compreendem linguagem natural, áudios transcritos e contexto, conversando de forma fluida e educada." },
+          { q: "Consigo assumir a conversa manualmente quando quiser?", a: "Sim. A qualquer momento você ou sua equipe podem intervir na conversa pelo celular ou computador." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>`
       },
       {
         id: "criacao-sites",
         code: "02",
+        category: "PRESENÇA DIGITAL & CONVERSÃO",
         title: "Criação de Sites & Landing Pages",
-        shortDesc: "Sites institucionais e páginas de alta conversão com carregamento ultrarrápido, design limpo e foco em gerar contatos.",
-        fullDesc: "Projetamos sites modernos, responsivos para celular e otimizados para o Google, com arquitetura limpa, botões diretos de conversão e hospedagem de alta velocidade.",
-        tags: ["HTML5 / Tailwind", "Cloudflare", "SEO Técnico", "Mobile First"],
-        ctaText: "Criar meu site",
-        deliverables: [
-          "Design exclusivo alinhado à identidade visual da empresa",
-          "Carregamento rápido com certificado SSL e proteção CDN",
-          "Integração direta com WhatsApp, formulários e Google Analytics"
+        shortDesc: "Sites institucionais e landing pages ultrarrápidas, responsivas e focadas em gerar contatos.",
+        heroHeadline: "Sites modernos, ultrarrápidos e projetados para transformar visitantes em clientes reais",
+        fullDesc: "Sua vitrine digital precisa transmitir autoridade imediata no celular e no computador. Construímos sites institucionais e landing pages sob medida com carregamento instantâneo, estrutura persuasiva e integração direta com seus canais de venda.",
+        tags: ["Tailwind", "Cloudflare", "SEO", "Mobile First"],
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer criação de sites",
+        finalCtaText: "Solicitar orçamento para meu site",
+        valueHighlight: "Carregamento abaixo de 1 segundo em rede móvel 4G/5G com blindagem SSL e CDN global.",
+        painPoints: [
+          "Empresa sem site próprio ou dependendo apenas de perfil em rede social que não passa credibilidade corporativa.",
+          "Site antigo, lento, que abre desconfigurado no celular e faz o visitante fechar a aba em 3 segundos.",
+          "Investimento em anúncios no Google ou Instagram jogado fora por enviar tráfego para páginas confusas.",
+          "Dificuldade de encontrar a empresa nas buscas locais do Google."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>`
+        deliverables: [
+          "Layout exclusivo com design limpo, hierarquia visual clara e identidade alinhada à sua marca.",
+          "Desenvolvimento Mobile-First: leitura confortável e botões acessíveis em qualquer tamanho de smartphone.",
+          "Otimização técnica de velocidade, SEO on-page, metatags e indexação para buscadores.",
+          "Botões estratégicos de conversão conectados ao WhatsApp com mensagem pré-preenchida e formulários.",
+          "Publicação completa com domínio próprio, certificado HTTPS (cadeado de segurança) e proteção Cloudflare."
+        ],
+        steps: [
+          { num: "01", title: "Estrutura & Copywriting", desc: "Organizamos seus serviços, diferenciais e chamadas para ação de forma clara para o visitante." },
+          { num: "02", title: "Design & Codificação Limpa", desc: "Construímos a interface responsiva sem plugins pesados que deixam o site lento." },
+          { num: "03", title: "Publicação & Domínio", desc: "Configuramos DNS, certificado SSL e entregamos o site no ar pronto para receber clientes." }
+        ],
+        faqs: [
+          { q: "Preciso pagar mensalidade cara de plataforma para manter o site?", a: "Não. Entregamos o código limpo hospedado em infraestrutura moderna de altíssima disponibilidade e baixíssimo custo." },
+          { q: "Vocês ajudam a configurar meu domínio .com.br?", a: "Sim, cuidamos de toda a configuração técnica de DNS, redirecionamentos e certificado de segurança." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>`
       },
       {
         id: "vendas-crm",
         code: "03",
+        category: "GESTÃO COMERCIAL & FUNIL",
         title: "Vendas & Implantação de CRM",
-        shortDesc: "Organize seu funil comercial do primeiro contato ao fechamento, eliminando planilhas perdidas e leads esquecidos.",
-        fullDesc: "Implantamos e configuramos sistemas de CRM completos para sua equipe visualizar cada oportunidade em tempo real, com histórico de atendimento e alertas de retorno.",
-        tags: ["Chatwoot", "Pipedrive", "Funil Kanban", "Omnichannel"],
-        ctaText: "Implantar CRM",
-        deliverables: [
-          "Estruturação das etapas do funil de vendas sob medida",
-          "Entrada automática de leads vindos do site, Instagram e WhatsApp",
-          "Treinamento prático da equipe comercial para uso diário"
+        shortDesc: "Organize seu funil comercial do primeiro contato ao fechamento sem perder leads.",
+        heroHeadline: "Tenha controle visual de cada negociação e pare de perder vendas por falta de organização",
+        fullDesc: "Implantamos e estruturamos plataformas de CRM e atendimento centralizado (Omnichannel) para que nenhum lead fique esquecido no WhatsApp pessoal de vendedores ou em planilhas desatualizadas.",
+        tags: ["Chatwoot", "Pipedrive", "Kanban", "Omnichannel"],
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer implantação CRM",
+        finalCtaText: "Implantar CRM na minha empresa",
+        valueHighlight: "Visibilidade total de quanto dinheiro está em negociação, quem precisa de retorno hoje e taxa real de conversão.",
+        painPoints: [
+          "Leads chegando pelo Instagram, site e WhatsApp sem ninguém saber quem já foi atendido ou quem falta responder.",
+          "Conversas comerciais presas no celular particular de colaboradores sem histórico centralizado para a empresa.",
+          "Falta de previsão de faturamento porque não há um funil visual por etapas (Novo Lead, Proposta Enviada, Fechamento).",
+          "Vendedores esquecendo de cobrar retorno de propostas enviadas dias atrás."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`
+        deliverables: [
+          "Desenho completo do funil de vendas em formato Kanban adaptado ao ciclo comercial da sua empresa.",
+          "Centralização de canais (WhatsApp, Instagram, Formulários do Site) em uma única caixa de entrada.",
+          "Criação de etiquetas, motivos de perda, campos personalizados e alertas automáticos de follow-up.",
+          "Distribuição automática de leads entre atendentes e controle de permissões por usuário.",
+          "Treinamento prático de 1 hora com sua equipe para adoção imediata no dia a dia."
+        ],
+        steps: [
+          { num: "01", title: "Diagnóstico Comercial", desc: "Entendemos como os clientes chegam hoje e quais etapas existem até a assinatura ou pagamento." },
+          { num: "02", title: "Configuração & Integração", desc: "Parametrizamos o CRM, conectamos os canais de entrada e automatizamos a criação de cards." },
+          { num: "03", title: "Treinamento da Equipe", desc: "Capacitamos gestores e vendedores para operar o funil com disciplina e simplicidade." }
+        ],
+        faqs: [
+          { q: "Funciona para empresas pequenas com 1 a 5 vendedores?", a: "Sim! Quanto antes você organiza o processo comercial, mais fácil é escalar sem virar bagunça." },
+          { q: "Posso integrar o CRM com o Agente de IA da SenorLab?", a: "Perfeitamente. A IA faz a primeira triagem e já cria o card no CRM com o resumo da necessidade do cliente." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`
       },
       {
         id: "sistemas-web",
         code: "04",
+        category: "ENGENHARIA DE SOFTWARE",
         title: "Sistemas Web & SaaS Sob Medida",
-        shortDesc: "Painéis administrativos, portais de clientes, agendamentos e plataformas web construídas especificamente para sua regra de negócio.",
-        fullDesc: "Quando ferramentas prontas não atendem sua operação, desenvolvemos sistemas web sob medida com banco de dados seguro, controle de usuários e relatórios gerenciais.",
+        shortDesc: "Painéis administrativos, portais de clientes e plataformas web feitas para sua operação.",
+        heroHeadline: "Software desenhado exatamente para a regra de negócio da sua operação — sem adaptações forçadas",
+        fullDesc: "Quando planilhas atingem o limite ou sistemas prontos de mercado cobram caro por funções que você não usa, desenvolvemos sistemas web sob medida com banco de dados estruturado, autenticação segura e painéis intuitivos.",
         tags: ["Python", "APIs REST", "PostgreSQL", "Dashboards"],
-        ctaText: "Solicitar sistema",
-        deliverables: [
-          "Arquitetura limpa com painel administrativo intuitivo",
-          "Controle de permissões, logs e relatórios exportáveis",
-          "Hospedagem escalável e manutenção evolutiva"
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer sistemas web",
+        finalCtaText: "Solicitar projeto de sistema web",
+        valueHighlight: "Propriedade intelectual do seu fluxo operacional com interface limpa, rápida e acessível de qualquer navegador.",
+        painPoints: [
+          "Operação inteira dependente de dezenas de planilhas pesadas que travam ou sofrem alterações acidentais.",
+          "Softwares de prateleira que obrigam sua empresa a mudar o jeito de trabalhar por falta de flexibilidade.",
+          "Necessidade de oferecer um portal exclusivo para seus clientes acompanharem pedidos, documentos ou agendamentos.",
+          "Falta de relatórios gerenciais confiáveis com histórico auditável de quem alterou cada informação."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>`
+        deliverables: [
+          "Levantamento de requisitos, prototipação de telas e modelagem relacional de banco de dados.",
+          "Desenvolvimento Full-Stack com back-end robusto (Python/Node) e front-end responsivo.",
+          "Sistema completo de login, níveis de acesso (Administrador, Operador, Cliente) e logs de auditoria.",
+          "Dashboards com indicadores em tempo real e exportação de relatórios em PDF ou Excel/CSV.",
+          "Implantação em servidor em nuvem com rotinas automáticas de backup diário."
+        ],
+        steps: [
+          { num: "01", title: "Escopo & Arquitetura", desc: "Definimos telas, perfis de usuário e regras de negócio antes de escrever a primeira linha de código." },
+          { num: "02", title: "Entregas Iterativas", desc: "Você acompanha a evolução do sistema em ambiente de homologação com validações semanais." },
+          { num: "03", title: "Deploy & Documentação", desc: "Colocamos em produção com SSL, backups ativos e manual prático para os administradores." }
+        ],
+        faqs: [
+          { q: "O sistema funciona tanto no computador quanto no celular?", a: "Sim. Toda interface é desenvolvida de forma responsiva para operar com conforto em desktops, tablets e smartphones." },
+          { q: "Vocês oferecem suporte e evolução depois da entrega?", a: "Sim, oferecemos garantia técnica e planos flexíveis para novas funcionalidades conforme sua empresa cresce." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>`
       },
       {
         id: "integracoes-apis",
         code: "05",
+        category: "ORQUESTRAÇÃO & CONECTIVIDADE",
         title: "Integrações & APIs Corporativas",
-        shortDesc: "Conecte meios de pagamento, planilhas, ERPs e ferramentas internas para que os dados fluam sozinhos entre sistemas.",
-        fullDesc: "Eliminamos a redigitação manual criando pontes automáticas entre seu gateway de pagamento, emissão de cobranças, planilhas financeiras e notificações internas.",
-        tags: ["Pagamentos Pix", "Google Sheets", "REST / JSON", "Automação"],
-        ctaText: "Integrar sistemas",
-        deliverables: [
-          "Baixa automática de pagamentos e envio de comprovantes",
-          "Sincronização em tempo real entre formulários, CRM e planilhas",
-          "Monitoramento de falhas e alertas instantâneos"
+        shortDesc: "Conecte Pix, planilhas, ERPs e ferramentas internas para os dados fluírem sozinhos.",
+        heroHeadline: "Elimine o trabalho manual de copiar e colar dados conectando todos os seus sistemas via API",
+        fullDesc: "Criamos pontes seguras e automatizadas entre seu meio de pagamento, ERP, CRM, planilhas financeiras e notificações internas. Quando um evento acontece em uma plataforma, todas as outras são atualizadas em milissegundos.",
+        tags: ["Pix API", "Sheets", "REST / JSON", "Automação"],
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer integrações",
+        finalCtaText: "Integrar meus sistemas agora",
+        valueHighlight: "Zero erro de digitação humana e reconciliação instantânea entre vendas, financeiro e atendimento.",
+        painPoints: [
+          "Equipe perdendo horas copiando dados de pedidos de um sistema para lançar manualmente em outro.",
+          "Demora para liberar acesso ou confirmar pagamento Pix porque alguém precisa conferir o extrato manualmente.",
+          "Planilhas financeiras e de estoque sempre defasadas em relação às vendas reais do dia.",
+          "Ferramentas ótimas dentro da empresa que não conversam entre si."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>`
+        deliverables: [
+          "Integração com gateways de pagamento (Pix, Boleto, Cartão) via Webhooks em tempo real.",
+          "Sincronização bidirecional entre formulários web, CRM, Google Sheets, Notion e bancos de dados.",
+          "Disparo automático de recibos, avisos internos no WhatsApp/E-mail e geração de cadastros.",
+          "Tratamento de erros, filas de reenvio e alertas automáticos caso alguma API externa fique instável.",
+          "Documentação técnica clara dos fluxos e chaves de acesso."
+        ],
+        steps: [
+          { num: "01", title: "Auditoria de Sistemas", desc: "Verificamos as APIs e Webhooks disponíveis nas ferramentas que você já utiliza." },
+          { num: "02", title: "Desenvolvimento dos Conectores", desc: "Construímos os fluxos de transformação de dados e autenticação segura com tokens." },
+          { num: "03", title: "Homologação & Monitoramento", desc: "Simulamos transações reais para garantir integridade 100% dos dados antes de ativar." }
+        ],
+        faqs: [
+          { q: "E se um dos meus sistemas não tiver API moderna?", a: "Avaliamos alternativas via Webhooks, exportação agendada, banco de dados ou automação estruturada." },
+          { q: "Os dados trafegam com segurança?", a: "Sim, todas as integrações usam criptografia HTTPS/TLS e variáveis de ambiente protegidas." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>`
       },
       {
         id: "cloud-seguranca",
         code: "06",
+        category: "NUVEM, SEGURANÇA & CUSTOS",
         title: "Cloud, Segurança & Performance",
-        shortDesc: "Migração para nuvem, blindagem contra ataques, certificados SSL e aceleração global de sites e aplicações.",
-        fullDesc: "Configuramos sua infraestrutura em nuvem com foco em estabilidade, proteção contra quedas e controle rigoroso de custos operacionais.",
-        tags: ["AWS", "Google Cloud", "Cloudflare WAF", "SSL / DNS"],
-        ctaText: "Blindar operação",
-        deliverables: [
-          "Configuração de DNS, CDN e firewall de aplicação web (WAF)",
-          "Otimização de servidores Linux e backups automatizados",
-          "Monitoramento de disponibilidade e alertas de orçamento"
+        shortDesc: "Migração para nuvem, blindagem WAF, certificados SSL e aceleração de sites e sistemas.",
+        heroHeadline: "Infraestrutura em nuvem blindada, estável e com controle rigoroso de custos operacionais",
+        fullDesc: "Estruturamos servidores Linux, containers Docker, DNS corporativo e camadas de proteção Cloudflare para que suas aplicações fiquem rápidas, protegidas contra ataques e sem surpresas na fatura em dólar.",
+        tags: ["AWS", "GCP", "Cloudflare WAF", "SSL / DNS"],
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer cloud & segurança",
+        finalCtaText: "Blindar minha infraestrutura",
+        valueHighlight: "Alta disponibilidade com firewall ativo, backups automáticos e alertas inteligentes de orçamento.",
+        painPoints: [
+          "Site ou sistema saindo do ar em momentos de pico de acesso ou sofrendo tentativas de invasão e spam.",
+          "Medo de configurar AWS ou Google Cloud e receber uma fatura surpresa por falta de limites de orçamento.",
+          "Configurações de DNS e e-mail corporativo mal ajustadas fazendo mensagens caírem na caixa de Spam.",
+          "Ausência de backups automatizados fora do servidor principal."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`
+        deliverables: [
+          "Configuração completa de DNS, CDN global e Firewall de Aplicação Web (WAF) via Cloudflare.",
+          "Provisionamento de servidores Linux e ambientes Docker otimizados para baixo consumo de memória.",
+          "Ajuste fino de SPF, DKIM e DMARC para melhorar a entregabilidade dos e-mails do seu domínio.",
+          "Rotinas automatizadas de backup criptografado com testes de restauração.",
+          "Configuração de alertas de faturamento e monitoramento de uptime 24/7."
+        ],
+        steps: [
+          { num: "01", title: "Raio-X de Segurança & DNS", desc: "Auditamos exposições de porta, certificados, registros DNS e consumo atual." },
+          { num: "02", title: "Hardening & Otimização", desc: "Aplicamos regras de firewall, cache de borda e backups automáticos sem derrubar o serviço." },
+          { num: "03", title: "Relatório de Entrega", desc: "Entregamos todas as credenciais organizadas e painel de acompanhamento ativo." }
+        ],
+        faqs: [
+          { q: "Vocês atuam em servidores já contratados na AWS, Google Cloud ou VPS?", a: "Sim! Trabalhamos tanto na migração quanto na organização e blindagem de ambientes já existentes." },
+          { q: "A ativação do Cloudflare tira meu site do ar?", a: "Não. Fazemos a transição de DNS de forma planejada para manter continuidade total de acesso." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`
       },
       {
         id: "redes-wifi",
         code: "07",
-        title: "Redes Wi-Fi & Configuração de Roteadores",
-        shortDesc: "Configuração lógica de modens, roteadores e redes Mesh para eliminar quedas e zonas sem sinal (sem passagem de cabos externos).",
-        fullDesc: "Atendimento técnico presencial ou remoto focado na configuração inteligente de equipamentos de rede já existentes, separação de bandas, rede de visitantes e segurança lógica — sem obras ou cabeamento externo.",
-        tags: ["Wi-Fi Mesh", "Roteadores", "DNS Seguro", "Sem Cabeamento"],
-        ctaText: "Otimizar meu Wi-Fi",
-        deliverables: [
-          "Otimização de canais, frequências (2.4 GHz / 5 GHz) e repetidores",
-          "Configuração de rede isolada para clientes/visitantes",
-          "Blindagem de senhas, DNS seguro e diagnóstico de velocidade"
+        category: "REDES & CONECTIVIDADE SEM OBRA",
+        title: "Redes Wi-Fi & Roteadores",
+        shortDesc: "Configuração lógica de modens, roteadores e Wi-Fi Mesh sem passagem de cabos externos.",
+        heroHeadline: "Internet estável, sinal forte em todos os ambientes e rede segura — sem quebrar paredes nem passar cabos",
+        fullDesc: "Muitas vezes você já paga por uma internet rápida, mas sofre com quedas, lentidão em reuniões ou salas sem sinal por causa de roteadores mal configurados. Realizamos toda a engenharia lógica de modens, roteadores e sistemas Wi-Fi Mesh para extrair 100% da velocidade contratada.",
+        tags: ["Wi-Fi Mesh", "Roteadores", "DNS Seguro", "Sem Obra"],
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer otimização Wi-Fi",
+        finalCtaText: "Otimizar meu Wi-Fi agora",
+        valueHighlight: "Configuração lógica precisa de equipamentos, separação de rede para visitantes e zero obra ou cabeamento externo.",
+        painPoints: [
+          "Reuniões em vídeo travando ou sistema de caixa caindo mesmo com plano de internet de alta velocidade.",
+          "Salas, consultórios ou quartos onde o sinal Wi-Fi fica fraco ou desconecta toda hora.",
+          "Clientes e visitantes usando a mesma senha de Wi-Fi dos computadores internos da empresa (risco de segurança).",
+          "Conflito de IP e interferência entre o modem da operadora e roteadores/repetidores mal configurados."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>`
+        deliverables: [
+          "Diagnóstico de canais congestionados, largura de banda e posicionamento ideal dos equipamentos.",
+          "Configuração lógica completa de modens em modo Bridge, roteadores principais e nós Wi-Fi Mesh.",
+          "Separação inteligente de frequências (2.4 GHz para alcance e 5 GHz para máxima velocidade).",
+          "Criação de Rede Wi-Fi de Visitantes isolada, protegendo computadores, impressoras e arquivos internos.",
+          "Configuração de DNS seguro de baixa latência e blindagem administrativa contra acessos indevidos."
+        ],
+        steps: [
+          { num: "01", title: "Análise do Ambiente & Aparelhos", desc: "Mapeamos os equipamentos atuais, planta do local e pontos críticos de queda de sinal." },
+          { num: "02", title: "Configuração Lógica & Mesh", desc: "Ajustamos canais, roaming Wi-Fi, IP fixo para impressoras/PDV e rede isolada de visitantes." },
+          { num: "03", title: "Teste de Cobertura & Velocidade", desc: "Validamos latência e estabilidade em cada cômodo ou estação de trabalho." }
+        ],
+        faqs: [
+          { q: "Vocês fazem passagem de cabos pela parede ou eletrodutos?", a: "Não. Nosso foco é exclusivamente configuração lógica de modens, roteadores, repetidores e sistemas Wi-Fi Mesh sem obras ou cabeamento externo." },
+          { q: "Preciso comprar roteadores novos antes de chamar?", a: "Não necessariamente. Primeiro avaliamos seus aparelhos atuais e, se precisar ampliar cobertura, indicamos o modelo exato ideal." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>`
       },
       {
         id: "montagem-computadores",
         code: "08",
-        title: "Montagem de Computadores & Workstations",
-        shortDesc: "Consultoria de peças, montagem limpa, organização interna de cabos e instalação completa para escritórios ou uso pessoal.",
-        fullDesc: "Montamos máquinas sob medida para produtividade comercial, edição, engenharia ou uso pessoal/gamer, garantindo compatibilidade total de hardware, fluxo térmico otimizado e sistema pronto para trabalhar.",
-        tags: ["PC Corporativo", "Workstation", "Upgrade SSD/RAM", "Setup Limpo"],
-        ctaText: "Montar máquina",
-        deliverables: [
-          "Lista de peças otimizada pelo melhor custo-benefício para seu objetivo",
-          "Montagem física cuidadosa com organização interna (cable management)",
-          "Instalação limpa do sistema operacional, drivers e testes de estresse"
+        category: "HARDWARE & ESTAÇÃO DE TRABALHO",
+        title: "Montagem de PCs & Workstations",
+        shortDesc: "Consultoria de peças, montagem limpa e instalação completa para trabalho ou uso pessoal.",
+        heroHeadline: "Computadores e Workstations montados sob medida com máxima performance, silêncio e acabamento limpo",
+        fullDesc: "Evite gastar dinheiro em computadores prontos de loja com peças desbalanceadas ou fontes genéricas. Escolhemos cada componente de acordo com o seu orçamento e objetivo — seja produtividade corporativa, engenharia, edição ou uso pessoal/gamer — e entregamos a máquina montada e testada.",
+        tags: ["PC Escritório", "Workstation", "Upgrade SSD", "Setup Limpo"],
+        cardCtaText: "Ver detalhes",
+        cardCtaFullText: "Conhecer montagem de PCs",
+        finalCtaText: "Solicitar orçamento de montagem",
+        valueHighlight: "100% de compatibilidade entre peças, fluxo de ar otimizado e sistema limpo pronto para ligar e usar.",
+        painPoints: [
+          "Computadores lentos no escritório que fazem a equipe perder minutos preciosos a cada tarefa simples.",
+          "Insegurança na hora de comprar peças na internet sem saber se placa-mãe, processador, memória e fonte combinam.",
+          "Máquinas montadas às pressas com fios soltos por dentro, superaquecimento e barulho excessivo.",
+          "Computador novo cheio de programas inúteis de fábrica que consomem memória desde o primeiro dia."
         ],
-        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>`
+        deliverables: [
+          "Consultoria personalizada com lista de peças (orçamento enxuto ou alta performance) nos melhores fornecedores.",
+          "Montagem física cuidadosa com aplicação térmica de qualidade e organização interna de cabos (cable management).",
+          "Atualização de BIOS, ativação de perfis de memória (XMP/EXPO) e ajuste de curvas de refrigeração.",
+          "Instalação limpa do sistema operacional, drivers oficiais atualizados e softwares essenciais de produtividade.",
+          "Bateria de testes de estabilidade, temperatura e desempenho antes da entrega final."
+        ],
+        steps: [
+          { num: "01", title: "Orçamento de Peças", desc: "Definimos a configuração ideal para seu uso e enviamos os links diretos para você adquirir com segurança." },
+          { num: "02", title: "Montagem & Organização", desc: "Realizamos a montagem técnica limpa, gerenciamento de cabos e ajustes de BIOS." },
+          { num: "03", title: "Sistema & Testes", desc: "Instalamos o sistema operacional, validamos temperaturas sob carga e entregamos pronto." }
+        ],
+        faqs: [
+          { q: "Vocês também fazem upgrade (SSD e Memória RAM) em computadores antigos?", a: "Sim! Muitas vezes um upgrade bem planejado de SSD NVMe e memória RAM deixa um computador usado várias vezes mais rápido." },
+          { q: "Montam tanto máquinas para empresas quanto computadores pessoais?", a: "Sim, atendemos desde estações compactas de escritório até workstations de alto desempenho e setups pessoais." }
+        ],
+        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>`
       }
     ];
 
@@ -369,6 +622,32 @@
     let isSlidePaused = false;
     let slideInterval = null;
     let preselectedService = "Automações & Agentes de IA";
+    let currentServiceDetailId = "automacoes-ia";
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    function toggleMobileMenu(forceClose = false) {
+      const drawer = document.getElementById('mobile-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      if (!drawer || !btn) return;
+
+      const isCurrentlyOpen = !drawer.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isCurrentlyOpen;
+
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
 
     function updateActiveNav(page) {
       document.querySelectorAll('.nav-link').forEach(el => {
@@ -380,31 +659,90 @@
         activeEl.classList.remove('text-zinc-400');
         activeEl.classList.add('text-white', 'underline', 'decoration-[#E5B842]', 'underline-offset-8', 'decoration-2');
       }
+
+      document.querySelectorAll('.mobile-nav-link').forEach(el => {
+        el.classList.remove('text-white', 'bg-white/10', 'font-semibold');
+        el.classList.add('text-zinc-300', 'font-medium');
+      });
+      const activeMobileEl = document.getElementById(`mnav-${page}`);
+      if (activeMobileEl) {
+        activeMobileEl.classList.remove('text-zinc-300', 'font-medium');
+        activeMobileEl.classList.add('text-white', 'bg-white/10', 'font-semibold');
+      }
     }
 
     function renderSlideVisual(type) {
       if (type === "ia-crm") {
         return `
-          <div class="bg-[#111318]/80 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <span class="text-xs font-semibold text-zinc-200">Agente SenorLab · WhatsApp Business</span>
+          <div class="rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-[#EFEAE2] max-w-lg mx-auto lg:ml-auto">
+            <!-- Cabeçalho clássico WhatsApp -->
+            <div class="bg-[#075E54] px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-white/90 text-sm font-bold leading-none">←</span>
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#000080] border border-[#E5B842] flex items-center justify-center font-extrabold text-[11px] sm:text-xs text-white shrink-0">
+                  SL<span class="text-[#E5B842]">.</span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <p class="text-xs sm:text-sm font-bold leading-tight truncate">Agente SenorLab.</p>
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Online"></span>
+                  </div>
+                  <p class="text-[10px] text-emerald-200 leading-tight">online · integrado ao CRM</p>
+                </div>
               </div>
-              <span class="text-[11px] font-mono bg-[#000080] text-white px-2.5 py-0.5 rounded">TEMPO REAL</span>
+              <div class="flex items-center gap-2.5 text-white/90 shrink-0">
+                <svg class="w-4 h-4 hidden sm:block" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                <span class="text-[9px] font-mono font-bold bg-black/25 text-[#E5B842] px-2 py-0.5 rounded">TEMPO REAL</span>
+              </div>
             </div>
-            <div class="space-y-3 text-xs">
-              <div class="bg-white/10 border border-white/10 rounded-xl p-3 max-w-[85%]">
-                <p class="text-zinc-300 text-[10px] mb-1">Cliente · 14:02</p>
-                <p class="text-white">"Boa tarde! Quero automatizar o atendimento da minha clínica e organizar os agendamentos."</p>
+
+            <!-- Área de mensagens com fundo WhatsApp (#EFEAE2) -->
+            <div class="p-3.5 sm:p-4 space-y-2.5 text-xs relative"
+                 style="background-color: #EFEAE2; background-image: radial-gradient(#d5cec2 0.85px, transparent 0.85px); background-size: 16px 16px;">
+
+              <!-- Balão do Cliente (Branco) -->
+              <div class="relative bg-white text-[#111B21] rounded-xl rounded-tl-none px-3 py-2 shadow-xs max-w-[88%] border border-black/5">
+                <p class="text-[10px] font-bold text-[#075E54] mb-0.5">Cliente</p>
+                <p class="leading-snug text-[11px] sm:text-xs">
+                  Boa tarde! Quero automatizar o atendimento da minha clínica e organizar os agendamentos.
+                </p>
+                <div class="flex justify-end mt-1">
+                  <span class="text-[9px] text-zinc-500">14:02</span>
+                </div>
               </div>
-              <div class="bg-[#000080]/95 border border-blue-400/35 rounded-xl p-3 max-w-[88%] ml-auto">
-                <p class="text-[#E5B842] text-[10px] font-bold mb-1">IA SenorLab · 14:02 (2s)</p>
-                <p class="text-white">"Perfeito! Já identifiquei seu perfil. Registrei sua solicitação no CRM e liberei a agenda de diagnóstico para hoje às 16h."</p>
+
+              <!-- Balão do Agente IA (Verde WhatsApp com dois risquinhos azuis) -->
+              <div class="relative bg-[#D9FDD3] text-[#111B21] rounded-xl rounded-tr-none px-3 py-2 shadow-xs max-w-[90%] ml-auto border border-emerald-900/10">
+                <p class="text-[10px] font-bold text-[#000080] mb-0.5">IA SenorLab · resposta em 2s</p>
+                <p class="leading-snug text-[11px] sm:text-xs">
+                  Perfeito! Já identifiquei seu perfil. Registrei sua solicitação no CRM e liberei a agenda para hoje às 16h.
+                </p>
+                <div class="flex items-center justify-end gap-1 mt-1">
+                  <span class="text-[9px] text-zinc-600">14:02</span>
+                  <!-- Dois risquinhos de confirmação de leitura (Blue Ticks) -->
+                  <svg class="w-3.5 h-3.5 text-[#53BDEB]" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Lida">
+                    <path d="M1.5 6.5L4.8 9.8L11.5 2.2" />
+                    <path d="M6.5 6.5L9.8 9.8L16.5 2.2" />
+                  </svg>
+                </div>
               </div>
-              <div class="bg-emerald-500/15 border border-emerald-400/30 rounded-lg px-3 py-2 flex items-center justify-between text-emerald-300 font-medium">
+
+              <!-- Barra de status CRM conectado -->
+              <div class="bg-white/95 backdrop-blur-xs border border-emerald-700/20 rounded-lg px-3 py-1.5 flex items-center justify-between text-[#075E54] font-semibold text-[10px] sm:text-[11px] shadow-2xs">
                 <span>✓ Lead qualificado enviado ao Funil CRM</span>
-                <span class="font-mono text-[11px]">#CRM-104</span>
+                <span class="font-mono font-bold text-[#000080]">#CRM-104</span>
+              </div>
+            </div>
+
+            <!-- Rodapé simulando barra de digitação do WhatsApp -->
+            <div class="bg-[#F0F2F5] px-3 py-2 flex items-center gap-2 border-t border-black/5">
+              <div class="flex-1 bg-white rounded-full px-3 py-1.5 text-[10px] sm:text-[11px] text-zinc-400 flex items-center justify-between">
+                <span>Mensagem automática sincronizada...</span>
+                <span class="text-zinc-400">📎</span>
+              </div>
+              <div class="w-7 h-7 rounded-full bg-[#00A884] text-white flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 00-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/></svg>
               </div>
             </div>
           </div>
@@ -413,57 +751,66 @@
 
       if (type === "web-cloud") {
         return `
-          <div class="bg-[#111318]/75 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl text-white">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-1.5">
+          <div class="bg-[#111318]/75 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl text-white">
+            <div class="flex items-center justify-between mb-3.5 sm:mb-4 gap-2">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-[#E5B842]"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
               </div>
-              <span class="text-[11px] font-mono text-zinc-200 bg-black/50 px-3 py-0.5 rounded-full">https://suaempresa.com.br</span>
+              <span class="text-[10px] sm:text-[11px] font-mono text-zinc-200 bg-black/45 px-2.5 py-0.5 rounded-full truncate">https://suaempresa.com.br</span>
             </div>
-            <div class="grid grid-cols-2 gap-3 mb-3">
-              <div class="bg-black/50 border border-white/10 rounded-xl p-4">
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-2.5 sm:mb-3">
+              <div class="bg-black/45 border border-white/10 rounded-xl p-3 sm:p-4">
                 <p class="text-[11px] text-zinc-300">Velocidade Edge</p>
-                <p class="text-2xl font-extrabold text-white mt-1">99<span class="text-sm text-[#E5B842]">/100</span></p>
-                <p class="text-[11px] text-emerald-400 mt-1">CDN Global Ativo</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-white mt-1">99<span class="text-xs sm:text-sm text-[#E5B842]">/100</span></p>
+                <p class="text-[10px] sm:text-[11px] text-emerald-400 mt-1">CDN Global Ativo</p>
               </div>
-              <div class="bg-black/50 border border-white/10 rounded-xl p-4">
+              <div class="bg-black/45 border border-white/10 rounded-xl p-3 sm:p-4">
                 <p class="text-[11px] text-zinc-300">Conversão Mobile</p>
-                <p class="text-2xl font-extrabold text-white mt-1">+3.4x</p>
-                <p class="text-[11px] text-[#E5B842] mt-1">Botão Direto WhatsApp</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-white mt-1">+3.4x</p>
+                <p class="text-[10px] sm:text-[11px] text-[#E5B842] mt-1">Direto WhatsApp</p>
               </div>
             </div>
-            <div class="bg-black/50 border border-white/10 rounded-xl p-3.5 flex items-center justify-between">
+            <div class="bg-black/45 border border-white/10 rounded-xl p-3 sm:p-3.5 flex items-center justify-between gap-2">
               <div>
                 <p class="text-xs font-bold text-white">Certificado SSL + Proteção WAF</p>
-                <p class="text-[11px] text-zinc-300">Domínio blindado contra quedas e ataques</p>
+                <p class="text-[11px] text-zinc-300">Domínio blindado contra quedas</p>
               </div>
-              <span class="bg-[#E5B842] text-[#111318] text-[11px] font-extrabold px-2.5 py-1 rounded">ATIVO</span>
+              <span class="bg-[#E5B842] text-[#111318] text-[10px] sm:text-[11px] font-extrabold px-2.5 py-1 rounded shrink-0">ATIVO</span>
             </div>
           </div>
         `;
       }
 
-      if (type === "apis-flow") {
+      if (type === "systems-api") {
         return `
-          <div class="bg-[#111318]/80 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl text-white">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-              <span class="text-xs font-bold tracking-wider uppercase text-[#E5B842]">Orquestração & Webhooks</span>
-              <span class="text-[11px] font-mono text-zinc-300">24/7 CLOUD</span>
+          <div class="bg-[#111318]/80 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl text-white">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 sm:pb-3 mb-3 sm:mb-4 gap-2">
+              <span class="text-xs font-bold tracking-wide text-zinc-200 truncate">Arquitetura Conectada · API &amp; SaaS</span>
+              <span class="text-[10px] sm:text-[11px] font-mono text-[#E5B842] shrink-0">SYNC 99.9%</span>
             </div>
-            <div class="space-y-2.5 text-xs">
-              <div class="bg-black/45 border border-white/10 rounded-xl p-3 flex items-center justify-between">
-                <span>1. Pagamento Pix Confirmado</span>
-                <span class="text-emerald-400 font-mono font-bold">OK · 200</span>
+            <div class="space-y-2.5 sm:space-y-3 text-xs">
+              <div class="flex items-center justify-between bg-white/10 border border-white/10 rounded-xl p-2.5 sm:p-3 gap-2">
+                <div>
+                  <p class="font-bold text-white">Gateway Pix &amp; Cobranças</p>
+                  <p class="text-zinc-300 text-[11px]">Confirmação via Webhook</p>
+                </div>
+                <span class="text-emerald-400 font-mono font-bold text-[11px] shrink-0">200 OK</span>
               </div>
-              <div class="bg-black/45 border border-white/10 rounded-xl p-3 flex items-center justify-between">
-                <span>2. Planilha & CRM Atualizados</span>
-                <span class="text-emerald-400 font-mono font-bold">SYNC</span>
+              <div class="flex items-center justify-between bg-white/10 border border-white/10 rounded-xl p-2.5 sm:p-3 gap-2">
+                <div>
+                  <p class="font-bold text-white">Painel Gerencial &amp; SQL</p>
+                  <p class="text-zinc-300 text-[11px]">Relatórios e auditoria</p>
+                </div>
+                <span class="text-[#E5B842] font-mono font-bold text-[11px] shrink-0">ATIVO</span>
               </div>
-              <div class="bg-[#000080]/90 border border-blue-400/30 rounded-xl p-3 flex items-center justify-between">
-                <span>3. Comprovante Enviado no WhatsApp</span>
-                <span class="text-[#E5B842] font-mono font-bold">AUTO</span>
+              <div class="flex items-center justify-between bg-[#000080]/90 border border-blue-400/30 rounded-xl p-2.5 sm:p-3 gap-2">
+                <div>
+                  <p class="font-bold text-white">Notificação Automática</p>
+                  <p class="text-blue-200 text-[11px]">Zero redigitação manual</p>
+                </div>
+                <span class="bg-[#E5B842] text-[#111318] text-[10px] font-extrabold px-2 py-0.5 rounded shrink-0">AUTO</span>
               </div>
             </div>
           </div>
@@ -471,29 +818,29 @@
       }
 
       return `
-        <div class="grid grid-cols-4 gap-2.5 h-64 sm:h-72">
-          <div class="bg-[#111318]/85 backdrop-blur-md text-white rounded-xl p-3.5 flex flex-col justify-between border border-white/15 shadow-lg">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-2.5 sm:h-72">
+          <div class="bg-[#111318]/85 backdrop-blur-md text-white rounded-xl p-3.5 flex flex-col justify-between min-h-[115px] border border-white/15 shadow-lg">
             <span class="text-[10px] font-mono text-[#E5B842]">01</span>
             <div>
               <p class="text-xs font-bold leading-snug">PCs Corporativos</p>
               <p class="text-[10px] text-zinc-300 mt-1">Agilidade para escritórios</p>
             </div>
           </div>
-          <div class="bg-[#000080]/90 backdrop-blur-md text-white rounded-xl p-3.5 flex flex-col justify-between border border-blue-400/30 shadow-lg">
+          <div class="bg-[#000080]/90 backdrop-blur-md text-white rounded-xl p-3.5 flex flex-col justify-between min-h-[115px] border border-blue-400/25 shadow-lg">
             <span class="text-[10px] font-mono text-[#E5B842]">02</span>
             <div>
               <p class="text-xs font-bold leading-snug">Workstations</p>
-              <p class="text-[10px] text-blue-100 mt-1">Alto desempenho & fluxo térmico</p>
+              <p class="text-[10px] text-blue-200 mt-1">Alto desempenho térmico</p>
             </div>
           </div>
-          <div class="bg-[#1C1F26]/85 backdrop-blur-md text-white rounded-xl p-3.5 flex flex-col justify-between border border-white/15 shadow-lg">
+          <div class="bg-[#1C1F26]/85 backdrop-blur-md text-white rounded-xl p-3.5 flex flex-col justify-between min-h-[115px] border border-white/15 shadow-lg">
             <span class="text-[10px] font-mono text-[#E5B842]">03</span>
             <div>
               <p class="text-xs font-bold leading-snug">Wi-Fi Mesh</p>
-              <p class="text-[10px] text-zinc-300 mt-1">Sinal forte sem zonas mortas</p>
+              <p class="text-[10px] text-zinc-300 mt-1">Sinal forte sem quedas</p>
             </div>
           </div>
-          <div class="bg-white/95 backdrop-blur-md text-[#111318] rounded-xl p-3.5 flex flex-col justify-between border border-white shadow-lg">
+          <div class="bg-white/95 backdrop-blur-md text-[#111318] rounded-xl p-3.5 flex flex-col justify-between min-h-[115px] border border-white shadow-lg">
             <span class="text-[10px] font-mono font-bold text-[#000080]">04</span>
             <div>
               <p class="text-xs font-bold leading-snug">Zero Obra</p>
@@ -510,37 +857,33 @@
       const slide = HERO_SLIDES[activeSlideIndex];
 
       container.innerHTML = `
-        <div class="relative overflow-hidden bg-[#090A0F] text-white min-h-[470px] lg:min-h-[520px] flex items-center">
-          <!-- IMAGEM DE FUNDO EM MOVIMENTO (KEN BURNS) -->
-          <img
-            src="${slide.bgImage}"
-            onerror="this.onerror=null; this.src='${slide.fallbackImage}';"
-            alt="${slide.title}"
-            class="absolute inset-0 w-full h-full object-cover object-center ken-burns-bg opacity-85"
-          />
+        <div id="hero-touch-area" class="relative overflow-hidden bg-[#080A10] text-white select-none">
+          <div class="absolute inset-0 ${slide.fallbackClass} ken-burns-bg"></div>
+          <img src="${slide.imageSrc}"
+               alt=""
+               aria-hidden="true"
+               onerror="this.style.display='none'"
+               class="absolute inset-0 w-full h-full object-cover object-center ken-burns-bg opacity-95" />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#090B10]/95 via-[#090B10]/80 to-[#090B10]/45"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090B10]/85 via-transparent to-[#090B10]/45"></div>
 
-          <!-- CAMADA DE CONTRASTE PARA LEITURA NÍTIDA DAS LETRAS -->
-          <div class="absolute inset-0 bg-gradient-to-r from-[#090A0F]/95 via-[#090A0F]/75 to-[#090A0F]/35"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#090A0F]/70 via-transparent to-[#090A0F]/30"></div>
-
-          <!-- CONTEÚDO SOBREPOSTO -->
-          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center slide-content-enter">
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center slide-enter">
             <div class="lg:col-span-6">
-              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded mb-4 ${slide.badgeStyle}">
+              <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-2.5 sm:px-3 py-1 rounded mb-3 sm:mb-4 ${slide.badgeStyle}">
                 ${slide.badge}
               </span>
-              <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.12] mb-4 drop-shadow-sm">
+              <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] mb-3 sm:mb-4 text-white drop-shadow-sm">
                 ${slide.title}
               </h1>
-              <p class="text-sm sm:text-base text-zinc-200 max-w-xl leading-relaxed mb-7">
+              <p class="text-xs sm:text-base text-zinc-200 max-w-xl leading-relaxed mb-5 sm:mb-7">
                 ${slide.desc}
               </p>
-              <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="requestService('${slide.ctaService}')" class="${slide.ctaBtnClass} px-6 py-3 rounded-lg text-sm font-bold transition-all shadow-lg">
-                  ${slide.ctaLabel}
+              <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="openServiceDetail('${slide.serviceId}')" class="${slide.ctaBtnClass} px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold transition-all shadow-md">
+                  ${slide.ctaLabel} →
                 </button>
-                <button type="button" onclick="navigateTo('solucoes')" class="text-sm font-semibold text-white underline underline-offset-4 hover:text-[#E5B842] px-3 py-2 transition-colors">
-                  Ver todos os serviços →
+                <button type="button" onclick="navigateTo('solucoes')" class="text-xs sm:text-sm font-semibold text-white underline decoration-[#E5B842] underline-offset-4 hover:text-[#E5B842] transition-colors px-2 py-2">
+                  Ver todos os serviços
                 </button>
               </div>
             </div>
@@ -551,14 +894,13 @@
           </div>
         </div>
 
-        <!-- CONTROLES DO BANNER (ESTILO MICROSOFT) -->
-        <div class="bg-white border-b border-zinc-200 py-3.5">
-          <div class="max-w-7xl mx-auto px-4 flex items-center justify-center gap-5">
-            <button type="button" onclick="prevHeroSlide()" aria-label="Slide anterior" class="w-8 h-8 rounded-full border border-zinc-300 hover:border-[#000080] hover:text-[#000080] flex items-center justify-center text-zinc-700 transition-colors">
+        <div class="bg-white border-b border-zinc-200 py-3">
+          <div class="max-w-7xl mx-auto px-4 flex items-center justify-center gap-4 sm:gap-5">
+            <button type="button" onclick="prevHeroSlide()" aria-label="Slide anterior" class="w-8 h-8 rounded-full border border-zinc-300 hover:border-[#000080] hover:text-[#000080] active:bg-zinc-100 flex items-center justify-center text-zinc-700 transition-colors">
               ←
             </button>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
               ${HERO_SLIDES.map((_, idx) => `
                 <button type="button" onclick="goToHeroSlide(${idx})" aria-label="Ir para slide ${idx + 1}"
                         class="h-2.5 rounded-full transition-all ${idx === activeSlideIndex ? 'w-7 bg-[#000080]' : 'w-2.5 bg-zinc-300 hover:bg-zinc-400'}">
@@ -566,16 +908,39 @@
               `).join('')}
             </div>
 
-            <button type="button" onclick="toggleHeroPause()" aria-label="Pausar ou continuar slides" class="w-8 h-8 rounded-full border border-zinc-300 hover:border-[#000080] hover:text-[#000080] flex items-center justify-center text-xs font-bold text-zinc-700 transition-colors">
+            <button type="button" onclick="toggleHeroPause()" aria-label="Pausar ou continuar slides" class="w-8 h-8 rounded-full border border-zinc-300 hover:border-[#000080] hover:text-[#000080] active:bg-zinc-100 flex items-center justify-center text-xs font-bold text-zinc-700 transition-colors">
               ${isSlidePaused ? '▶' : '❚❚'}
             </button>
 
-            <button type="button" onclick="nextHeroSlide()" aria-label="Próximo slide" class="w-8 h-8 rounded-full border border-zinc-300 hover:border-[#000080] hover:text-[#000080] flex items-center justify-center text-zinc-700 transition-colors">
+            <button type="button" onclick="nextHeroSlide()" aria-label="Próximo slide" class="w-8 h-8 rounded-full border border-zinc-300 hover:border-[#000080] hover:text-[#000080] active:bg-zinc-100 flex items-center justify-center text-zinc-700 transition-colors">
               →
             </button>
           </div>
         </div>
       `;
+
+      attachSwipeListeners();
+    }
+
+    function attachSwipeListeners() {
+      const touchArea = document.getElementById('hero-touch-area');
+      if (!touchArea) return;
+
+      touchArea.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      touchArea.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) {
+            nextHeroSlide();
+          } else {
+            prevHeroSlide();
+          }
+        }
+      }, { passive: true });
     }
 
     function nextHeroSlide() {
@@ -609,28 +974,38 @@
 
     function renderServiceCards() {
       return SERVICES_CATALOG.map(srv => `
-        <div class="service-card bg-white border border-zinc-200 rounded-xl p-6 flex flex-col justify-between shadow-2xs">
+        <article onclick="openServiceDetail('${srv.id}')" class="service-card cursor-pointer h-full bg-white border border-zinc-200 rounded-xl p-3.5 sm:p-6 flex flex-col justify-between shadow-2xs group">
           <div>
-            <div class="flex items-center justify-between mb-5">
-              <div class="w-11 h-11 rounded-lg bg-[#111318] flex items-center justify-center shadow-xs">
+            <div class="flex items-center justify-between mb-3 sm:mb-5">
+              <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-lg bg-[#111318] group-hover:bg-[#000080] transition-colors flex items-center justify-center shadow-xs shrink-0">
                 ${srv.icon}
               </div>
-              <span class="text-xs font-mono font-semibold text-zinc-400">${srv.code}</span>
+              <span class="text-[11px] sm:text-xs font-mono font-semibold text-zinc-400">${srv.code}</span>
             </div>
-            <h3 class="text-lg font-bold text-[#111318] mb-2 leading-snug">${srv.title}</h3>
-            <p class="text-sm text-zinc-600 leading-relaxed mb-4">${srv.shortDesc}</p>
-            <div class="flex flex-wrap gap-1.5 mb-6">
-              ${srv.tags.map(t => `<span class="text-[11px] font-medium bg-[#F4F5F7] text-zinc-700 border border-zinc-200 px-2.5 py-0.5 rounded-md">${t}</span>`).join('')}
+            <h3 class="text-sm sm:text-lg font-bold text-[#111318] group-hover:text-[#000080] transition-colors mb-1.5 sm:mb-2 leading-snug">
+              ${srv.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-3 sm:mb-4">
+              ${srv.shortDesc}
+            </p>
+            <div class="flex flex-wrap gap-1 sm:gap-1.5 mb-4 sm:mb-6">
+              ${srv.tags.map(t => `<span class="text-[10px] sm:text-[11px] font-medium bg-[#F4F5F7] text-zinc-700 border border-zinc-200 px-1.5 sm:px-2.5 py-0.5 rounded-md">${t}</span>`).join('')}
             </div>
           </div>
-          <div class="pt-3 border-t border-zinc-100">
-            <button type="button" onclick="requestService('${srv.title}')" class="w-full bg-[#000080] hover:bg-[#0000A8] text-white text-xs font-bold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-2xs">
-              <span>${srv.ctaText}</span>
+          <div class="pt-2.5 sm:pt-3 border-t border-zinc-100 mt-auto">
+            <button type="button" onclick="event.stopPropagation(); openServiceDetail('${srv.id}')" class="w-full bg-[#000080] hover:bg-[#0000A8] active:bg-[#0000A8] text-white text-[11px] sm:text-xs font-bold py-2 sm:py-2.5 px-2.5 sm:px-4 rounded-lg transition-colors flex items-center justify-center gap-1 sm:gap-1.5 shadow-2xs">
+              <span class="sm:hidden">${srv.cardCtaText}</span>
+              <span class="hidden sm:inline">${srv.cardCtaFullText}</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
-        </div>
+        </article>
       `).join('');
+    }
+
+    function openServiceDetail(serviceId) {
+      currentServiceDetailId = serviceId;
+      navigateTo('servico-detalhe');
     }
 
     function requestService(serviceTitle) {
@@ -638,80 +1013,226 @@
       navigateTo('proposta');
     }
 
+    function renderServiceDetailPage(serviceId) {
+      const srv = SERVICES_CATALOG.find(s => s.id === serviceId) || SERVICES_CATALOG[0];
+
+      return `
+        <div class="page-fade">
+          <div class="bg-[#F4F5F7] border-b border-zinc-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <button type="button" onclick="navigateTo('home')" class="shrink-0 text-xs font-bold text-[#000080] hover:underline pr-2 border-r border-zinc-300">
+                ← Início
+              </button>
+              ${SERVICES_CATALOG.map(item => `
+                <button type="button" onclick="openServiceDetail('${item.id}')"
+                        class="shrink-0 text-xs px-3 py-1.5 rounded-full font-semibold transition-colors ${item.id === srv.id ? 'bg-[#000080] text-white shadow-2xs' : 'bg-white text-zinc-600 border border-zinc-200 hover:border-[#000080] hover:text-[#000080]'}">
+                  ${item.code}. ${item.title}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <section class="bg-[#111318] text-white border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+              <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="bg-[#E5B842] text-[#111318] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded">
+                  SERVIÇO ${srv.code} · ${srv.category}
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${srv.tags.map(t => `<span class="text-[11px] font-mono bg-white/10 text-zinc-200 border border-white/15 px-2.5 py-0.5 rounded">${t}</span>`).join('')}
+                </div>
+              </div>
+
+              <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] max-w-4xl mb-4">
+                ${srv.heroHeadline}
+              </h1>
+
+              <p class="text-sm sm:text-lg text-zinc-300 max-w-3xl leading-relaxed mb-6">
+                ${srv.fullDesc}
+              </p>
+
+              <div class="inline-flex items-start sm:items-center gap-3 bg-white/5 border border-white/15 rounded-xl px-4 py-3 max-w-3xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#E5B842] mt-1.5 sm:mt-0 shrink-0"></span>
+                <p class="text-xs sm:text-sm font-medium text-zinc-100">${srv.valueHighlight}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-8 space-y-10">
+              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-8 shadow-2xs">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Diagnóstico</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#111318] mt-1 mb-5">
+                  Sinais de que sua operação precisa deste serviço
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                  ${srv.painPoints.map(pain => `
+                    <div class="bg-[#F4F5F7] border border-zinc-200/80 rounded-xl p-4 flex items-start gap-3">
+                      <span class="w-5 h-5 rounded-full bg-[#111318] text-[#E5B842] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">!</span>
+                      <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${pain}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-8 shadow-2xs">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Escopo Técnico</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#111318] mt-1 mb-5">
+                  O que a SenorLab. entrega na prática
+                </h2>
+                <ul class="space-y-3.5">
+                  ${srv.deliverables.map(item => `
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-[#F4F5F7]/60 border border-zinc-100">
+                      <span class="w-6 h-6 rounded-full bg-[#000080] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                      <span class="text-xs sm:text-base text-zinc-800 leading-relaxed">${item}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-8 shadow-2xs">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Método de Trabalho</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#111318] mt-1 mb-6">
+                  Como conduzimos o projeto do início à entrega
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  ${srv.steps.map(st => `
+                    <div class="border border-zinc-200 rounded-xl p-4 sm:p-5 bg-[#F4F5F7]/40">
+                      <span class="inline-block font-mono text-xs font-extrabold bg-[#000080] text-white px-2.5 py-1 rounded mb-3">
+                        ETAPA ${st.num}
+                      </span>
+                      <h3 class="text-sm sm:text-base font-bold text-[#111318] mb-1.5">${st.title}</h3>
+                      <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">${st.desc}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-8 shadow-2xs">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Dúvidas Comuns</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#111318] mt-1 mb-5">
+                  Perguntas frequentes sobre ${srv.title}
+                </h2>
+                <div class="space-y-4">
+                  ${srv.faqs.map(faq => `
+                    <div class="border-b border-zinc-100 last:border-b-0 pb-4 last:pb-0">
+                      <h3 class="text-sm sm:text-base font-bold text-[#111318] mb-1.5">${faq.q}</h3>
+                      <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">${faq.a}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+              <div class="bg-[#000080] text-white rounded-2xl p-6 sm:p-7 shadow-xl border border-blue-900">
+                <span class="inline-block bg-[#E5B842] text-[#111318] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded mb-3">
+                  Pronto para avançar?
+                </span>
+                <h3 class="text-xl font-extrabold mb-2 leading-snug">
+                  ${srv.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-blue-100 leading-relaxed mb-6">
+                  Já entendeu como funciona? Preencha nosso formulário rápido para receber uma proposta sob medida com escopo e valores claros.
+                </p>
+
+                <button type="button" onclick="requestService('${srv.title}')" class="w-full bg-[#E5B842] hover:bg-amber-300 active:bg-amber-300 text-[#111318] font-extrabold text-xs sm:text-sm py-3.5 px-5 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2">
+                  <span>${srv.finalCtaText}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <div class="mt-5 pt-4 border-t border-white/15 space-y-2 text-xs text-blue-100">
+                  <p class="flex items-center gap-2"><span class="text-[#E5B842]">✓</span> Diagnóstico técnico sem compromisso</p>
+                  <p class="flex items-center gap-2"><span class="text-[#E5B842]">✓</span> Atendimento direto com especialista</p>
+                  <p class="flex items-center gap-2"><span class="text-[#E5B842]">✓</span> Resposta rápida em horário comercial</p>
+                </div>
+              </div>
+
+              <div class="bg-[#F4F5F7] border border-zinc-200 rounded-2xl p-5">
+                <p class="text-xs font-bold text-[#111318] mb-1">Prefere tirar uma dúvida rápida antes?</p>
+                <p class="text-xs text-zinc-600 mb-3">Fale diretamente com a equipe técnica da SenorLab. pelo WhatsApp.</p>
+                <a target="_blank" rel="noopener noreferrer"
+                   href="https://wa.me/5521999999999?text=${encodeURIComponent(`Olá! Li a página sobre "${srv.title}" no site da SenorLab. e gostaria de tirar uma dúvida.`)}"
+                   class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#111318] text-[#111318] hover:text-white border border-zinc-300 py-2.5 px-4 rounded-lg text-xs font-bold transition-colors">
+                  Conversar no WhatsApp →
+                </a>
+              </div>
+            </aside>
+          </section>
+        </div>
+      `;
+    }
+
     function renderHomePage() {
       return `
         <div class="page-fade">
-          <!-- VITRINE DE OFERTAS DINÂMICA COM FOTOS AO FUNDO -->
           <section id="ms-hero-container"></section>
 
-          <!-- BARRA DE ATALHOS RÁPIDOS COM ÍCONES -->
-          <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-              <button type="button" onclick="requestService('Automações & Agentes de IA')" class="group flex flex-col items-center gap-2.5 p-3 rounded-xl hover:bg-[#F4F5F7] transition-colors">
-                <div class="w-11 h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
+          <section class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-7 sm:py-10">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 text-center">
+              <button type="button" onclick="openServiceDetail('automacoes-ia')" class="group flex flex-col items-center gap-2 p-3 rounded-xl bg-[#F4F5F7]/60 sm:bg-transparent hover:bg-[#F4F5F7] transition-colors">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
                 </div>
-                <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Automação & IA</span>
+                <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Automação &amp; IA</span>
               </button>
 
-              <button type="button" onclick="requestService('Criação de Sites & Landing Pages')" class="group flex flex-col items-center gap-2.5 p-3 rounded-xl hover:bg-[#F4F5F7] transition-colors">
-                <div class="w-11 h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
+              <button type="button" onclick="openServiceDetail('criacao-sites')" class="group flex flex-col items-center gap-2 p-3 rounded-xl bg-[#F4F5F7]/60 sm:bg-transparent hover:bg-[#F4F5F7] transition-colors">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
                 </div>
                 <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Criação de Sites</span>
               </button>
 
-              <button type="button" onclick="requestService('Vendas & Implantação de CRM')" class="group flex flex-col items-center gap-2.5 p-3 rounded-xl hover:bg-[#F4F5F7] transition-colors">
-                <div class="w-11 h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
+              <button type="button" onclick="openServiceDetail('vendas-crm')" class="group flex flex-col items-center gap-2 p-3 rounded-xl bg-[#F4F5F7]/60 sm:bg-transparent hover:bg-[#F4F5F7] transition-colors">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 </div>
-                <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Vendas & CRM</span>
+                <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Vendas &amp; CRM</span>
               </button>
 
-              <button type="button" onclick="requestService('Montagem de Computadores & Workstations')" class="group flex flex-col items-center gap-2.5 p-3 rounded-xl hover:bg-[#F4F5F7] transition-colors">
-                <div class="w-11 h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <button type="button" onclick="openServiceDetail('redes-wifi')" class="group flex flex-col items-center gap-2 p-3 rounded-xl bg-[#F4F5F7]/60 sm:bg-transparent hover:bg-[#F4F5F7] transition-colors">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#000080]/10 text-[#000080] group-hover:bg-[#000080] group-hover:text-white flex items-center justify-center transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>
                 </div>
-                <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Redes & Workstations</span>
+                <span class="text-xs font-bold text-[#000080] underline underline-offset-4">Redes &amp; Wi-Fi</span>
               </button>
             </div>
           </section>
 
-          <!-- GRADE DE 8 SOLUÇÕES -->
-          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2 sm:pt-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-3">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Portfólio Técnico</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#111318] mt-1">
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#000080]">Portfólio Técnico</span>
+                <h2 class="text-xl sm:text-3xl font-extrabold text-[#111318] mt-1 leading-tight">
                   Soluções completas em software, nuvem, redes e hardware
                 </h2>
               </div>
-              <button type="button" onclick="navigateTo('solucoes')" class="text-sm font-bold text-[#000080] hover:underline self-start md:self-auto">
+              <button type="button" onclick="navigateTo('solucoes')" class="text-xs sm:text-sm font-bold text-[#000080] hover:underline self-start md:self-auto">
                 Ver especificações detalhadas →
               </button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
               ${renderServiceCards()}
             </div>
           </section>
 
-          <!-- BANNER PARA NEGÓCIOS (DESTAQUE AZUL MARINHO + DOURADO) -->
-          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
-            <div class="bg-[#000080] text-white rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-xl">
+          <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mt-14 sm:mt-20">
+            <div class="bg-[#000080] text-white rounded-2xl p-6 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 shadow-xl">
               <div class="max-w-2xl">
-                <span class="inline-block bg-[#E5B842] text-[#111318] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded mb-3">
-                  Para Empresas & Profissionais
+                <span class="inline-block bg-[#E5B842] text-[#111318] text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded mb-3">
+                  Para Empresas &amp; Profissionais
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">
+                <h2 class="text-xl sm:text-3xl font-extrabold mb-2.5 sm:mb-3 leading-snug">
                   Pronto para automatizar seu atendimento ou estruturar sua operação?
                 </h2>
-                <p class="text-sm sm:text-base text-blue-100 leading-relaxed">
+                <p class="text-xs sm:text-base text-blue-100 leading-relaxed">
                   Conte qual gargalo você quer resolver hoje — agente no WhatsApp, novo site, CRM comercial, configuração de roteadores ou montagem de computador — e enviamos uma proposta objetiva.
                 </p>
               </div>
-              <div class="flex flex-wrap gap-3 shrink-0">
-                <button type="button" onclick="navigateTo('proposta')" class="bg-[#E5B842] hover:bg-amber-300 text-[#111318] px-6 py-3.5 rounded-lg text-sm font-extrabold transition-colors shadow-md">
+              <div class="w-full sm:w-auto shrink-0">
+                <button type="button" onclick="navigateTo('proposta')" class="w-full sm:w-auto bg-[#E5B842] hover:bg-amber-300 active:bg-amber-300 text-[#111318] px-6 py-3.5 rounded-lg text-xs sm:text-sm font-extrabold transition-colors shadow-md text-center">
                   Solicitar Diagnóstico Agora
                 </button>
               </div>
@@ -723,37 +1244,37 @@
 
     function renderSolucoesPage() {
       return `
-        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-6">
+        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-5 sm:mb-6 py-1">
             ← Voltar ao Início
           </button>
-          <div class="max-w-3xl mb-12">
+          <div class="max-w-3xl mb-8 sm:mb-12">
             <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Catálogo Detalhado</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Nossas Soluções & Entregáveis</h1>
-            <p class="text-base text-zinc-600 leading-relaxed">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Nossas Soluções &amp; Entregáveis</h1>
+            <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
               Cada serviço da SenorLab. possui escopo claro, tecnologias consolidadas e entrega orientada a desempenho.
             </p>
           </div>
 
-          <div class="space-y-6">
+          <div class="space-y-5 sm:space-y-6">
             ${SERVICES_CATALOG.map(srv => `
-              <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-2xs">
+              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center shadow-2xs">
                 <div class="lg:col-span-7">
-                  <div class="flex items-center gap-3 mb-4">
+                  <div class="flex items-center gap-3 mb-3 sm:mb-4">
                     <div class="w-10 h-10 rounded-lg bg-[#111318] flex items-center justify-center shrink-0">
                       ${srv.icon}
                     </div>
                     <span class="text-xs font-mono font-bold text-zinc-400">SERVIÇO ${srv.code}</span>
                   </div>
-                  <h2 class="text-xl sm:text-2xl font-bold text-[#111318] mb-2">${srv.title}</h2>
+                  <h2 class="text-lg sm:text-2xl font-bold text-[#111318] mb-2">${srv.title}</h2>
                   <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-4">${srv.fullDesc}</p>
-                  <div class="flex flex-wrap gap-2">
-                    ${srv.tags.map(t => `<span class="text-xs font-medium bg-[#F4F5F7] text-zinc-700 border border-zinc-200 px-3 py-1 rounded-md">${t}</span>`).join('')}
+                  <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                    ${srv.tags.map(t => `<span class="text-xs font-medium bg-[#F4F5F7] text-zinc-700 border border-zinc-200 px-2.5 sm:px-3 py-1 rounded-md">${t}</span>`).join('')}
                   </div>
                 </div>
-                <div class="lg:col-span-5 bg-[#F4F5F7] border border-zinc-200 rounded-xl p-5">
+                <div class="lg:col-span-5 bg-[#F4F5F7] border border-zinc-200 rounded-xl p-4 sm:p-5">
                   <p class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">O que está incluído:</p>
-                  <ul class="space-y-2.5 text-sm text-zinc-700 mb-5">
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-700 mb-5">
                     ${srv.deliverables.map(item => `
                       <li class="flex items-start gap-2">
                         <span class="text-[#000080] font-bold">✓</span>
@@ -761,8 +1282,8 @@
                       </li>
                     `).join('')}
                   </ul>
-                  <button type="button" onclick="requestService('${srv.title}')" class="w-full bg-[#000080] hover:bg-[#0000A8] text-white py-2.5 px-4 rounded-lg text-sm font-bold transition-colors">
-                    ${srv.ctaText} →
+                  <button type="button" onclick="openServiceDetail('${srv.id}')" class="w-full bg-[#000080] hover:bg-[#0000A8] text-white py-3 px-4 rounded-lg text-xs sm:text-sm font-bold transition-colors">
+                    Explorar detalhes e contratar →
                   </button>
                 </div>
               </div>
@@ -777,56 +1298,61 @@
         {
           title: "Clínicas, Consultórios & Saúde",
           desc: "Agendamento automático no WhatsApp, confirmação de consultas sem fila na recepção, site institucional profissional e Wi-Fi separado para pacientes.",
-          solutions: ["Automações & Agentes de IA", "Criação de Sites & Landing Pages", "Redes Wi-Fi & Configuração de Roteadores"]
+          solutions: ["Automações & Agentes de IA", "Criação de Sites & Landing Pages", "Redes Wi-Fi & Roteadores"],
+          primaryServiceId: "automacoes-ia"
         },
         {
           title: "Imobiliárias & Corretores",
           desc: "Atendimento imediato 24/7 para leads de portais imobiliários, triagem de perfil de compra/locação e envio direto para o funil do CRM.",
-          solutions: ["Vendas & Implantação de CRM", "Automações & Agentes de IA", "Criação de Sites & Landing Pages"]
+          solutions: ["Vendas & Implantação de CRM", "Automações & Agentes de IA", "Criação de Sites & Landing Pages"],
+          primaryServiceId: "vendas-crm"
         },
         {
           title: "Escritórios de Advocacia & Contabilidade",
           desc: "Coleta automatizada de documentos iniciais, site de alta credibilidade, organização de prazos e montagem de estações de trabalho rápidas.",
-          solutions: ["Sistemas Web & SaaS Sob Medida", "Montagem de Computadores & Workstations", "Cloud, Segurança & Performance"]
+          solutions: ["Sistemas Web & SaaS Sob Medida", "Montagem de PCs & Workstations", "Cloud, Segurança & Performance"],
+          primaryServiceId: "sistemas-web"
         },
         {
           title: "Comércio, Lojas & Prestadores de Serviço",
           desc: "Landing pages para campanhas locais, catálogo digital no WhatsApp, configuração de roteadores no ponto de venda e máquinas para caixa/gestão.",
-          solutions: ["Criação de Sites & Landing Pages", "Redes Wi-Fi & Configuração de Roteadores", "Montagem de Computadores & Workstations"]
+          solutions: ["Criação de Sites & Landing Pages", "Redes Wi-Fi & Roteadores", "Montagem de PCs & Workstations"],
+          primaryServiceId: "redes-wifi"
         },
         {
           title: "Profissionais Autônomos & Home Office",
           desc: "Montagem de computadores sob medida para trabalho ou uso pessoal, otimização de rede Wi-Fi residencial e presença digital profissional.",
-          solutions: ["Montagem de Computadores & Workstations", "Redes Wi-Fi & Configuração de Roteadores", "Criação de Sites & Landing Pages"]
+          solutions: ["Montagem de PCs & Workstations", "Redes Wi-Fi & Roteadores", "Criação de Sites & Landing Pages"],
+          primaryServiceId: "montagem-computadores"
         }
       ];
 
       return `
-        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-6">
+        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-5 sm:mb-6 py-1">
             ← Voltar ao Início
           </button>
-          <div class="max-w-3xl mb-12">
+          <div class="max-w-3xl mb-8 sm:mb-12">
             <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Aplicação Prática</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Segmentos Atendidos</h1>
-            <p class="text-base text-zinc-600 leading-relaxed">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Segmentos Atendidos</h1>
+            <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
               Adaptamos nossas soluções de software, automação e hardware à rotina real de cada tipo de operação.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             ${segments.map(seg => `
-              <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs">
+              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-8 flex flex-col justify-between shadow-2xs">
                 <div>
-                  <h2 class="text-xl font-bold text-[#111318] mb-3">${seg.title}</h2>
-                  <p class="text-sm text-zinc-600 leading-relaxed mb-5">${seg.desc}</p>
-                  <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Soluções recomendadas:</p>
-                  <div class="flex flex-wrap gap-2 mb-6">
-                    ${seg.solutions.map(s => `<span class="text-xs font-medium bg-[#F4F5F7] text-[#111318] border border-zinc-200 px-3 py-1 rounded-md">${s}</span>`).join('')}
+                  <h2 class="text-lg sm:text-xl font-bold text-[#111318] mb-2.5">${seg.title}</h2>
+                  <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4 sm:mb-5">${seg.desc}</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Soluções recomendadas:</p>
+                  <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
+                    ${seg.solutions.map(s => `<span class="text-xs font-medium bg-[#F4F5F7] text-[#111318] border border-zinc-200 px-2.5 py-1 rounded-md">${s}</span>`).join('')}
                   </div>
                 </div>
-                <button type="button" onclick="requestService('${seg.solutions[0]}')" class="bg-[#000080] hover:bg-[#0000A8] text-white text-xs font-bold px-4 py-2.5 rounded-lg self-start transition-colors">
-                  Solicitar projeto para este segmento →
+                <button type="button" onclick="openServiceDetail('${seg.primaryServiceId}')" class="w-full sm:w-auto bg-[#000080] hover:bg-[#0000A8] text-white text-xs font-bold px-4 py-3 sm:py-2.5 rounded-lg self-start transition-colors text-center">
+                  Ver detalhes da solução recomendada →
                 </button>
               </div>
             `).join('')}
@@ -872,33 +1398,33 @@
             "Consultoria de peças e montagem limpa de PCs / Workstations",
             "Instalação de sistema operacional e testes de desempenho"
           ],
-          cta: "Montagem de Computadores & Workstations"
+          cta: "Montagem de PCs & Workstations"
         }
       ];
 
       return `
-        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-6">
+        <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-5 sm:mb-6 py-1">
             ← Voltar ao Início
           </button>
-          <div class="max-w-3xl mb-12">
+          <div class="max-w-3xl mb-8 sm:mb-12">
             <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Formatos de Contratação</span>
-            <h1 class="text-3xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Pacotes & Escopos Sob Medida</h1>
-            <p class="text-base text-zinc-600 leading-relaxed">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-[#111318] mt-1 mb-3">Pacotes &amp; Escopos Sob Medida</h1>
+            <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
               Escolha o formato mais próximo da sua necessidade atual ou solicite um orçamento personalizado combinando serviços.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
             ${plans.map(p => `
-              <div class="${p.featured ? 'bg-[#000080] text-white border-[#000080] shadow-xl' : 'bg-white text-[#111318] border-zinc-200'} border rounded-2xl p-7 flex flex-col justify-between">
+              <div class="${p.featured ? 'bg-[#000080] text-white border-[#000080] shadow-xl' : 'bg-white text-[#111318] border-zinc-200'} border rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
                 <div>
                   <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4 ${p.featured ? 'bg-[#E5B842] text-[#111318]' : 'bg-[#F4F5F7] text-zinc-700'}">
                     ${p.tag}
                   </span>
-                  <h2 class="text-2xl font-extrabold mb-2">${p.name}</h2>
-                  <p class="text-sm ${p.featured ? 'text-blue-100' : 'text-zinc-600'} leading-relaxed mb-6">${p.desc}</p>
-                  <ul class="space-y-3 text-sm mb-8">
+                  <h2 class="text-xl sm:text-2xl font-extrabold mb-2">${p.name}</h2>
+                  <p class="text-xs sm:text-sm ${p.featured ? 'text-blue-100' : 'text-zinc-600'} leading-relaxed mb-6">${p.desc}</p>
+                  <ul class="space-y-3 text-xs sm:text-sm mb-8">
                     ${p.items.map(i => `
                       <li class="flex items-start gap-2.5">
                         <span class="${p.featured ? 'text-[#E5B842]' : 'text-[#000080]'} font-bold">✓</span>
@@ -907,7 +1433,7 @@
                     `).join('')}
                   </ul>
                 </div>
-                <button type="button" onclick="requestService('${p.cta}')" class="w-full py-3 px-4 rounded-lg text-sm font-bold transition-colors ${p.featured ? 'bg-[#E5B842] text-[#111318] hover:bg-amber-300' : 'bg-[#000080] text-white hover:bg-[#0000A8]'}">
+                <button type="button" onclick="requestService('${p.cta}')" class="w-full py-3.5 sm:py-3 px-4 rounded-lg text-xs sm:text-sm font-bold transition-colors ${p.featured ? 'bg-[#E5B842] text-[#111318] hover:bg-amber-300' : 'bg-[#000080] text-white hover:bg-[#0000A8]'}">
                   Cotar ${p.name} →
                 </button>
               </div>
@@ -919,50 +1445,50 @@
 
     function renderPropostaPage() {
       return `
-        <div class="page-fade max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-6">
+        <div class="page-fade max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10">
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-bold text-[#000080] hover:underline mb-5 sm:mb-6 py-1">
             ← Voltar ao Início
           </button>
 
-          <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-10 shadow-sm">
             <span class="text-xs font-bold uppercase tracking-widest text-[#000080]">Atendimento Direto</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111318] mt-1 mb-2">Solicitar Proposta ou Diagnóstico</h1>
-            <p class="text-sm sm:text-base text-zinc-600 mb-8">
+            <h1 class="text-xl sm:text-3xl font-extrabold text-[#111318] mt-1 mb-2">Solicitar Proposta ou Diagnóstico</h1>
+            <p class="text-xs sm:text-base text-zinc-600 mb-6 sm:mb-8">
               Preencha os dados abaixo para enviarmos uma proposta objetiva com prazo e escopo definidos.
             </p>
 
-            <form onsubmit="handleProposalSubmit(event)" class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <form onsubmit="handleProposalSubmit(event)" class="space-y-4 sm:space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Seu Nome *</label>
-                  <input type="text" id="lead-name" required placeholder="Ex.: Carlos Mendes" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#000080]" />
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">Seu Nome *</label>
+                  <input type="text" id="lead-name" required placeholder="Ex.: Carlos Mendes" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#000080]" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Empresa (ou Uso Pessoal)</label>
-                  <input type="text" id="lead-company" placeholder="Ex.: Clínica Vida / Uso Pessoal" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#000080]" />
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">Empresa (ou Uso Pessoal)</label>
+                  <input type="text" id="lead-company" placeholder="Ex.: Clínica Vida / Uso Pessoal" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#000080]" />
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">WhatsApp / Telefone *</label>
-                  <input type="tel" id="lead-phone" required placeholder="(21) 99999-9999" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#000080]" />
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">WhatsApp / Telefone *</label>
+                  <input type="tel" id="lead-phone" required placeholder="(21) 99999-9999" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#000080]" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Serviço Principal *</label>
-                  <select id="lead-service" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#000080]">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">Serviço Principal *</label>
+                  <select id="lead-service" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#000080]">
                     ${SERVICES_CATALOG.map(s => `<option value="${s.title}" ${s.title === preselectedService ? 'selected' : ''}>${s.title}</option>`).join('')}
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-2">Descreva brevemente sua necessidade *</label>
-                <textarea id="lead-notes" rows="4" required placeholder="Conte o que você precisa estruturar, automatizar ou montar..." class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-[#000080]"></textarea>
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5 sm:mb-2">Descreva brevemente sua necessidade *</label>
+                <textarea id="lead-notes" rows="4" required placeholder="Conte o que você precisa estruturar, automatizar ou montar..." class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#000080]"></textarea>
               </div>
 
               <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                <p class="text-xs text-zinc-500">Resposta rápida em horário comercial · contato@senorlab.com.br</p>
+                <p class="text-xs text-zinc-500 text-center sm:text-left">Resposta rápida em horário comercial · contato@senorlab.com.br</p>
                 <button type="submit" class="w-full sm:w-auto bg-[#000080] hover:bg-[#0000A8] text-white px-8 py-3.5 rounded-lg text-sm font-bold transition-colors shadow-sm">
                   Enviar Solicitação →
                 </button>
@@ -990,17 +1516,20 @@
         <p class="mb-3 text-zinc-700">Preparamos o resumo do seu pedido para <strong>${service}</strong>. Clique abaixo para enviar direto no WhatsApp da SenorLab. e agilizar seu atendimento:</p>
         <a target="_blank" rel="noopener noreferrer"
            href="https://wa.me/5521999999999?text=${encodeURIComponent(`Olá! Sou ${name} (${company}). Gostaria de proposta para: ${service}.\nDetalhes: ${notes}\nContato: ${phone}`)}"
-           class="inline-flex items-center gap-2 bg-[#000080] hover:bg-[#0000A8] text-white px-4 py-2.5 rounded-lg text-xs font-bold">
+           class="inline-flex items-center justify-center w-full sm:w-auto gap-2 bg-[#000080] hover:bg-[#0000A8] text-white px-4 py-3 rounded-lg text-xs font-bold">
           Continuar no WhatsApp →
         </a>
       `;
     }
 
     function navigateTo(page) {
+      toggleMobileMenu(true);
       const root = document.getElementById('app-root');
-      updateActiveNav(page);
+      updateActiveNav(page === 'servico-detalhe' ? 'solucoes' : page);
 
-      if (page === 'solucoes') {
+      if (page === 'servico-detalhe') {
+        root.innerHTML = renderServiceDetailPage(currentServiceDetailId);
+      } else if (page === 'solucoes') {
         root.innerHTML = renderSolucoesPage();
       } else if (page === 'segmentos') {
         root.innerHTML = renderSegmentosPage();
