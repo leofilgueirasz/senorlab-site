@@ -42,7 +42,7 @@
       .service-card:hover {
         transform: translateY(-4px);
         border-color: #4682B4;
-        box-shadow: 0 16px 34px -12px rgba(70, 130, 180, 0.24);
+        box-shadow: 0 18px 36px -14px rgba(17, 19, 24, 0.14);
       }
     }
     .no-scrollbar::-webkit-scrollbar {
@@ -110,8 +110,8 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#4682B4] selection:text-white">
 
-  <!-- CABEÇALHO SLIM & EXECUTIVO COM PERFIL MINIMALISTA E MENU MOBILE -->
-  <header class="sticky top-0 z-40 bg-[#111318] text-white border-b border-white/10">
+  <!-- CABEÇALHO SLIM & EXECUTIVO COM VIDRO TRANSLÚCIDO -->
+  <header class="sticky top-0 z-40 bg-[#111318]/95 backdrop-blur-md text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-2">
       <button type="button" onclick="navigateTo('home')" class="brand-logo text-2xl sm:text-3xl flex items-baseline focus:outline-none group shrink-0">
         <span class="font-bold text-white tracking-tight">Senor</span><span class="font-normal text-zinc-300">Lab</span>
@@ -124,7 +124,7 @@
         <button type="button" onclick="navigateTo('solucoes')" id="nav-solucoes" class="nav-link text-zinc-400 hover:text-white transition-colors">Soluções</button>
         <button type="button" onclick="navigateTo('segmentos')" id="nav-segmentos" class="nav-link text-zinc-400 hover:text-white transition-colors">Segmentos</button>
         <button type="button" onclick="navigateTo('planos')" id="nav-planos" class="nav-link text-zinc-400 hover:text-white transition-colors">Planos</button>
-        <button type="button" onclick="navigateTo('proposta')" class="bg-[#4682B4] hover:bg-[#36648B] text-white border border-white/15 px-4 py-2 rounded-lg font-semibold transition-colors shadow-sm">
+        <button type="button" onclick="navigateTo('proposta')" class="bg-[#4682B4]/90 hover:bg-[#4682B4] text-white border border-white/20 backdrop-blur-xs px-4 py-2 rounded-lg font-semibold transition-all shadow-sm">
           Solicitar Proposta
         </button>
       </nav>
@@ -155,7 +155,7 @@
           </button>
 
           <!-- Dropdown Minimalista Estilo Visitante / Conta Conectada -->
-          <div id="account-popover" class="hidden absolute right-0 mt-2.5 w-72 rounded-2xl bg-[#0D131D] text-white border border-white/15 shadow-2xl p-4 z-50 page-fade">
+          <div id="account-popover" class="hidden absolute right-0 mt-2.5 w-72 rounded-2xl bg-[#0D131D]/95 backdrop-blur-md text-white border border-white/15 shadow-2xl p-4 z-50 page-fade">
             <div id="account-popover-content"></div>
           </div>
         </div>
@@ -173,7 +173,7 @@
     </div>
 
     <!-- Gaveta de Navegação Mobile -->
-    <div id="mobile-drawer" class="hidden md:hidden bg-[#161922] border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
+    <div id="mobile-drawer" class="hidden md:hidden bg-[#161922]/95 backdrop-blur-md border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
       <button type="button" onclick="navigateTo('home')" id="mnav-home" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold text-white bg-white/10">
         Início
       </button>
@@ -197,7 +197,7 @@
     </div>
   </header>
 
-  <!-- MODAL DE AUTENTICAÇÃO (LOGIN / CADASTRO COM GOOGLE, APPLE/ICLOUD, FACEBOOK E E-MAIL) -->
+  <!-- MODAL DE AUTENTICAÇÃO -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white text-[#111318] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-zinc-200 relative page-fade max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeAuthModal()" aria-label="Fechar janela de login" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold">
@@ -212,7 +212,6 @@
         <p class="text-xs text-zinc-500">Portal do Cliente &amp; Gestão de Serviços</p>
       </div>
 
-      <!-- Botões de Login Social: Google, Apple/iCloud e Facebook -->
       <div class="space-y-2.5 mb-5">
         <button type="button" onclick="loginWithSocial('Google')" class="w-full bg-white hover:bg-zinc-50 active:bg-zinc-100 text-[#111318] border border-zinc-300 font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -245,7 +244,6 @@
         <div class="grow border-t border-zinc-200"></div>
       </div>
 
-      <!-- Abas Entrar / Criar Conta -->
       <div class="grid grid-cols-2 bg-[#F4F5F7] p-1 rounded-xl mb-4 border border-zinc-200">
         <button type="button" onclick="switchAuthTab('login')" id="tab-auth-login" class="py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors">
           Entrar
@@ -286,7 +284,7 @@
   <!-- CONTEÚDO PRINCIPAL (NAVEGAÇÃO NA MESMA ABA) -->
   <main id="app-root" class="flex-grow"></main>
 
-  <!-- FAIXA SOCIAL: CONECTE-SE COM A SENORLAB (GRID 2x2 SIMÉTRICO NO MOBILE) -->
+  <!-- FAIXA SOCIAL: CONECTE-SE COM A SENORLAB -->
   <section class="border-t border-zinc-200 bg-[#F4F5F7] mt-14 sm:mt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-5">
       <div class="flex items-center gap-2.5">
@@ -326,17 +324,20 @@
     </div>
   </section>
 
-  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <!-- BOTÃO FLUTUANTE WHATSAPP COM BOLINHA VERDE PISCANDO & ACABAMENTO TRANSLÚCIDO SLIM -->
   <a href="https://wa.me/5521999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20SenorLab.%20e%20gostaria%20de%20um%20or%C3%A7amento."
      target="_blank"
      rel="noopener noreferrer"
      aria-label="Falar no WhatsApp"
-     class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 bg-[#4682B4] hover:bg-[#36648B] text-white border border-white/20 shadow-xl rounded-full p-3.5 sm:px-4 sm:py-3 flex items-center gap-2.5 transition-transform active:scale-95 sm:hover:scale-105">
-    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E5B842] animate-pulse"></span>
-    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+     class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 bg-[#111318]/90 hover:bg-[#111318] backdrop-blur-md text-white border border-white/15 shadow-2xl rounded-full p-3.5 sm:px-4 sm:py-3 flex items-center gap-2.5 transition-all active:scale-95 sm:hover:scale-105 group">
+    <span class="relative flex h-2.5 w-2.5 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+    </span>
+    <svg class="w-5 h-5 text-emerald-400 group-hover:scale-105 transition-transform" fill="currentColor" viewBox="0 0 24 24">
       <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
     </svg>
-    <span class="text-xs font-semibold tracking-wide hidden sm:inline">Falar no WhatsApp</span>
+    <span class="text-xs font-semibold tracking-wide hidden sm:inline text-white">Falar no WhatsApp</span>
   </a>
 
   <!-- RODAPÉ -->
@@ -379,53 +380,63 @@
     </div>
   </footer>
   <script>
+    const WHATSAPP_NUMBER = "5521999999999";
+
+    function getWhatsAppUrl(customMessage = "Olá! Vim pelo site da SenorLab. e gostaria de um orçamento.") {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(customMessage)}`;
+    }
+
     const HERO_SLIDES = [
       {
-        badge: "NOVIDADE · IA & CRM INTEGRADOS",
+        id: "slide-ia",
+        badge: "AGENTE DE IA 24/7 + CRM",
         badgeStyle: "bg-[#E5B842] text-[#111318]",
-        title: "Atendimento inteligente 24/7 que vende e agenda no automático",
-        desc: "Conectamos agentes de IA no WhatsApp diretamente ao seu CRM para qualificar leads, responder dúvidas e agendar reuniões sem intervenção manual.",
+        title: "Atendimento inteligente que responde na hora e organiza seu funil",
+        desc: "Agentes de IA no WhatsApp conectados ao seu CRM para qualificar leads, agendar atendimentos e registrar oportunidades automaticamente.",
         ctaLabel: "Conhecer Agentes de IA",
-        ctaBtnClass: "bg-[#4682B4] hover:bg-[#36648B] text-white",
+        ctaBtnClass: "bg-[#4682B4] hover:bg-[#36648B] text-white border border-sky-300/30",
         serviceId: "automacoes-ia",
         visualType: "ia-crm",
-        imageSrc: "assets/banner-ia.jpg",
+        imageSrc: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80",
         fallbackClass: "fallback-banner-1"
       },
       {
-        badge: "PRESENÇA DIGITAL DE ALTA CONVERSÃO",
-        badgeStyle: "bg-[#4682B4] text-white",
-        title: "Sites rápidos, responsivos e pensados para transformar visitas em clientes",
-        desc: "Desenvolvemos sites institucionais e landing pages modernas, otimizadas para Google e prontas para receber tráfego pago com máxima velocidade.",
-        ctaLabel: "Explorar Criação de Sites",
+        id: "slide-sites",
+        badge: "PRESENÇA DIGITAL & CONVERSÃO",
+        badgeStyle: "bg-white/95 text-[#111318]",
+        title: "Sites e landing pages rápidos, responsivos e prontos para captar clientes",
+        desc: "Estrutura pensada para celular e computador, carregamento leve, foco em conversão e integração direta com WhatsApp e formulários.",
+        ctaLabel: "Ver Criação de Sites",
         ctaBtnClass: "bg-[#E5B842] hover:bg-amber-300 text-[#111318]",
         serviceId: "criacao-sites",
         visualType: "web-cloud",
-        imageSrc: "assets/banner-sites.jpg",
+        imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
         fallbackClass: "fallback-banner-2"
       },
       {
-        badge: "ENGENHARIA SOB MEDIDA",
-        badgeStyle: "bg-white text-[#111318]",
-        title: "Sistemas Web, Painéis Gerenciais e Integrações entre Plataformas",
-        desc: "Elimine planilhas manuais e processos desconectados. Criamos plataformas internas, APIs e integrações financeiras seguras para sua operação escalar.",
-        ctaLabel: "Ver Sistemas & APIs",
-        ctaBtnClass: "bg-[#4682B4] hover:bg-[#36648B] text-white",
+        id: "slide-sistemas",
+        badge: "ENGENHARIA DE SOFTWARE & APIS",
+        badgeStyle: "bg-[#E5B842] text-[#111318]",
+        title: "Sistemas sob medida, integrações e automações que eliminam trabalho manual",
+        desc: "Conectamos ferramentas, automatizamos rotinas repetitivas e desenvolvemos aplicações web alinhadas ao fluxo real do seu negócio.",
+        ctaLabel: "Explorar Sistemas & APIs",
+        ctaBtnClass: "bg-[#4682B4] hover:bg-[#36648B] text-white border border-sky-300/30",
         serviceId: "sistemas-web",
         visualType: "systems-api",
-        imageSrc: "assets/banner-sistemas.jpg",
+        imageSrc: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&q=80",
         fallbackClass: "fallback-banner-3"
       },
       {
-        badge: "INFRAESTRUTURA & HARDWARE",
-        badgeStyle: "bg-[#E5B842] text-[#111318]",
-        title: "Redes Wi-Fi Mesh estáveis e montagem limpa de PCs & Workstations",
-        desc: "Configuração lógica precisa de roteadores sem quebra de parede e montagem personalizada de máquinas para escritórios, edição ou uso pessoal.",
-        ctaLabel: "Conhecer Suporte & Hardware",
-        ctaBtnClass: "bg-[#4682B4] hover:bg-[#36648B] text-white",
+        id: "slide-hardware",
+        badge: "REDES WI-FI & MONTAGEM DE PCs",
+        badgeStyle: "bg-white/95 text-[#111318]",
+        title: "Wi-Fi estável e computadores montados sob medida para trabalhar ou jogar",
+        desc: "Configuração lógica de roteadores e redes sem pontos cegos, além de montagem limpa de PCs de escritório, workstations e setups gamer.",
+        ctaLabel: "Ver Redes & Montagem de PC",
+        ctaBtnClass: "bg-[#E5B842] hover:bg-amber-300 text-[#111318]",
         serviceId: "montagem-computadores",
-        visualType: "infra-hw",
-        imageSrc: "assets/banner-hardware.jpg",
+        visualType: "infra-grid",
+        imageSrc: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1600&q=80",
         fallbackClass: "fallback-banner-4"
       }
     ];
@@ -434,382 +445,282 @@
       {
         id: "automacoes-ia",
         code: "01",
-        category: "AUTOMAÇÃO & INTELIGÊNCIA ARTIFICIAL",
+        category: "Inteligência Artificial",
         title: "Automações & Agentes de IA",
-        shortDesc: "Agentes no WhatsApp 24/7 para atendimento, triagem e agendamento automático.",
-        heroHeadline: "Atendimento inteligente 24 horas por dia no WhatsApp sem perder nenhum cliente",
-        fullDesc: "Sua equipe não precisa mais responder às mesmas perguntas manualmente ou perder vendas fora do horário comercial. Projetamos agentes de Inteligência Artificial treinados com as regras reais do seu negócio para atender, qualificar, tirar dúvidas e agendar reuniões em segundos.",
-        tags: ["WhatsApp API", "Agentes IA", "Atendimento 24/7", "n8n / Python"],
-        cardCtaText: "Ver detalhes",
+        shortDesc: "Atendimento automatizado 24/7, triagem de clientes, respostas inteligentes e fluxos conectados ao seu operação.",
+        cardCtaText: "Ver Agentes IA",
         cardCtaFullText: "Conhecer Agentes de IA",
-        finalCtaText: "Quero automatizar meu atendimento",
-        valueHighlight: "Resposta média em menos de 3 segundos, 24 horas por dia, 7 dias por semana.",
+        finalCtaText: "Solicitar Agente de IA",
+        heroHeadline: "Atendimento 24/7 no WhatsApp com IA que qualifica clientes e agenda sem fila",
+        fullDesc: "Implantamos agentes de inteligência artificial treinados com as regras, preços e serviços da sua empresa para responder contatos na hora, filtrar oportunidades e encaminhar o que importa.",
+        valueHighlight: "Reduz tempo de espera, evita perda de leads fora do horário comercial e libera sua equipe de perguntas repetitivas.",
+        tags: ["WhatsApp", "Atendimento 24/7", "Fluxos"],
         painPoints: [
-          "Clientes mandam mensagem à noite ou no fim de semana e fecham com o concorrente por falta de resposta rápida.",
-          "Equipe comercial gasta horas respondendo perguntas repetitivas de preço, endereço e disponibilidade.",
-          "Leads chegam pelo Instagram ou Google, mas esfriam antes mesmo de alguém abrir a conversa.",
-          "Falta de padronização no atendimento e esquecimento de follow-ups importantes."
+          "Clientes mandam mensagem à noite ou no fim de semana e só recebem resposta no dia seguinte — quando já fecharam com outro concorrente.",
+          "A equipe perde horas respondendo sempre as mesmas dúvidas de preço, endereço, horário ou disponibilidade.",
+          "Contatos entram no WhatsApp sem triagem e ninguém sabe quem está pronto para fechar ou apenas tirando dúvida solta."
         ],
         deliverables: [
-          "Treinamento de Agente de IA personalizado com catálogo, preços, políticas e tom de voz da sua marca.",
-          "Integração direta com WhatsApp Business, Instagram Direct ou chat do seu site.",
-          "Qualificação automática de leads com envio imediato para o CRM ou notificação para o vendedor humano.",
-          "Agendamento automático integrado ao Google Agenda ou sistema interno da clínica/escritório.",
-          "Transferência inteligente para atendimento humano sempre que o cliente solicitar ou em casos complexos."
+          "Fluxo conversacional estruturado com linguagem natural e tom da sua marca",
+          "Qualificação automática de leads, coleta de dados e agendamento ou direcionamento",
+          "Integração com planilhas, CRM, agendas ou notificações em tempo real",
+          "Painel de acompanhamento e testes completos antes de colocar no ar"
         ],
         steps: [
-          { num: "01", title: "Mapeamento do Fluxo", desc: "Analisamos suas conversas atuais, dúvidas frequentes e critérios de qualificação de clientes." },
-          { num: "02", title: "Treinamento & Integração", desc: "Configuramos a base de conhecimento da IA, conectamos ao WhatsApp e integramos com sua agenda/CRM." },
-          { num: "03", title: "Testes & Go-Live", desc: "Simulamos cenários reais com você, ajustamos respostas e colocamos o agente em produção assistida." }
+          { num: "01", title: "Mapeamento do Atendimento", desc: " Levantamos as perguntas mais comuns, regras do negócio e o caminho ideal até o fechamento." },
+          { num: "02", title: "Construção & Integração", desc: "Configuramos o agente de IA, os gatilhos automáticos e a conexão com seu CRM ou WhatsApp." },
+          { num: "03", title: "Validação & Ativação", desc: "Testamos cenários reais, ajustamos respostas e ativamos o fluxo com monitoramento inicial." }
         ],
         faqs: [
-          { q: "O agente parece um robô engessado com opções 'digite 1 ou 2'?", a: "Não. Utilizamos modelos de linguagem modernos que entendem contexto, áudios transcritos e linguagem natural, conversando como um atendente bem treinado." },
-          { q: "Consigo assumir a conversa a qualquer momento?", a: "Sim. Sempre que você ou sua equipe enviarem uma mensagem manualmente, a IA pausa automaticamente naquela conversa." }
+          { q: "O cliente percebe que é um robô travado?", a: "Não. Estruturamos respostas diretas, naturais e objetivas, com transbordo humano sempre que o caso exigir negociação ou exceção." },
+          { q: "Consigo atualizar informações de serviços e horários depois?", a: "Sim. O fluxo é modular e permite ajustes rápidos conforme sua operação evolui." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>`
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
       },
       {
         id: "criacao-sites",
         code: "02",
-        category: "WEB & ALTA CONVERSÃO",
+        category: "Web & Conversão",
         title: "Criação de Sites & Landing Pages",
-        shortDesc: "Sites institucionais e landing pages rápidas, responsivas e prontas para converter.",
-        heroHeadline: "Sites modernos, ultra-rápidos e projetados para transformar visitantes em clientes reais",
-        fullDesc: "Um site lento, amador ou difícil de navegar no celular faz você perder credibilidade nos primeiros 5 segundos. Criamos páginas institucionais e landing pages de alta conversão com design limpo, carregamento instantâneo e estrutura otimizada para Google e tráfego pago.",
-        tags: ["Sites Institucionais", "Landing Pages", "SEO Técnico", "Mobile-First"],
-        cardCtaText: "Ver detalhes",
-        cardCtaFullText: "Conhecer Criação de Sites",
-        finalCtaText: "Solicitar orçamento do meu site",
-        valueHighlight: "Design exclusivo, carregamento otimizado para 4G/5G e botão direto para WhatsApp e CRM.",
+        shortDesc: "Sites institucionais e páginas de alta conversão, responsivos, rápidos e otimizados para gerar contatos.",
+        cardCtaText: "Ver Sites & Pages",
+        cardCtaFullText: "Conhecer Sites & Landing Pages",
+        finalCtaText: "Solicitar Meu Site",
+        heroHeadline: "Sites e landing pages rápidos, responsivos e feitos para transformar visitas em contatos",
+        fullDesc: "Desenvolvemos páginas modernas com foco em clareza, carregamento ágil no celular e caminhos diretos para WhatsApp ou formulário de orçamento.",
+        valueHighlight: "Visual limpo que transmite credibilidade imediata e estrutura pensada para não desperdiçar cliques de anúncios ou redes sociais.",
+        tags: ["Responsivo", "SEO Base", "Conversão"],
         painPoints: [
-          "Seu negócio depende só de redes sociais e não transmite autoridade profissional no Google.",
-          "Você investe em anúncios no Instagram ou Google, mas o visitante entra na página e sai sem chamar.",
-          "Seu site atual demora para abrir no celular ou fica desconfigurado em telas menores.",
-          "Falta de rastreamento (Pixel Meta / Google Analytics) para medir quantos contatos cada campanha gera."
+          "Seu site atual demora a abrir no celular, quebra em telas menores ou passa aspecto amador para quem visita pela primeira vez.",
+          "Você investe em tráfego ou indicações, mas a página não deixa claro o que você faz nem facilita o contato.",
+          "Depender de templates pesados ou lentos prejudica a experiência do usuário e a taxa de conversão."
         ],
         deliverables: [
-          "Layout exclusivo com arquitetura visual limpa alinhada à identidade da sua empresa.",
-          "Desenvolvimento 100% responsivo (Mobile-First) com foco em velocidade e Core Web Vitals.",
-          "Copywriting estruturado com chamadas claras para ação (WhatsApp, formulário e agendamento).",
-          "SEO técnico inicial (meta tags, sitemap, URLs amigáveis) para indexação rápida no Google.",
-          "Configuração completa de domínio próprio, certificado SSL (cadeado seguro) e hospedagem."
+          "Layout sob medida adaptado para celular, tablet e desktop",
+          "Estrutura focada em proposta de valor, prova e chamada para ação",
+          "Botões integrados ao WhatsApp com mensagem contextualizada e formulário de leads",
+          "Boas práticas de SEO técnico base, metatags e publicação em domínio próprio"
         ],
         steps: [
-          { num: "01", title: "Briefing & Estrutura", desc: "Definimos objetivos, público-alvo, páginas necessárias e referências visuais." },
-          { num: "02", title: "Design & Desenvolvimento", desc: "Construímos o layout responsivo, textos persuasivos e integrações com WhatsApp/formulários." },
-          { num: "03", title: "Publicação & Domínio", desc: "Publicamos no seu domínio oficial com SSL ativo e entregamos pronto para receber tráfego." }
+          { num: "01", title: "Estrutura & Copy", desc: "Definimos a hierarquia das seções, argumentos principais e pontos de conversão da página." },
+          { num: "02", title: "Desenvolvimento Responsivo", desc: "Construímos a interface com foco em performance, tipografia legível e acabamento limpo." },
+          { num: "03", title: "Publicação & Testes", desc: "Configuramos domínio, SSL, checamos dispositivos e entregamos o site pronto para receber visitas." }
         ],
         faqs: [
-          { q: "Já preciso ter domínio e hospedagem comprados?", a: "Não precisa. Orientamos na compra no seu próprio CPF/CNPJ ou cuidamos de toda a configuração técnica para você." },
-          { q: "O site funciona bem tanto no celular quanto no computador?", a: "Sim, projetamos primeiro para a experiência mobile (onde está mais de 80% do tráfego) e adaptamos perfeitamente para desktop." }
+          { q: "O site funciona bem no celular?", a: "Sim. Priorizamos a experiência mobile desde o início, já que a maior parte do acesso hoje vem de smartphones." },
+          { q: "Posso usar meu próprio domínio (.com.br)?", a: "Sim, orientamos e configuramos o apontamento do seu domínio com certificado de segurança SSL." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>`
-      },
-      {
-        id: "vendas-crm",
-        code: "03",
-        category: "GESTÃO COMERCIAL & FUNIL",
-        title: "Vendas & Implantação de CRM",
-        shortDesc: "Organização de funil de vendas, captação de leads e automação de follow-up.",
-        heroHeadline: "Pare de perder vendas no WhatsApp: organize cada oportunidade em um funil visual e previsível",
-        fullDesc: "Quando os contatos ficam espalhados em conversas soltas do WhatsApp ou planilhas desatualizadas, ninguém sabe quem já recebeu proposta, quem precisa de retorno hoje ou quanto dinheiro está na mesa. Implantamos e configuramos seu CRM comercial sob medida.",
-        tags: ["Funil Kanban", "Gestão de Leads", "Follow-up", "Automação Comercial"],
-        cardCtaText: "Ver detalhes",
-        cardCtaFullText: "Conhecer Vendas & CRM",
-        finalCtaText: "Estruturar meu CRM comercial",
-        valueHighlight: "Visão clara de todas as negociações em aberto e alertas automáticos para nunca esquecer um retorno.",
-        painPoints: [
-          "Vendedores esquecem de cobrar retorno de orçamentos enviados dias atrás.",
-          "Gestor não tem visibilidade de quantos leads entraram na semana e por que não fecharam.",
-          "Contatos ficam presos no celular pessoal de um colaborador sem histórico centralizado.",
-          "Retrabalho manual para cadastrar leads que vêm do site, Instagram ou formulários."
-        ],
-        deliverables: [
-          "Desenho completo das etapas do funil de vendas (Novo Lead, Qualificado, Proposta Enviada, Negociação, Fechado).",
-          "Implantação e configuração personalizada da plataforma de CRM ideal para o porte da sua equipe.",
-          "Integração automática para leads do site, landing pages e WhatsApp caírem direto no funil.",
-          "Automação de tarefas e lembretes de follow-up para cada etapa da negociação.",
-          "Treinamento prático da equipe comercial para adoção rápida sem burocracia."
-        ],
-        steps: [
-          { num: "01", title: "Diagnóstico Comercial", desc: "Entendemos seu ciclo de venda, canais de entrada e gargalos atuais da equipe." },
-          { num: "02", title: "Configuração & Integrações", desc: "Montamos as colunas do funil, campos obrigatórios, tags e conexões com WhatsApp/Site." },
-          { num: "03", title: "Treinamento & Acompanhamento", desc: "Capacitamos os usuários e validamos os primeiros relatórios de conversão." }
-        ],
-        faqs: [
-          { q: "Serve para equipes pequenas de 1 a 5 vendedores?", a: "Com certeza. Quanto antes você organiza o processo comercial, mais fácil é crescer sem caos operacional." },
-          { q: "Funciona integrado ao Agente de IA no WhatsApp?", a: "Sim! O agente qualifica o cliente no WhatsApp e já cria o card no CRM com todo o resumo da conversa." }
-        ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>`
       },
       {
         id: "sistemas-web",
-        code: "04",
-        category: "SOFTWARE SOB MEDIDA",
+        code: "03",
+        category: "Engenharia de Software",
         title: "Sistemas Web & SaaS Sob Medida",
-        shortDesc: "Plataformas internas, portais do cliente e painéis gerenciais escaláveis.",
-        heroHeadline: "Software desenhado exatamente para o fluxo da sua empresa — sem adaptações forçadas",
-        fullDesc: "Planilhas gigantes travando e softwares prontos cheios de funções que você não usa atrasam sua empresa. Desenvolvemos sistemas web modernos, portais do cliente e painéis operacionais com banco de dados seguro e controle de acesso por perfil.",
-        tags: ["SaaS", "Portais Web", "Dashboards", "Banco de Dados"],
-        cardCtaText: "Ver detalhes",
+        shortDesc: "Aplicações web, portais, painéis administrativos e ferramentas internas construídas para o seu modelo de negócio.",
+        cardCtaText: "Ver Sistemas Web",
         cardCtaFullText: "Conhecer Sistemas Web",
-        finalCtaText: "Orçar meu sistema sob medida",
-        valueHighlight: "Arquitetura limpa, acesso via navegador de qualquer lugar e código 100% documentado.",
+        finalCtaText: "Solicitar Sistema Sob Medida",
+        heroHeadline: "Sistemas web e painéis sob medida para centralizar operações que planilhas não dão conta",
+        fullDesc: "Criamos aplicações web, áreas restritas, dashboards gerenciais e fluxos internos personalizados para organizar dados, permissões e processos da sua empresa.",
+        valueHighlight: "Substitui controles manuais propensos a erro por um sistema centralizado, acessível de qualquer navegador.",
+        tags: ["Web Apps", "Dashboards", "Banco de Dados"],
         painPoints: [
-          "Operação dependente de dezenas de planilhas que corrompem ou geram erros de digitação.",
-          "Necessidade de um portal exclusivo para seus clientes acompanharem pedidos, documentos ou chamados.",
-          "Falta de controle de permissões sobre quem pode editar ou visualizar dados sensíveis.",
-          "Sistemas antigos lentos que só funcionam em um único computador do escritório."
+          "A operação depende de várias planilhas soltas, arquivos duplicados ou conversas espalhadas sem histórico confiável.",
+          "Ferramentas genéricas de mercado são engessadas demais ou cobram caro por recursos que você não usa.",
+          "Falta visibilidade gerencial sobre status de pedidos, clientes, atendimentos ou produtividade."
         ],
         deliverables: [
-          "Levantamento funcional, prototipação de telas e modelagem do banco de dados.",
-          "Desenvolvimento web completo (front-end responsivo + back-end seguro com autenticação).",
-          "Painéis gerenciais com indicadores, filtros, busca rápida e exportação de relatórios.",
-          "Controle de perfis de acesso (Administrador, Operador, Cliente).",
-          "Deploy em nuvem com rotinas automáticas de backup e documentação técnica."
+          "Modelagem de dados e arquitetura alinhada às regras do seu negócio",
+          "Interfaces web limpas com níveis de acesso, cadastros, filtros e relatórios",
+          "Fluxos de status, histórico de movimentações e exportação de dados",
+          "Documentação essencial e entrega progressiva por etapas"
         ],
         steps: [
-          { num: "01", title: "Escopo & Protótipo", desc: "Mapeamos regras de negócio e desenhamos o fluxo das telas antes de escrever código." },
-          { num: "02", title: "Desenvolvimento Iterativo", desc: "Entregas semanais funcionais para você acompanhar e validar cada módulo." },
-          { num: "03", title: "Implantação & Suporte", desc: "Colocamos no ar em ambiente seguro e treinamos sua equipe para operar." }
+          { num: "01", title: "Levantamento de Regras", desc: "Detalhamos telas, perfis de usuário, dados necessários e regras de negócio." },
+          { num: "02", title: "Desenvolvimento Iterativo", desc: "Construímos o sistema em módulos funcionais com validação contínua." },
+          { num: "03", title: "Implantação & Treinamento", desc: "Subimos o ambiente, testamos fluxos críticos e orientamos a equipe no uso diário." }
         ],
         faqs: [
-          { q: "Posso começar com uma primeira versão enxuta (MVP) e evoluir depois?", a: "Sim, recomendamos exatamente essa abordagem para colocar o sistema em uso rápido e expandir conforme o retorno." },
-          { q: "O sistema funciona no celular e no computador?", a: "Sim, toda a interface é responsiva e acessível direto pelo navegador sem precisar instalar nada." }
+          { q: "Preciso ter um sistema grande logo de cara?", a: "Não. Podemos começar por um MVP enxuto com as funções essenciais e expandir em fases conforme o retorno aparece." },
+          { q: "O sistema pode ser acessado pelo celular e computador?", a: "Sim, aplicações web responsivas funcionam no navegador em desktops, notebooks e celulares." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`
       },
       {
-        id: "integracoes-apis",
-        code: "05",
-        category: "CONECTIVIDADE DE DADOS",
-        title: "Integrações & APIs",
-        shortDesc: "Conexão entre ERP, CRM, gateways de pagamento, planilhas e automações.",
-        heroHeadline: "Faça todos os seus sistemas conversarem entre si em tempo real sem redigitação manual",
-        fullDesc: "Quando um cliente paga no Pix, preenche um formulário ou fecha um pedido, seus sistemas deveriam atualizar tudo automaticamente. Construímos integrações via API e Webhooks conectando ERP, CRM, meios de pagamento, planilhas e WhatsApp.",
-        tags: ["REST API", "Webhooks", "Pix / Pagamentos", "ERP & CRM"],
-        cardCtaText: "Ver detalhes",
-        cardCtaFullText: "Conhecer Integrações & APIs",
-        finalCtaText: "Integrar meus sistemas agora",
-        valueHighlight: "Zero digitação duplicada, baixa automática de pagamentos e sincronização instantânea.",
+        id: "vendas-crm",
+        code: "04",
+        category: "Comercial & Funil",
+        title: "Vendas & Implantação de CRM",
+        shortDesc: "Estruturação de funil comercial, captura de leads, acompanhamento de oportunidades e previsibilidade de vendas.",
+        cardCtaText: "Ver Vendas & CRM",
+        cardCtaFullText: "Conhecer Vendas & CRM",
+        finalCtaText: "Estruturar Meu CRM",
+        heroHeadline: "Funil comercial organizado e CRM implantado para nenhum lead esfriar no caminho",
+        fullDesc: "Estruturamos seu processo comercial com etapas claras, campos essenciais, captura de contatos e rotina de acompanhamento para aumentar a conversão.",
+        valueHighlight: "Transforma mensagens soltas em um funil mensurável, mostrando exatamente onde estão as oportunidades e o que precisa de ação.",
+        tags: ["Funil de Vendas", "Leads", "Automação"],
         painPoints: [
-          "Equipe perde horas copiando dados de um sistema para outro todos os dias.",
-          "Demora para liberar acesso ou confirmar pedidos porque a baixa de pagamento é manual.",
-          "Erros humanos frequentes em cadastros duplicados entre financeiro e comercial.",
-          "Ferramentas excelentes que trabalham isoladas sem compartilhar informações."
+          "Leads entram por vários canais e ninguém sabe quem recebeu retorno, quem pediu proposta ou quem precisa de follow-up.",
+          "O fechamento depende apenas da memória do vendedor ou de anotações informais.",
+          "Não há clareza sobre quantos contatos viram reunião, proposta enviada e venda concluída."
         ],
         deliverables: [
-          "Desenvolvimento de conectores REST API e receptores de Webhooks de alta disponibilidade.",
-          "Integração com gateways de pagamento (Pix, boleto, cartão) para atualização automática de status.",
-          "Sincronização bidirecional entre ERP, CRM, Google Sheets e bancos de dados.",
-          "Logs de auditoria e alertas automáticos em caso de falha na comunicação entre plataformas.",
-          "Documentação completa dos endpoints e chaves configuradas."
+          "Desenho do funil comercial com etapas objetivas e critérios de avanço",
+          "Configuração do CRM, campos personalizados, tags e origem de leads",
+          "Integração com canais de captação (site, formulários, WhatsApp ou automações)",
+          "Guia prático de uso para a equipe manter o pipeline atualizado"
         ],
         steps: [
-          { num: "01", title: "Análise das APIs", desc: "Verificamos a documentação técnica das ferramentas que você já utiliza." },
-          { num: "02", title: "Construção do Conector", desc: "Desenvolvemos o middleware de integração com tratamento de erros e filas." },
-          { num: "03", title: "Homologação & Monitoramento", desc: "Testamos em ambiente controlado e ativamos com monitoramento contínuo." }
+          { num: "01", title: "Diagnóstico do Funil", desc: "Mapeamos como os clientes chegam hoje, objeções comuns e gargalos de conversão." },
+          { num: "02", title: "Configuração & Fluxos", desc: "Montamos o pipeline, automações de tarefas/alertas e integração com os canais de entrada." },
+          { num: "03", title: "Adoção pela Equipe", desc: "Alinhamos o padrão de registro e acompanhamos os primeiros ciclos comerciais." }
         ],
         faqs: [
-          { q: "Dá para integrar ferramentas que não possuem integração nativa pronta?", a: "Sim. Desde que possuam API ou Webhooks, criamos uma ponte personalizada entre elas." },
-          { q: "É seguro trafegar dados financeiros entre sistemas?", a: "Sim, utilizamos criptografia HTTPS, tokens autenticados e validação de assinatura em todos os Webhooks." }
+          { q: "Funciona para times pequenos ou para quem vende sozinho?", a: "Sim. Em operações enxutas, o CRM evita esquecimentos e organiza retornos sem exigir burocracia excessiva." },
+          { q: "Posso integrar o site atual ao CRM?", a: "Sim, conectamos formulários e pontos de contato para registrar os leads automaticamente." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`
+      },
+      {
+        id: "integracoes-api",
+        code: "05",
+        category: "Conectividade & Dados",
+        title: "Integrações, APIs & Robôs",
+        shortDesc: "Conexão entre sistemas, webhooks, automação de tarefas repetitivas e sincronização de dados sem retrabalho.",
+        cardCtaText: "Ver Integrações",
+        cardCtaFullText: "Conhecer Integrações & APIs",
+        finalCtaText: "Solicitar Integração",
+        heroHeadline: "Integrações e robôs de automação para fazer seus sistemas conversarem sozinhos",
+        fullDesc: "Criamos pontes entre plataformas, APIs, webhooks e rotinas automatizadas para eliminar digitação manual, copiar-e-colar entre sistemas e atrasos operacionais.",
+        valueHighlight: "Menos erro humano, dados sincronizados entre ferramentas e horas recuperadas toda semana.",
+        tags: ["APIs", "Webhooks", "Rotinas Auto"],
+        painPoints: [
+          "Sua equipe copia os mesmos dados de um formulário ou mensagem para planilha, sistema ou financeiro manualmente.",
+          "Ferramentas diferentes não se comunicam entre si e geram informações desatualizadas.",
+          "Tarefas periódicas ou operacionais consomem tempo técnico que deveria ir para o core do negócio."
+        ],
+        deliverables: [
+          "Mapeamento de gatilhos, payloads, endpoints e regras de sincronização",
+          "Desenvolvimento de integrações via API, webhooks ou rotinas automatizadas",
+          "Tratamento de falhas, logs de execução e alertas em caso de indisponibilidade",
+          "Testes de carga/fluxo e entrega documentada"
+        ],
+        steps: [
+          { num: "01", title: "Mapeamento de Sistemas", desc: "Identificamos origem, destino, formato dos dados e eventos que disparam cada ação." },
+          { num: "02", title: "Implementação & Logs", desc: "Construímos a integração com validações de segurança e registro de execuções." },
+          { num: "03", title: "Testes em Produção", desc: "Validamos ponta a ponta com dados reais e garantimos estabilidade contínua." }
+        ],
+        faqs: [
+          { q: "É possível integrar sistemas que já utilizo hoje?", a: "Na maioria dos casos sim, desde que haja API, webhook, exportação/importação estruturada ou rota de automação viável." },
+          { q: "O que acontece se um serviço externo falhar temporariamente?", a: "Estruturamos tratamento de erro e registro de logs para facilitar diagnóstico e reprocessamento." }
+        ],
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
       },
       {
         id: "cloud-seguranca",
         code: "06",
-        category: "NUVEM & CONTINUIDADE",
+        category: "Infraestrutura Digital",
         title: "Cloud, Segurança & Performance",
-        shortDesc: "Hospedagem otimizada, domínio, SSL, backups automáticos e monitoramento 24/7.",
-        heroHeadline: "Infraestrutura em nuvem blindada, rápida e monitorada para seu negócio nunca sair do ar",
-        fullDesc: "De nada adianta ter um ótimo site ou sistema se ele cai nos momentos de pico ou sofre com falhas de configuração de DNS e certificados vencidos. Gerenciamos toda a camada de nuvem, segurança perimetral, DNS e backups automáticos.",
-        tags: ["Cloud VPS", "SSL & DNS", "Backups", "Monitoramento"],
-        cardCtaText: "Ver detalhes",
+        shortDesc: "Hospedagem, deploy, DNS, certificados SSL, backups, boas práticas de segurança e otimização de velocidade.",
+        cardCtaText: "Ver Cloud & Seg.",
         cardCtaFullText: "Conhecer Cloud & Segurança",
-        finalCtaText: "Blindar minha infraestrutura",
-        valueHighlight: "Alta disponibilidade, proteção contra ataques e cópias de segurança automáticas.",
+        finalCtaText: "Otimizar Minha Infra",
+        heroHeadline: "Hospedagem, DNS, segurança e performance para manter seus projetos rápidos e estáveis",
+        fullDesc: "Organizamos a infraestrutura digital de sites e aplicações: apontamentos DNS, SSL, variáveis de ambiente, rotinas de backup e ajustes de desempenho.",
+        valueHighlight: "Mais estabilidade no ar, menor risco de configuração incorreta e tempos de resposta mais rápidos.",
+        tags: ["Deploy", "DNS & SSL", "Performance"],
         painPoints: [
-          "Site ou sistema saindo do ar bem no meio de uma campanha de anúncios.",
-          "Aviso de 'Site Não Seguro' no navegador por certificado SSL expirado ou mal configurado.",
-          "E-mails profissionais caindo na caixa de spam por falta de registros SPF, DKIM e DMARC.",
-          "Medo de perder bancos de dados ou arquivos críticos por ausência de backup automatizado."
+          "Domínio, DNS, e-mail ou hospedagem foram configurados de forma improvisada e ninguém sabe exatamente onde está o quê.",
+          "O site ou aplicação apresenta lentidão, quedas pontuais ou alertas de segurança/certificado.",
+          "Falta rotina clara de backup ou separação segura entre ambiente de teste e produção."
         ],
         deliverables: [
-          "Configuração e otimização de servidores Cloud VPS Linux, CDN e cache de borda.",
-          "Gestão avançada de zonas DNS, certificados SSL automáticos e autenticação de e-mails (SPF/DKIM/DMARC).",
-          "Implementação de firewall (WAF), proteção contra força bruta e bloqueio de bots maliciosos.",
-          "Rotinas automatizadas de backup diário com retenção externa.",
-          "Monitoramento ativo 24/7 com alerta imediato em caso de instabilidade."
+          "Auditoria e organização de DNS, registros, SSL e ambientes de hospedagem",
+          "Configuração de deploy, variáveis de ambiente e rotinas de backup",
+          "Otimização de assets, cache e entrega para melhorar velocidade de carregamento",
+          "Checklist de boas práticas de acesso e segurança operacional"
         ],
         steps: [
-          { num: "01", title: "Auditoria Técnica", desc: "Inspecionamos DNS, servidor atual, velocidade de resposta e brechas de segurança." },
-          { num: "02", title: "Migração & Hardening", desc: "Aplicamos camadas de proteção, SSL, cache e rotinas de backup sem derrubar o serviço." },
-          { num: "03", title: "Monitoramento Contínuo", desc: "Acompanhamos métricas de uptime e performance constantemente." }
+          { num: "01", title: "Auditoria do Ambiente", desc: "Revisamos domínio, DNS, hospedagem, tempos de resposta e pontos de falha." },
+          { num: "02", title: "Padronização & Blindagem", desc: "Aplicamos ajustes de rede/DNS, SSL, cache e políticas de backup/acesso." },
+          { num: "03", title: "Verificação Contínua", desc: "Testamos resolução, latência e estabilidade após as alterações." }
         ],
         faqs: [
-          { q: "Vocês resolvem problemas de e-mail corporativo caindo no spam?", a: "Sim, configuramos corretamente toda a autenticação DNS (SPF, DKIM e DMARC) para máxima entregabilidade." },
-          { q: "Posso migrar meu site atual lento para uma estrutura mais rápida?", a: "Sim, fazemos a migração completa otimizando carregamento e estabilidade." }
+          { q: "Vocês resolvem problemas de DNS e domínio fora do ar?", a: "Sim, diagnosticamos registros (A, CNAME, MX, TXT/SPF/DKIM), propagação e SSL para normalizar o acesso." },
+          { q: "Isso ajuda na velocidade do meu site?", a: "Sim. Ajustes de entrega, compressão, cache e estrutura reduzem gargalos perceptíveis no carregamento." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>`
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>`
       },
       {
         id: "redes-wifi",
         code: "07",
-        category: "REDES & CONECTIVIDADE SEM OBRA",
+        category: "Conectividade Local",
         title: "Redes Wi-Fi & Roteadores",
-        shortDesc: "Configuração lógica de modens, roteadores e Wi-Fi Mesh sem passagem de cabos externos.",
-        heroHeadline: "Internet estável, sinal forte em todos os ambientes e rede segura — sem quebrar paredes nem passar cabos",
-        fullDesc: "Muitas vezes você já paga por uma internet rápida, mas sofre com quedas, lentidão em reuniões ou salas sem sinal por causa de roteadores mal configurados. Realizamos toda a engenharia lógica de modens, roteadores e sistemas Wi-Fi Mesh para extrair 100% da velocidade contratada.",
-        tags: ["Wi-Fi Mesh", "Roteadores", "DNS Seguro", "Sem Obra"],
-        cardCtaText: "Ver detalhes",
-        cardCtaFullText: "Conhecer otimização Wi-Fi",
-        finalCtaText: "Otimizar meu Wi-Fi agora",
-        valueHighlight: "Configuração lógica precisa de equipamentos, separação de rede para visitantes e zero obra ou cabeamento externo.",
+        shortDesc: "Configuração lógica de roteadores, repetidores, malha Wi-Fi, canais, segurança e estabilidade de conexão.",
+        cardCtaText: "Ver Redes & Wi-Fi",
+        cardCtaFullText: "Conhecer Redes & Wi-Fi",
+        finalCtaText: "Configurar Minha Rede",
+        heroHeadline: "Configuração de roteadores e redes Wi-Fi sem pontos cegos, quedas ou interferência",
+        fullDesc: "Realizamos configuração lógica, diagnóstico e otimização de roteadores, repetidores, pontos de acesso e redes locais para residências, escritórios e comércios.",
+        valueHighlight: "Conexão mais estável nos ambientes, separação inteligente de redes e configuração limpa — sem quebra-quebra de obra.",
+        tags: ["Wi-Fi", "Roteadores", "Estabilidade"],
         painPoints: [
-          "Reuniões em vídeo travando ou sistema de caixa caindo mesmo com plano de internet de alta velocidade.",
-          "Salas, consultórios ou quartos onde o sinal Wi-Fi fica fraco ou desconecta toda hora.",
-          "Clientes e visitantes usando a mesma senha de Wi-Fi dos computadores internos da empresa (risco de segurança).",
-          "Conflito de IP e interferência entre o modem da operadora e roteadores/repetidores mal configurados."
+          "O sinal do Wi-Fi cai ou fica inutilizável em certos cômodos, fundos da loja ou salas do escritório.",
+          "Roteadores e repetidores foram ligados no padrão de fábrica, gerando conflito de canais, nomes confusos ou quedas.",
+          "Clientes, visitantes ou dispositivos smart misturam-se na mesma rede principal sem organização ou segurança adequada."
         ],
         deliverables: [
-          "Diagnóstico de canais congestionados, largura de banda e posicionamento ideal dos equipamentos.",
-          "Configuração lógica completa de modens em modo Bridge, roteadores principais e nós Wi-Fi Mesh.",
-          "Separação inteligente de frequências (2.4 GHz para alcance e 5 GHz para máxima velocidade).",
-          "Criação de Rede Wi-Fi de Visitantes isolada, protegendo computadores, impressoras e arquivos internos.",
-          "Configuração de DNS seguro de baixa latência e blindagem administrativa contra acessos indevidos."
+          "Diagnóstico lógico da rede, interferências, canais (2.4 GHz / 5 GHz) e posicionamento",
+          "Configuração correta de roteadores, modo AP/roteador, repetidores ou rede Mesh",
+          "Separação de rede principal e rede de convidados/visitantes quando aplicável",
+          "Ajustes de senha forte, DNS seguro e entrega com credenciais organizadas"
         ],
         steps: [
-          { num: "01", title: "Análise do Ambiente & Aparelhos", desc: "Mapeamos os equipamentos atuais, planta do local e pontos críticos de queda de sinal." },
-          { num: "02", title: "Configuração Lógica & Mesh", desc: "Ajustamos canais, roaming Wi-Fi, IP fixo para impressoras/PDV e rede isolada de visitantes." },
-          { num: "03", title: "Teste de Cobertura & Velocidade", desc: "Validamos latência e estabilidade em cada cômodo ou estação de trabalho." }
+          { num: "01", title: "Diagnóstico do Cenário", desc: "Avaliamos planta/ambientes, equipamentos existentes, operadora e pontos críticos de sinal." },
+          { num: "02", title: "Configuração & Ajuste Fino", desc: "Aplicamos parâmetros de rede, canais, potência, segurança e integração entre equipamentos." },
+          { num: "03", title: "Teste de Cobertura & Velocidade", desc: "Medimos estabilidade e navegação nos pontos de uso e deixamos tudo documentado." }
         ],
         faqs: [
-          { q: "Vocês fazem passagem de cabos pela parede ou eletrodutos?", a: "Não. Nosso foco é exclusivamente configuração lógica de modens, roteadores, repetidores e sistemas Wi-Fi Mesh sem obras ou cabeamento externo." },
-          { q: "Preciso comprar roteadores novos antes de chamar?", a: "Não necessariamente. Primeiro avaliamos seus aparelhos atuais e, se precisar ampliar cobertura, indicamos o modelo exato ideal." }
+          { q: "Vocês fazem passagem de conduíte ou obra civil?", a: "Nosso foco é a configuração lógica, rede, roteadores e equipamentos. Quando há necessidade de cabeamento estruturado específico, orientamos o escopo exato." },
+          { q: "Serve tanto para casa/home office quanto para empresa?", a: "Sim. Atendemos residências, home offices, consultórios, lojas e pequenos escritórios." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>`
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>`
       },
       {
         id: "montagem-computadores",
         code: "08",
-        category: "HARDWARE & ESTAÇÃO DE TRABALHO",
+        category: "Hardware & Estações",
         title: "Montagem de PCs & Workstations",
-        shortDesc: "Consultoria de peças, montagem limpa e instalação completa para trabalho ou uso pessoal.",
-        heroHeadline: "Computadores e Workstations montados sob medida com máxima performance, silêncio e acabamento limpo",
-        fullDesc: "Evite gastar dinheiro em computadores prontos de loja com peças desbalanceadas ou fontes genéricas. Escolhemos cada componente de acordo com o seu orçamento e objetivo — seja produtividade corporativa, engenharia, edição ou uso pessoal/gamer — e entregamos a máquina montada e testada.",
-        tags: ["PC Escritório", "Workstation", "Upgrade SSD", "Setup Limpo"],
-        cardCtaText: "Ver detalhes",
-        cardCtaFullText: "Conhecer montagem de PCs",
-        finalCtaText: "Solicitar orçamento de montagem",
-        valueHighlight: "100% de compatibilidade entre peças, fluxo de ar otimizado e sistema limpo pronto para ligar e usar.",
+        shortDesc: "Consultoria de peças, montagem limpa, cable management, sistema e testes para uso pessoal, trabalho ou games.",
+        cardCtaText: "Ver Montagem PC",
+        cardCtaFullText: "Conhecer Montagem de PCs",
+        finalCtaText: "Montar Meu Computador",
+        heroHeadline: "Montagem de computadores sob medida com equilíbrio de peças, fluxo de ar e acabamento limpo",
+        fullDesc: "Ajudamos você a escolher os componentes certos para o seu orçamento e objetivo — trabalho, escritório, criação ou games — e realizamos a montagem completa com organização e testes.",
+        valueHighlight: "Evita gargalos, incompatibilidades e compras erradas, entregando uma máquina pronta para rodar com estabilidade e boa temperatura.",
+        tags: ["Setup Sob Medida", "Workstation", "Otimização"],
         painPoints: [
-          "Computadores lentos no escritório que fazem a equipe perder minutos preciosos a cada tarefa simples.",
-          "Insegurança na hora de comprar peças na internet sem saber se placa-mãe, processador, memória e fonte combinam.",
-          "Máquinas montadas às pressas com fios soltos por dentro, superaquecimento e barulho excessivo.",
-          "Computador novo cheio de programas inúteis de fábrica que consomem memória desde o primeiro dia."
+          "Comprar peças avulsas sem critério gera gargalo, fonte subdimensionada, incompatibilidade ou custo-benefício ruim.",
+          "Computadores lentos, mal montados ou com superaquecimento travam justamente nas horas de trabalho ou lazer.",
+          "Falta tempo ou segurança técnica para montar o gabinete, organizar cabos e configurar o sistema do zero."
         ],
         deliverables: [
-          "Consultoria personalizada com lista de peças (orçamento enxuto ou alta performance) nos melhores fornecedores.",
-          "Montagem física cuidadosa com aplicação térmica de qualidade e organização interna de cabos (cable management).",
-          "Atualização de BIOS, ativação de perfis de memória (XMP/EXPO) e ajuste de curvas de refrigeração.",
-          "Instalação limpa do sistema operacional, drivers oficiais atualizados e softwares essenciais de produtividade.",
-          "Bateria de testes de estabilidade, temperatura e desempenho antes da entrega final."
+          "Consultoria e indicação de configuração conforme uso real e orçamento disponível",
+          "Montagem técnica completa com organização de cabos (cable management) e fluxo de ar",
+          "Instalação de sistema operacional, drivers essenciais e ajustes iniciais",
+          "Testes de estabilidade, temperatura e desempenho antes da entrega"
         ],
         steps: [
-          { num: "01", title: "Orçamento de Peças", desc: "Definimos a configuração ideal para seu uso e enviamos os links diretos para você adquirir com segurança." },
-          { num: "02", title: "Montagem & Organização", desc: "Realizamos a montagem técnica limpa, gerenciamento de cabos e ajustes de BIOS." },
-          { num: "03", title: "Sistema & Testes", desc: "Instalamos o sistema operacional, validamos temperaturas sob carga e entregamos pronto." }
+          { num: "01", title: "Definição do Perfil & Orçamento", desc: "Alinhamos o uso principal (trabalho, desenvolvimento, edição, escritório ou jogos) e a faixa de investimento." },
+          { num: "02", title: "Seleção & Montagem", desc: "Validamos compatibilidade das peças e executamos a montagem limpa e criteriosa." },
+          { num: "03", title: "Setup & Testes Finais", desc: "Configuramos sistema e drivers, validamos temperaturas/estabilidade e entregamos pronto para uso." }
         ],
         faqs: [
-          { q: "Vocês também fazem upgrade (SSD e Memória RAM) em computadores antigos?", a: "Sim! Muitas vezes um upgrade bem planejado de SSD NVMe e memória RAM deixa um computador usado várias vezes mais rápido." },
-          { q: "Montam tanto máquinas para empresas quanto computadores pessoais?", a: "Sim, atendemos desde estações compactas de escritório até workstations de alto desempenho e setups pessoais." }
+          { q: "Vocês montam PC apenas para games ou também para trabalho e escritório?", a: "Montamos para ambos: estações de trabalho/produtividade, uso corporativo, uso doméstico e setups gamers." },
+          { q: "Posso levar peças que já comprei ou pedir ajuda para escolher?", a: "Sim. Podemos avaliar peças que você já tenha ou montar uma lista equilibrada do zero." }
         ],
-        icon: `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>`
-      }
-    ];
-
-    const DEMO_INVOICES = [
-      {
-        id: "FAT-2026-01",
-        clientName: "Clínica Vida (Dr. Rafael Costa)",
-        clientEmail: "cliente@clinicavida.com.br",
-        service: "Agente de IA 24/7 + CRM Conectado",
-        description: "Implantação inicial e treinamento de fluxo WhatsApp",
-        amount: 1490.00,
-        status: "PAGO",
-        method: "Pix Instantâneo",
-        date: "10/12/2026",
-        deliveryStatus: "Ativo · Operando 24/7"
-      },
-      {
-        id: "FAT-2026-02",
-        clientName: "Clínica Vida (Dr. Rafael Costa)",
-        clientEmail: "cliente@clinicavida.com.br",
-        service: "Redes Wi-Fi & Roteadores (Wi-Fi Mesh)",
-        description: "Configuração lógica e rede isolada de pacientes",
-        amount: 450.00,
-        status: "PENDENTE",
-        method: "Aguardando pagamento",
-        date: "18/12/2026",
-        deliveryStatus: "Agendado para implantação"
-      },
-      {
-        id: "FAT-2026-03",
-        clientName: "Imobiliária Horizonte",
-        clientEmail: "contato@horizonteimoveis.com.br",
-        service: "Criação de Sites & Landing Pages",
-        description: "Portal institucional responsivo + integração CRM",
-        amount: 1850.00,
-        status: "PAGO",
-        method: "Cartão de Crédito (3x)",
-        date: "12/12/2026",
-        deliveryStatus: "Publicado em produção"
-      },
-      {
-        id: "FAT-2026-04",
-        clientName: "Escritório Mendes & Associados",
-        clientEmail: "financeiro@mendesadv.com.br",
-        service: "Montagem de PCs & Workstations",
-        description: "2x Estações de Trabalho Corporativas SSD NVMe",
-        amount: 980.00,
-        status: "PENDENTE",
-        method: "Aguardando pagamento",
-        date: "20/12/2026",
-        deliveryStatus: "Em bancada de montagem"
-      }
-    ];
-
-    const DEMO_TICKETS = [
-      {
-        id: "CH-108",
-        clientName: "Clínica Vida",
-        clientEmail: "cliente@clinicavida.com.br",
-        service: "Automações & Agentes de IA",
-        subject: "Adicionar horário de sábado na agenda do Agente IA",
-        status: "CONCLUÍDO",
-        date: "11/12/2026",
-        reply: "Horários de sábado (08h às 13h) atualizados e testados no fluxo."
-      },
-      {
-        id: "CH-112",
-        clientName: "Clínica Vida",
-        clientEmail: "cliente@clinicavida.com.br",
-        service: "Redes Wi-Fi & Roteadores",
-        subject: "Configurar senha separada para Wi-Fi da recepção",
-        status: "EM ANDAMENTO",
-        date: "15/12/2026",
-        reply: "Visita técnica lógica confirmada para ajuste do roteador secundário."
-      },
-      {
-        id: "CH-115",
-        clientName: "Imobiliária Horizonte",
-        clientEmail: "contato@horizonteimoveis.com.br",
-        service: "Criação de Sites & Landing Pages",
-        subject: "Incluir banner de lançamentos na página inicial",
-        status: "ABERTO",
-        date: "15/12/2026",
-        reply: "Recebido pela equipe SenorLab. Previsão de entrega hoje até 18h."
+        icon: `<svg class="w-5 h-5 text-[#E5B842]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`
       }
     ];
 
@@ -818,173 +729,173 @@
     let slideInterval = null;
     let preselectedService = "Automações & Agentes de IA";
     let currentServiceDetailId = "automacoes-ia";
-    let currentUser = null;
-    let activeClientTab = "servicos";
-    let selectedLanguage = "Português";
-    let authModalMode = "login";
+
     let touchStartX = 0;
     let touchEndX = 0;
 
-    function formatBRL(val) {
-      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    let currentUser = null;
+    let authMode = 'login';
+    let activeClientTab = 'servicos';
+
+    const DEMO_INVOICES = [
+      {
+        id: "FAT-2026-01",
+        clientName: "Clínica Vida & Saúde",
+        clientEmail: "cliente@senorlab.com.br",
+        service: "Automações & Agentes de IA",
+        description: "Agente WhatsApp 24/7 + agendamento integrado",
+        amount: 1200.00,
+        status: "PAGO",
+        method: "Pix Instantâneo",
+        date: "10/12/2026",
+        deliveryStatus: "Ativo e operando 24/7"
+      },
+      {
+        id: "FAT-2026-02",
+        clientName: "Clínica Vida & Saúde",
+        clientEmail: "cliente@senorlab.com.br",
+        service: "Criação de Sites & Landing Pages",
+        description: "Landing page de captação mobile + domínio SSL",
+        amount: 850.00,
+        status: "PENDENTE",
+        method: "Aguardando pagamento",
+        date: "14/12/2026",
+        deliveryStatus: "Em finalização · Aguardando quitação"
+      },
+      {
+        id: "FAT-2026-03",
+        clientName: "Imobiliária Horizonte",
+        clientEmail: "contato@horizonte.com.br",
+        service: "Vendas & Implantação de CRM",
+        description: "Funil comercial + integração de leads do WhatsApp",
+        amount: 1450.00,
+        status: "PENDENTE",
+        method: "Aguardando pagamento",
+        date: "15/12/2026",
+        deliveryStatus: "Proposta aprovada"
+      }
+    ];
+
+    const DEMO_TICKETS = [
+      {
+        id: "CH-104",
+        clientName: "Clínica Vida & Saúde",
+        clientEmail: "cliente@senorlab.com.br",
+        service: "Automações & Agentes de IA",
+        subject: "Ajustar mensagem de boas-vindas para convênios odontológicos",
+        status: "CONCLUÍDO",
+        date: "12/12/2026",
+        reply: "Fluxo atualizado e testado no WhatsApp da recepção."
+      },
+      {
+        id: "CH-115",
+        clientName: "Clínica Vida & Saúde",
+        clientEmail: "cliente@senorlab.com.br",
+        service: "Redes Wi-Fi & Roteadores",
+        subject: "Configurar rede separada para sala de espera dos pacientes",
+        status: "EM ANDAMENTO",
+        date: "15/12/2026",
+        reply: "Diagnóstico iniciado; agendamento técnico confirmado."
+      }
+    ];
+
+    function formatBRL(value) {
+      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
     function getUserInitials(name) {
       if (!name) return "SL";
       const parts = name.trim().split(/\s+/);
-      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
-      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      return parts.length === 1
+        ? parts[0].substring(0, 2).toUpperCase()
+        : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
-    function updateHeaderAccountUI() {
-      const avatarCircle = document.getElementById('header-avatar-circle');
-      const notifDot = document.getElementById('notif-dot');
-      const popoverContent = document.getElementById('account-popover-content');
-      if (!avatarCircle || !popoverContent) return;
-
-      if (!currentUser) {
-        avatarCircle.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-zinc-400/90 text-[#111318] flex items-center justify-center font-bold text-xs shadow-xs";
-        avatarCircle.innerHTML = `
-          <svg class="w-5 h-5 text-[#111318]" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-          </svg>
-        `;
-        if (notifDot) notifDot.classList.add('hidden');
-
-        popoverContent.innerHTML = `
-          <div class="flex items-center gap-3.5 mb-4">
-            <div class="w-11 h-11 rounded-full bg-zinc-400/90 text-[#111318] flex items-center justify-center shrink-0">
-              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-              </svg>
-            </div>
-            <div>
-              <p class="text-base font-bold text-white leading-tight">Visitante</p>
-              <p class="text-[11px] text-zinc-400 mt-0.5">Acesse seus serviços e faturas</p>
-            </div>
-          </div>
-
-          <button type="button" onclick="openAuthModal('login')" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-sm py-2.5 px-4 rounded-full transition-colors shadow-md mb-4">
-            Entrar ou Cadastrar
-          </button>
-
-          <div class="border-t border-white/10 pt-3.5 space-y-3 text-xs">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5 text-zinc-200">
-                <span class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"/></svg>
-                </span>
-                <span class="font-medium">Idioma</span>
-              </div>
-              <select onchange="selectedLanguage = this.value" aria-label="Selecionar idioma" class="bg-[#182232] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
-                <option value="Português" ${selectedLanguage === 'Português' ? 'selected' : ''}>🇧🇷 Português</option>
-                <option value="English" ${selectedLanguage === 'English' ? 'selected' : ''}>🇺🇸 English</option>
-                <option value="Español" ${selectedLanguage === 'Español' ? 'selected' : ''}>🇪🇸 Español</option>
-              </select>
-            </div>
-
-            <button type="button" onclick="closeAccountPopover(); navigateTo('proposta')" class="w-full flex items-center gap-2.5 text-zinc-200 hover:text-white py-1 transition-colors text-left">
-              <span class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
-              </span>
-              <span class="font-medium">Ajuda &amp; Suporte</span>
-            </button>
-          </div>
-        `;
-      } else {
-        const isAdmin = currentUser.role === 'admin';
-        avatarCircle.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4682B4] border-2 border-[#E5B842] text-white flex items-center justify-center font-extrabold text-xs shadow-sm";
-        avatarCircle.textContent = getUserInitials(currentUser.name);
-        if (notifDot) notifDot.classList.remove('hidden');
-
-        popoverContent.innerHTML = `
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-11 h-11 rounded-full bg-[#4682B4] border-2 border-[#E5B842] text-white flex items-center justify-center font-extrabold text-sm shrink-0">
-              ${getUserInitials(currentUser.name)}
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <p class="text-sm font-bold text-white truncate">${currentUser.name}</p>
-                <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${isAdmin ? 'bg-[#E5B842] text-[#111318]' : 'bg-white/15 text-sky-200'}">
-                  ${isAdmin ? 'ADMIN' : 'CLIENTE'}
-                </span>
-              </div>
-              <p class="text-[11px] text-zinc-400 truncate">${currentUser.email}</p>
-            </div>
-          </div>
-
-          ${isAdmin ? `
-            <button type="button" onclick="closeAccountPopover(); navigateTo('portal')" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs py-2.5 px-4 rounded-full transition-colors shadow-md mb-3">
-              Abrir Painel Gestor SenorLab →
-            </button>
-          ` : `
-            <div class="grid grid-cols-2 gap-2 mb-3">
-              <button type="button" onclick="openClientSection('servicos')" class="bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-colors shadow-sm">
-                Meus Serviços
-              </button>
-              <button type="button" onclick="openClientSection('pagamentos')" class="bg-[#E5B842] hover:bg-amber-300 text-[#111318] font-extrabold text-xs py-2.5 px-3 rounded-xl transition-colors shadow-sm">
-                Pagamentos
-              </button>
-            </div>
-          `}
-
-          <div class="border-t border-white/10 pt-3 space-y-2 text-xs">
-            ${isAdmin ? '' : `
-              <button type="button" onclick="openClientSection('servicos')" class="w-full flex items-center justify-between text-zinc-200 hover:text-white py-1.5 px-2 rounded-lg hover:bg-white/5 transition-colors">
-                <span>Chamados &amp; Atendimento</span>
-                <span class="text-zinc-400">→</span>
-              </button>
-            `}
-            <button type="button" onclick="logoutUser()" class="w-full flex items-center justify-between text-red-400 hover:text-red-300 py-1.5 px-2 rounded-lg hover:bg-white/5 transition-colors font-semibold">
-              <span>Sair da conta</span>
-              <span>✕</span>
-            </button>
-          </div>
-        `;
-      }
-    }
-
-    function openClientSection(tabName) {
-      activeClientTab = tabName;
-      closeAccountPopover();
-      navigateTo('portal');
-    }
-
-    function switchClientTab(tabName) {
-      activeClientTab = tabName;
-      navigateTo('portal');
-    }
-
-    function toggleAccountPopover() {
+    function toggleAccountPopover(forceClose = false) {
       const popover = document.getElementById('account-popover');
       const chevron = document.getElementById('account-chevron');
-      const btn = document.getElementById('account-trigger-btn');
+      const trigger = document.getElementById('account-trigger-btn');
       if (!popover) return;
-      const isHidden = popover.classList.contains('hidden');
-      if (isHidden) {
+
+      const isOpen = !popover.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isOpen;
+
+      if (shouldOpen) {
+        toggleMobileMenu(true);
+        renderAccountPopoverContent();
         popover.classList.remove('hidden');
         if (chevron) chevron.classList.add('rotate-180');
-        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
       } else {
-        closeAccountPopover();
+        popover.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
       }
     }
 
     function closeAccountPopover() {
-      const popover = document.getElementById('account-popover');
-      const chevron = document.getElementById('account-chevron');
-      const btn = document.getElementById('account-trigger-btn');
-      if (popover) popover.classList.add('hidden');
-      if (chevron) chevron.classList.remove('rotate-180');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
+      toggleAccountPopover(true);
     }
 
-    function openAuthModal(mode = 'login') {
-      closeAccountPopover();
-      authModalMode = mode;
+    function renderAccountPopoverContent() {
+      const box = document.getElementById('account-popover-content');
+      if (!box) return;
+
+      if (!currentUser) {
+        box.innerHTML = `
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+            <span class="text-xs font-semibold text-zinc-200">Visitante</span>
+            <span class="text-[11px] text-zinc-400">Sem sessão</span>
+          </div>
+
+          <button type="button" onclick="closeAccountPopover(); openAuthModal('login');"
+                  class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5 mb-2">
+            <span>Entrar ou Criar Conta</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" onclick="closeAccountPopover(); quickDemoLogin('client');"
+                  class="w-full text-left text-xs text-zinc-300 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors flex items-center justify-between">
+            <span>Testar visão do Cliente</span>
+            <span class="text-[10px] text-[#E5B842] font-semibold">Demo</span>
+          </button>
+
+          <button type="button" onclick="closeAccountPopover(); quickDemoLogin('admin');"
+                  class="w-full text-left text-xs text-zinc-400 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors flex items-center justify-between">
+            <span>Painel Gestor SenorLab</span>
+            <span class="text-[10px] font-mono text-zinc-500">Admin</span>
+          </button>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="pb-3 mb-2.5 border-b border-white/10">
+            <p class="text-xs font-bold text-white truncate">${currentUser.name}</p>
+            <p class="text-[11px] text-zinc-400 truncate">${currentUser.email}</p>
+          </div>
+
+          <button type="button" onclick="closeAccountPopover(); handlePortalShortcut('servicos');"
+                  class="w-full text-left text-xs text-zinc-200 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors font-medium">
+            Meus Serviços &amp; Chamados
+          </button>
+
+          <button type="button" onclick="closeAccountPopover(); handlePortalShortcut('pagamentos');"
+                  class="w-full text-left text-xs text-zinc-200 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors font-medium">
+            Pagamentos (Pix &amp; Cartão)
+          </button>
+
+          <button type="button" onclick="closeAccountPopover(); logoutUser();"
+                  class="w-full text-left text-xs text-rose-300 hover:text-rose-200 hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors mt-1 pt-2 border-t border-white/10">
+            Sair da conta
+          </button>
+        `;
+      }
+    }
+
+    function openAuthModal(defaultTab = 'login') {
+      authMode = defaultTab;
+      switchAuthTab(defaultTab);
       const modal = document.getElementById('auth-modal');
       if (modal) modal.classList.remove('hidden');
-      switchAuthTab(mode);
     }
 
     function closeAuthModal() {
@@ -992,33 +903,56 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function switchAuthTab(mode) {
-      authModalMode = mode;
+    function switchAuthTab(tab) {
+      authMode = tab;
       const tabLogin = document.getElementById('tab-auth-login');
-      const tabReg = document.getElementById('tab-auth-register');
+      const tabRegister = document.getElementById('tab-auth-register');
       const nameField = document.getElementById('register-name-field');
       const submitBtn = document.getElementById('auth-submit-btn');
 
-      if (mode === 'register') {
-        tabReg.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
+      if (tab === 'register') {
+        tabRegister.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
         tabLogin.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
         nameField.classList.remove('hidden');
-        submitBtn.textContent = "Criar Conta e Acessar →";
+        submitBtn.textContent = "Criar Conta & Acessar →";
       } else {
         tabLogin.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
-        tabReg.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
+        tabRegister.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
         nameField.classList.add('hidden');
         submitBtn.textContent = "Acessar Minha Conta →";
       }
     }
 
-    function loginWithSocial(provider) {
-      const providerSlug = provider.toLowerCase().replace(/[^a-z]/g, '');
+    function quickDemoLogin(role) {
+      if (role === 'admin') {
+        currentUser = {
+          name: "Gestor SenorLab",
+          email: "contato@senorlab.com.br",
+          company: "SenorLab Engenharia & Tecnologia",
+          role: "admin",
+          provider: "Conta Corporativa"
+        };
+      } else {
+        currentUser = {
+          name: "Clínica Vida & Saúde",
+          email: "cliente@senorlab.com.br",
+          company: "Clínica Vida & Saúde Ltda.",
+          role: "client",
+          provider: "Portal do Cliente"
+        };
+      }
+      activeClientTab = 'servicos';
+      updateHeaderAccountUI();
+      navigateTo('portal');
+    }
+
+    function loginWithSocial(providerName) {
       currentUser = {
-        role: 'client',
-        name: `Cliente (${provider})`,
-        company: 'Conta Conectada',
-        email: `cliente.${providerSlug}@senorlab.com.br`
+        name: "Cliente " + providerName,
+        email: "cliente." + providerName.toLowerCase().replace(/[^a-z]/g, '') + "@empresa.com.br",
+        company: "Empresa Conectada via " + providerName,
+        role: "client",
+        provider: providerName
       };
       activeClientTab = 'servicos';
       closeAuthModal();
@@ -1028,27 +962,19 @@
 
     function handleLoginSubmit(event) {
       event.preventDefault();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
-      const nameInput = document.getElementById('auth-name').value.trim();
+      const email = document.getElementById('auth-email').value.trim();
+      const customName = document.getElementById('auth-name').value.trim();
+      const isAdmin = email.toLowerCase() === 'contato@senorlab.com.br' || email.toLowerCase().includes('admin@senorlab');
 
-      if (email === 'contato@senorlab.com.br' || email === 'admin@senorlab.com.br') {
-        currentUser = {
-          role: 'admin',
-          name: 'Leonardo · SenorLab.',
-          company: 'SenorLab Engenharia',
-          email: email
-        };
-      } else {
-        const displayName = nameInput || email.split('@')[0].replace(/[._]/g, ' ');
-        currentUser = {
-          role: 'client',
-          name: displayName.charAt(0).toUpperCase() + displayName.slice(1),
-          company: nameInput || 'Cliente SenorLab',
-          email: email
-        };
-        activeClientTab = 'servicos';
-      }
+      currentUser = {
+        name: isAdmin ? "Gestor SenorLab" : (customName || email.split('@')[0]),
+        email: email,
+        company: isAdmin ? "SenorLab Engenharia & Tecnologia" : (customName || "Empresa Cliente"),
+        role: isAdmin ? "admin" : "client",
+        provider: "E-mail e Senha"
+      };
 
+      activeClientTab = 'servicos';
       closeAuthModal();
       updateHeaderAccountUI();
       navigateTo('portal');
@@ -1056,117 +982,154 @@
 
     function logoutUser() {
       currentUser = null;
+      activeClientTab = 'servicos';
       closeAccountPopover();
       updateHeaderAccountUI();
       navigateTo('home');
     }
 
-    function handlePortalShortcut(tabName = 'servicos') {
+    function updateHeaderAccountUI() {
+      const avatarCircle = document.getElementById('header-avatar-circle');
+      const notifDot = document.getElementById('notif-dot');
+
+      if (!currentUser) {
+        if (avatarCircle) {
+          avatarCircle.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-zinc-400/90 text-[#111318] flex items-center justify-center font-bold text-xs shadow-xs";
+          avatarCircle.innerHTML = `<svg class="w-5 h-5 text-[#111318]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>`;
+        }
+        if (notifDot) notifDot.classList.add('hidden');
+      } else {
+        if (avatarCircle) {
+          avatarCircle.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4682B4] text-white border border-[#E5B842] flex items-center justify-center font-extrabold text-xs shadow-xs";
+          avatarCircle.textContent = getUserInitials(currentUser.name);
+        }
+        if (notifDot) notifDot.classList.remove('hidden');
+      }
+      renderAccountPopoverContent();
+    }
+
+    function switchClientTab(tab) {
+      activeClientTab = tab;
+      if (currentUser && currentUser.role === 'client') {
+        const root = document.getElementById('app-root');
+        root.innerHTML = renderPortalPage();
+      } else {
+        navigateTo('portal');
+      }
+    }
+
+    function handlePortalShortcut(targetTab = 'servicos') {
+      activeClientTab = targetTab;
       if (!currentUser) {
         openAuthModal('login');
       } else {
-        activeClientTab = tabName;
         navigateTo('portal');
       }
     }
     function openPaymentModal(invoiceId) {
       const inv = DEMO_INVOICES.find(i => i.id === invoiceId);
       if (!inv) return;
+
       const modal = document.getElementById('payment-modal');
       const content = document.getElementById('payment-modal-content');
       if (!modal || !content) return;
 
-      const pixPayload = `00020126580014br.gov.bcb.pix0136contato@senorlab.com.br5204000053039865406${inv.amount.toFixed(2)}5802BR5913SENORLAB TECH6007NITEROI62070503***6304A1B2`;
+      const pixCode = `00020126580014br.gov.bcb.pix0136contato@senorlab.com.br5204000053039865406${inv.amount.toFixed(2)}5802BR5913SENORLAB TECH6010SAOGONCALO62070503***6304A1B2`;
 
       content.innerHTML = `
-        <button type="button" onclick="closePaymentModal()" aria-label="Fechar checkout" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold">✕</button>
+        <button type="button" onclick="closePaymentModal()" aria-label="Fechar checkout"
+                class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold">✕</button>
 
-        <span class="inline-block bg-[#E5B842] text-[#111318] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded mb-2">
-          Checkout Seguro · ${inv.id}
+        <span class="inline-block bg-[#E5B842] text-[#111318] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mb-2">
+          PAGAMENTO DA FATURA · ${inv.id}
         </span>
-        <h3 class="text-lg font-extrabold text-[#111318]">${inv.service}</h3>
+        <h3 class="text-lg font-extrabold text-[#111318] mb-1">${inv.service}</h3>
         <p class="text-xs text-zinc-500 mb-4">${inv.description}</p>
 
         <div class="bg-[#F4F5F7] border border-zinc-200 rounded-xl p-4 flex items-center justify-between mb-5">
-          <span class="text-xs font-semibold text-zinc-600">Valor total a pagar:</span>
+          <span class="text-xs font-semibold text-zinc-600">Valor a pagar:</span>
           <span class="text-xl font-extrabold text-[#4682B4]">${formatBRL(inv.amount)}</span>
         </div>
 
         <div class="grid grid-cols-2 bg-[#F4F5F7] p-1 rounded-xl mb-5 border border-zinc-200">
-          <button type="button" onclick="switchPayMethod('pix')" id="pay-tab-pix" class="py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white transition-colors">
+          <button type="button" onclick="switchPaymentTab('pix')" id="pay-tab-pix"
+                  class="py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white transition-colors">
             Pix Instantâneo
           </button>
-          <button type="button" onclick="switchPayMethod('card')" id="pay-tab-card" class="py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors">
+          <button type="button" onclick="switchPaymentTab('card')" id="pay-tab-card"
+                  class="py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors">
             Cartão de Crédito
           </button>
         </div>
 
-        <div id="pay-body-pix" class="space-y-4">
-          <div class="border border-zinc-200 rounded-xl p-4 flex flex-col items-center text-center bg-white">
-            <svg class="w-36 h-36 text-[#111318] mb-2" viewBox="0 0 100 100" fill="currentColor">
-              <rect x="8" y="8" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
-              <rect x="15" y="15" width="12" height="12"/>
-              <rect x="66" y="8" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
-              <rect x="73" y="15" width="12" height="12"/>
-              <rect x="8" y="66" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
-              <rect x="15" y="73" width="12" height="12"/>
-              <rect x="44" y="12" width="10" height="10"/>
-              <rect x="44" y="30" width="12" height="12"/>
-              <rect x="12" y="44" width="14" height="10"/>
-              <rect x="34" y="48" width="16" height="12"/>
-              <rect x="58" y="44" width="12" height="14"/>
-              <rect x="78" y="46" width="14" height="10"/>
-              <rect x="46" y="68" width="12" height="10"/>
-              <rect x="66" y="66" width="12" height="12"/>
-              <rect x="82" y="80" width="10" height="12"/>
-            </svg>
-            <p class="text-[11px] text-zinc-500">Escaneie o QR Code ou copie o código Pix abaixo:</p>
-            <input type="text" readonly value="${pixPayload}" class="w-full mt-2 bg-[#F4F5F7] border border-zinc-200 rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-zinc-600" />
+        <div id="pay-panel-pix" class="space-y-4">
+          <div class="bg-[#F4F5F7] border border-zinc-200 rounded-xl p-4 text-center">
+            <div class="w-32 h-32 mx-auto bg-white border border-zinc-300 rounded-lg flex flex-col items-center justify-center mb-3 p-2">
+              <svg class="w-20 h-20 text-[#111318]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h-3zM18 18h3v3h-3zM15 21h3"/>
+              </svg>
+              <span class="text-[9px] font-mono text-zinc-500 mt-1">QR PIX · SENORLAB</span>
+            </div>
+            <p class="text-[11px] font-bold text-zinc-700 mb-1.5">Pix Copia e Cola</p>
+            <input type="text" readonly value="${pixCode}"
+                   class="w-full bg-white border border-zinc-300 rounded-lg px-2.5 py-2 text-[11px] font-mono text-zinc-700 select-all" />
           </div>
-          <button type="button" onclick="confirmDemoPayment('${inv.id}', 'Pix Instantâneo')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-colors shadow-sm">
-            Simular Confirmação Pix (Baixa Automática) ✓
+
+          <button type="button" onclick="confirmSimulatedPayment('${inv.id}', 'Pix Instantâneo')"
+                  class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-colors shadow-sm">
+            Simular Confirmação de Pagamento Pix ✓
           </button>
         </div>
 
-        <div id="pay-body-card" class="hidden space-y-3">
+        <form id="pay-panel-card" onsubmit="event.preventDefault(); confirmSimulatedPayment('${inv.id}', 'Cartão de Crédito');" class="hidden space-y-3">
           <div>
             <label class="block text-[10px] font-bold uppercase text-zinc-600 mb-1">Número do Cartão</label>
-            <input type="text" placeholder="0000 0000 0000 0000" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm" />
+            <input type="text" required placeholder="0000 0000 0000 0000"
+                   class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4682B4]" />
           </div>
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[10px] font-bold uppercase text-zinc-600 mb-1">Validade</label>
-              <input type="text" placeholder="MM/AA" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm" />
+              <input type="text" required placeholder="MM/AA"
+                     class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4682B4]" />
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase text-zinc-600 mb-1">CVV</label>
-              <input type="text" placeholder="123" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm" />
+              <input type="text" required placeholder="123"
+                     class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4682B4]" />
             </div>
           </div>
-          <button type="button" onclick="confirmDemoPayment('${inv.id}', 'Cartão de Crédito')" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-colors shadow-sm mt-2">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-zinc-600 mb-1">Nome impresso no cartão</label>
+            <input type="text" required placeholder="NOME COMO NO CARTÃO"
+                   class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4682B4]" />
+          </div>
+          <button type="submit"
+                  class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-colors shadow-sm mt-2">
             Confirmar Pagamento no Cartão →
           </button>
-        </div>
+        </form>
       `;
 
       modal.classList.remove('hidden');
     }
 
-    function switchPayMethod(method) {
+    function switchPaymentTab(tab) {
       const tabPix = document.getElementById('pay-tab-pix');
       const tabCard = document.getElementById('pay-tab-card');
-      const bodyPix = document.getElementById('pay-body-pix');
-      const bodyCard = document.getElementById('pay-body-card');
-      if (method === 'card') {
+      const panelPix = document.getElementById('pay-panel-pix');
+      const panelCard = document.getElementById('pay-panel-card');
+
+      if (tab === 'card') {
         tabCard.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white transition-colors";
         tabPix.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
-        bodyPix.classList.add('hidden');
-        bodyCard.classList.remove('hidden');
+        panelPix.classList.add('hidden');
+        panelCard.classList.remove('hidden');
       } else {
         tabPix.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white transition-colors";
         tabCard.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
-        bodyCard.classList.add('hidden');
-        bodyPix.classList.remove('hidden');
+        panelCard.classList.add('hidden');
+        panelPix.classList.remove('hidden');
       }
     }
 
@@ -1175,7 +1138,7 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function confirmDemoPayment(invoiceId, methodLabel) {
+    function confirmSimulatedPayment(invoiceId, methodLabel) {
       const inv = DEMO_INVOICES.find(i => i.id === invoiceId);
       if (inv) {
         inv.status = "PAGO";
@@ -1347,7 +1310,6 @@
 
       return `
         <div class="page-fade max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10">
-          <!-- Cabeçalho do Perfil do Cliente -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-6">
             <div>
               <span class="inline-block bg-[#4682B4] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mb-1.5">
@@ -1366,7 +1328,6 @@
             </div>
           </div>
 
-          <!-- Navegação Separada em Duas Abas Independentes: Serviços vs. Pagamentos -->
           <div class="flex items-center gap-2 bg-[#F4F5F7] p-1.5 rounded-2xl border border-zinc-200 mb-8 max-w-md">
             <button type="button" onclick="switchClientTab('servicos')"
                     class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${isServicosTab ? 'bg-[#4682B4] text-white shadow-sm' : 'text-zinc-600 hover:text-[#111318]'}">
@@ -1382,14 +1343,11 @@
           </div>
 
           ${isServicosTab ? `
-            <!-- ABA 1: SOMENTE SERVIÇOS CONTRATADOS + SOLICITAÇÃO DE ATENDIMENTO -->
             <div class="space-y-8 page-fade">
               <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-7 shadow-2xs">
-                <div class="flex items-center justify-between mb-4">
-                  <div>
-                    <h2 class="text-lg font-extrabold text-[#111318]">Serviços Contratados &amp; Andamento Técnico</h2>
-                    <p class="text-xs text-zinc-500 mt-0.5">Acompanhe o status operacional de cada projeto contratado com a SenorLab.</p>
-                  </div>
+                <div class="mb-4">
+                  <h2 class="text-lg font-extrabold text-[#111318]">Serviços Contratados &amp; Andamento Técnico</h2>
+                  <p class="text-xs text-zinc-500 mt-0.5">Acompanhe o status operacional de cada projeto contratado com a SenorLab.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1416,7 +1374,6 @@
                 </div>
               </div>
 
-              <!-- Solicitação de Atendimento & Histórico -->
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
                   <h2 class="text-base font-extrabold text-[#111318] mb-1">Abrir Solicitação de Atendimento</h2>
@@ -1460,7 +1417,6 @@
               </div>
             </div>
           ` : `
-            <!-- ABA 2: SOMENTE FATURAS, RECIBOS E PAGAMENTOS (PIX / CARTÃO) -->
             <div class="space-y-8 page-fade">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-2xs">
@@ -1637,7 +1593,7 @@
 
       if (type === "web-cloud") {
         return `
-          <div class="bg-[#111318]/75 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl text-white">
+          <div class="bg-[#111318]/80 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl text-white">
             <div class="flex items-center justify-between mb-3.5 sm:mb-4 gap-2">
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-red-400/80"></span>
@@ -1768,7 +1724,7 @@
                 <button type="button" onclick="openServiceDetail('${slide.serviceId}')" class="${slide.ctaBtnClass} px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-bold transition-all shadow-md">
                   ${slide.ctaLabel} →
                 </button>
-                <button type="button" onclick="navigateTo('solucoes')" class="text-xs sm:text-sm font-semibold text-white underline decoration-[#E5B842] underline-offset-4 hover:text-[#E5B842] transition-colors px-2 py-2">
+                <button type="button" onclick="navigateTo('solucoes')" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-semibold transition-all px-4 py-2.5 sm:py-3 rounded-lg">
                   Ver todos os serviços
                 </button>
               </div>
@@ -1879,7 +1835,7 @@
             </div>
           </div>
           <div class="pt-2.5 sm:pt-3 border-t border-zinc-100 mt-auto">
-            <button type="button" onclick="event.stopPropagation(); openServiceDetail('${srv.id}')" class="w-full bg-[#4682B4] hover:bg-[#36648B] active:bg-[#36648B] text-white text-[11px] sm:text-xs font-bold py-2 sm:py-2.5 px-2.5 sm:px-4 rounded-lg transition-colors flex items-center justify-center gap-1 sm:gap-1.5 shadow-2xs">
+            <button type="button" onclick="event.stopPropagation(); openServiceDetail('${srv.id}')" class="w-full bg-[#4682B4]/95 hover:bg-[#36648B] active:bg-[#36648B] text-white border border-white/15 text-[11px] sm:text-xs font-bold py-2 sm:py-2.5 px-2.5 sm:px-4 rounded-lg transition-colors flex items-center justify-center gap-1 sm:gap-1.5 shadow-2xs">
               <span class="sm:hidden">${srv.cardCtaText}</span>
               <span class="hidden sm:inline">${srv.cardCtaFullText}</span>
               <span aria-hidden="true">→</span>
@@ -2038,7 +1994,7 @@
                 <p class="text-xs font-bold text-[#111318] mb-1">Prefere tirar uma dúvida rápida antes?</p>
                 <p class="text-xs text-zinc-600 mb-3">Fale diretamente com a equipe técnica da SenorLab. pelo WhatsApp.</p>
                 <a target="_blank" rel="noopener noreferrer"
-                   href="https://wa.me/5521999999999?text=${encodeURIComponent(`Olá! Li a página sobre "${srv.title}" no site da SenorLab. e gostaria de tirar uma dúvida.`)}"
+                   href="${getWhatsAppUrl(`Olá! Li a página sobre "${srv.title}" no site da SenorLab. e gostaria de tirar uma dúvida.`)}"
                    class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-[#111318] text-[#111318] hover:text-white border border-zinc-300 py-2.5 px-4 rounded-lg text-xs font-bold transition-colors">
                   Conversar no WhatsApp →
                 </a>
@@ -2053,6 +2009,24 @@
       return `
         <div class="page-fade">
           <section id="ms-hero-container"></section>
+
+          <!-- FAIXA DE CONFIANÇA PARA QUEM ESTÁ CONTRATANDO AGORA -->
+          <section class="bg-[#F4F5F7] border-b border-zinc-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 text-xs">
+              <div class="flex items-center gap-2.5 text-[#111318]">
+                <span class="w-6 h-6 rounded-full bg-[#4682B4]/15 text-[#4682B4] font-extrabold flex items-center justify-center shrink-0">✓</span>
+                <span><strong class="font-bold">Atendimento direto</strong> com quem projeta e executa</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-[#111318]">
+                <span class="w-6 h-6 rounded-full bg-[#4682B4]/15 text-[#4682B4] font-extrabold flex items-center justify-center shrink-0">✓</span>
+                <span><strong class="font-bold">Escopo e prazo claros</strong> antes de iniciar o projeto</span>
+              </div>
+              <div class="flex items-center gap-2.5 text-[#111318]">
+                <span class="w-6 h-6 rounded-full bg-[#4682B4]/15 text-[#4682B4] font-extrabold flex items-center justify-center shrink-0">✓</span>
+                <span><strong class="font-bold">Suporte pós-entrega</strong> para você operar com segurança</span>
+              </div>
+            </div>
+          </section>
 
           <section class="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-7 sm:py-10">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 text-center">
@@ -2401,11 +2375,18 @@
         <p class="font-bold text-base text-[#4682B4] mb-1">Solicitação registrada com sucesso, ${name}!</p>
         <p class="mb-3 text-zinc-700">Preparamos o resumo do seu pedido para <strong>${service}</strong>. Clique abaixo para enviar direto no WhatsApp da SenorLab. e agilizar seu atendimento:</p>
         <a target="_blank" rel="noopener noreferrer"
-           href="https://wa.me/5521999999999?text=${encodeURIComponent(`Olá! Sou ${name} (${company}). Gostaria de proposta para: ${service}.\nDetalhes: ${notes}\nContato: ${phone}`)}"
+           href="${getWhatsAppUrl(`Olá! Sou ${name} (${company}). Gostaria de proposta para: ${service}.\nDetalhes: ${notes}\nContato: ${phone}`)}"
            class="inline-flex items-center justify-center w-full sm:w-auto gap-2 bg-[#4682B4] hover:bg-[#36648B] text-white px-4 py-3 rounded-lg text-xs font-bold">
           Continuar no WhatsApp →
         </a>
       `;
+    }
+
+    function syncStaticWhatsAppLinks() {
+      const defaultUrl = getWhatsAppUrl("Olá! Vim pelo site da SenorLab. e gostaria de conversar.");
+      const quoteUrl = getWhatsAppUrl("Olá! Vim pelo site da SenorLab. e gostaria de um orçamento.");
+      document.querySelectorAll('a[aria-label="WhatsApp SenorLab"]').forEach(a => a.href = defaultUrl);
+      document.querySelectorAll('a[aria-label="Falar no WhatsApp"]').forEach(a => a.href = quoteUrl);
     }
 
     function navigateTo(page) {
@@ -2442,6 +2423,7 @@
       }
     });
 
+    syncStaticWhatsAppLinks();
     updateHeaderAccountUI();
     navigateTo('home');
   </script>
