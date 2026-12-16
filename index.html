@@ -7,8 +7,8 @@
   <meta name="description" content="Engenharia de software, agentes de IA no WhatsApp, criação de sites, implantação de CRM, redes Wi-Fi Mesh e montagem de workstations sob medida." />
   
   <!-- Favicon corrigido apontando para o arquivo exato -->
- <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-192x192.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -109,17 +109,39 @@
       background-size: cover;
       background-position: center;
     }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-sheet, #print-sheet * { visibility: visible !important; }
+      #print-sheet {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #111318 !important;
+        padding: 24px !important;
+        display: block !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-[#4682B4] selection:text-white">
 
+  <!-- FOLHA OCULTA PARA IMPRESSÃO DE COMPROVANTE / OS -->
+  <div id="print-sheet" class="hidden"></div>
+
   <!-- CABEÇALHO SLIM & EXECUTIVO COM VIDRO TRANSLÚCIDO -->
   <header class="sticky top-0 z-40 bg-[#111318]/95 backdrop-blur-md text-white border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-2">
-      <button type="button" onclick="navigateTo('home')" class="brand-logo text-2xl sm:text-3xl flex items-baseline focus:outline-none group shrink-0">
-        <span class="font-bold text-white tracking-tight">Senor</span><span class="font-normal text-zinc-300">Lab</span>
-        <span class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E5B842] ml-1 mb-0.5 transition-transform duration-200 group-hover:scale-125"></span>
-      </button>
+      <!-- Logotipo com gatilho oculto de 5 cliques no ponto dourado para Administração -->
+      <div class="brand-logo text-2xl sm:text-3xl flex items-baseline group shrink-0 select-none">
+        <button type="button" onclick="navigateTo('home')" class="focus:outline-none">
+          <span class="font-bold text-white tracking-tight">Senor</span><span class="font-normal text-zinc-300">Lab</span>
+        </button>
+        <span id="secret-gold-dot" onclick="handleSecretAdminTrigger(event)" title=""
+              class="inline-block w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#E5B842] ml-1 mb-0.5 cursor-pointer transition-transform duration-200 group-hover:scale-125"></span>
+      </div>
 
       <!-- Navegação Desktop -->
       <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium">
@@ -132,18 +154,25 @@
         </button>
       </nav>
 
-      <!-- Controles à Direita: Sino + Perfil Minimalista + Menu Mobile -->
+      <!-- Controles à Direita: Sino Categorizado + Perfil Minimalista (Cliente) + Menu Mobile -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Botão Notificações / Status -->
-        <button type="button" onclick="handlePortalShortcut('pagamentos')" aria-label="Notificações e Faturas" title="Notificações e Faturas"
-                class="relative w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors focus:outline-none">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-          </svg>
-          <span id="notif-dot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-[#E5B842]"></span>
-        </button>
+        <!-- Central de Notificações Categorizada -->
+        <div class="relative" id="notif-menu-wrapper">
+          <button type="button" onclick="toggleNotifPopover()" id="notif-trigger-btn" aria-label="Notificações e Faturas" title="Central de Notificações"
+                  class="relative w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-colors focus:outline-none">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span id="notif-dot" class="hidden absolute top-1.5 right-2 w-2 h-2 rounded-full bg-[#E5B842]"></span>
+          </button>
 
-        <!-- Botão Minimalista de Perfil / Visitante -->
+          <!-- Popover Sólido da Central de Notificações -->
+          <div id="notif-popover" class="hidden fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto mt-2.5 sm:w-96 rounded-2xl bg-[#0D131D] text-white border border-zinc-700 shadow-2xl z-50 page-fade overflow-hidden">
+            <div id="notif-popover-content"></div>
+          </div>
+        </div>
+
+        <!-- Botão Minimalista de Perfil / Visitante (Exclusivo para Clientes) -->
         <div class="relative" id="account-menu-wrapper">
           <button type="button" onclick="toggleAccountPopover()" id="account-trigger-btn" aria-expanded="false" aria-label="Conta do Cliente"
                   class="flex items-center gap-1.5 pl-1 pr-1.5 py-1 rounded-full hover:bg-white/10 transition-colors focus:outline-none">
@@ -158,7 +187,7 @@
           </button>
 
           <!-- Dropdown Minimalista Estilo Visitante / Conta Conectada -->
-          <div id="account-popover" class="hidden absolute right-0 mt-2.5 w-72 rounded-2xl bg-[#0D131D]/95 backdrop-blur-md text-white border border-white/15 shadow-2xl p-4 z-50 page-fade">
+          <div id="account-popover" class="hidden absolute right-0 mt-2.5 w-72 rounded-2xl bg-[#0D131D] text-white border border-zinc-700 shadow-2xl p-4 z-50 page-fade">
             <div id="account-popover-content"></div>
           </div>
         </div>
@@ -200,7 +229,9 @@
     </div>
   </header>
 
-  <!-- MODAL DE AUTENTICAÇÃO -->
+  <!-- ===================================================================== -->
+  <!-- CAIXA 1: MODAL EXCLUSIVO DO CLIENTE (BONEQUINHO)                      -->
+  <!-- ===================================================================== -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white text-[#111318] rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-zinc-200 relative page-fade max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeAuthModal()" aria-label="Fechar janela de login" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold">
@@ -212,68 +243,239 @@
           <span class="font-bold text-[#111318]">Senor</span><span class="font-normal text-zinc-500">Lab</span>
           <span class="inline-block w-2 h-2 rounded-full bg-[#E5B842] ml-1"></span>
         </div>
-        <p class="text-xs text-zinc-500">Portal do Cliente &amp; Gestão de Serviços</p>
+        <p class="text-xs text-zinc-500">Portal Exclusivo do Cliente (Pessoa Física &amp; Empresa)</p>
       </div>
 
-      <div class="space-y-2.5 mb-5">
-        <button type="button" onclick="loginWithSocial('Google')" class="w-full bg-white hover:bg-zinc-50 active:bg-zinc-100 text-[#111318] border border-zinc-300 font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
-          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
-            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-          </svg>
-          <span>Continuar com Google</span>
-        </button>
+      <div id="client-auth-alert" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
 
-        <button type="button" onclick="loginWithSocial('Apple / iCloud')" class="w-full bg-[#111318] hover:bg-black active:bg-black text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-          </svg>
-          <span>Continuar com Apple / iCloud</span>
-        </button>
+      <!-- ETAPA DE CONCLUSÃO PF / CNPJ APÓS LOGIN SOCIAL -->
+      <div id="social-complete-box" class="hidden space-y-4">
+        <div class="bg-[#F4F5F7] border border-zinc-200 rounded-xl p-3.5">
+          <p class="text-xs font-bold text-[#111318]" id="social-complete-title">Concluir Cadastro</p>
+          <p class="text-[11px] text-zinc-500 mt-0.5">Informe se seu cadastro é Pessoa Física (CPF) ou Empresa (CNPJ):</p>
+        </div>
 
-        <button type="button" onclick="loginWithSocial('Facebook')" class="w-full bg-[#1877F2] hover:bg-[#166FE5] active:bg-[#166FE5] text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
-          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
-          </svg>
-          <span>Continuar com Facebook</span>
-        </button>
+        <form onsubmit="handleSocialProfileComplete(event)" class="space-y-3.5">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="social-btn-pf" onclick="setPersonType('social', 'PF')"
+                    class="py-2 px-3 rounded-lg text-xs font-bold border border-[#4682B4] bg-[#4682B4] text-white">
+              Pessoa Física (CPF)
+            </button>
+            <button type="button" id="social-btn-pj" onclick="setPersonType('social', 'PJ')"
+                    class="py-2 px-3 rounded-lg text-xs font-bold border border-zinc-300 bg-[#F4F5F7] text-zinc-700">
+              Empresa (CNPJ)
+            </button>
+          </div>
+
+          <div>
+            <label id="social-doc-label" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">CPF *</label>
+            <input type="text" id="social-doc-input" required maxlength="18" oninput="applyPersonDocMask(this, 'social')" placeholder="000.000.000-00"
+                   class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-[#4682B4]" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">Nome Completo ou Razão Social *</label>
+            <input type="text" id="social-name-input" required
+                   class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4682B4]" />
+          </div>
+
+          <button type="submit" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-sm py-3 rounded-xl transition-colors shadow-md">
+            Concluir Cadastro e Entrar →
+          </button>
+        </form>
       </div>
 
-      <div class="relative flex py-2 items-center mb-4">
-        <div class="grow border-t border-zinc-200"></div>
-        <span class="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">ou com seu e-mail</span>
-        <div class="grow border-t border-zinc-200"></div>
+      <!-- FLUXO NORMAL DE LOGIN / CADASTRO DO CLIENTE -->
+      <div id="client-main-auth-box">
+        <div class="space-y-2.5 mb-5">
+          <button type="button" onclick="loginWithSocial('Google')" class="w-full bg-white hover:bg-zinc-50 active:bg-zinc-100 text-[#111318] border border-zinc-300 font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Continuar com Google</span>
+          </button>
+
+          <button type="button" onclick="loginWithSocial('Apple / iCloud')" class="w-full bg-[#111318] hover:bg-black active:bg-black text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+            <span>Continuar com Apple / iCloud</span>
+          </button>
+
+          <button type="button" onclick="loginWithSocial('Facebook')" class="w-full bg-[#1877F2] hover:bg-[#166FE5] active:bg-[#166FE5] text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2.5 shadow-2xs">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+            </svg>
+            <span>Continuar com Facebook</span>
+          </button>
+        </div>
+
+        <div class="relative flex py-2 items-center mb-4">
+          <div class="grow border-t border-zinc-200"></div>
+          <span class="shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-zinc-400">ou com seu e-mail</span>
+          <div class="grow border-t border-zinc-200"></div>
+        </div>
+
+        <div id="client-tabs-bar" class="grid grid-cols-2 bg-[#F4F5F7] p-1 rounded-xl mb-4 border border-zinc-200">
+          <button type="button" onclick="switchAuthTab('login')" id="tab-auth-login" class="py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors">
+            Entrar
+          </button>
+          <button type="button" onclick="switchAuthTab('register')" id="tab-auth-register" class="py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors">
+            Criar Conta
+          </button>
+        </div>
+
+        <!-- Formulário Login / Cadastro Cliente -->
+        <form id="client-main-form" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+          <div id="register-extra-fields" class="hidden space-y-3.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1.5">Tipo de Cadastro *</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="reg-btn-pf" onclick="setPersonType('reg', 'PF')"
+                        class="py-2 px-3 rounded-lg text-xs font-bold border border-[#4682B4] bg-[#4682B4] text-white transition-colors">
+                  Pessoa Física (CPF)
+                </button>
+                <button type="button" id="reg-btn-pj" onclick="setPersonType('reg', 'PJ')"
+                        class="py-2 px-3 rounded-lg text-xs font-bold border border-zinc-300 bg-[#F4F5F7] text-zinc-700 transition-colors">
+                  Empresa (CNPJ)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label id="reg-name-label" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">Nome Completo *</label>
+              <input type="text" id="auth-name" placeholder="Ex.: João Silva" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#4682B4]" />
+            </div>
+
+            <div>
+              <label id="reg-doc-label" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">CPF *</label>
+              <input type="text" id="auth-doc" maxlength="18" oninput="applyPersonDocMask(this, 'reg')" placeholder="000.000.000-00" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm font-mono focus:outline-none focus:border-[#4682B4]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">E-mail *</label>
+            <input type="email" id="auth-email" required placeholder="seuemail@empresa.com.br" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#4682B4]" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700">Senha *</label>
+              <button type="button" id="client-forgot-link" onclick="switchAuthTab('recover')" class="text-[11px] font-bold text-[#4682B4] hover:underline">
+                Esqueci minha senha
+              </button>
+            </div>
+            <input type="password" id="auth-password" required minlength="8" placeholder="Mínimo 8 caracteres" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#4682B4]" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-sm py-3 rounded-xl transition-colors shadow-md">
+            Acessar Minha Conta →
+          </button>
+        </form>
+
+        <!-- Formulário Recuperar Senha do Cliente -->
+        <form id="client-recover-form" onsubmit="handleClientRecoverSubmit(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">E-mail Cadastrado *</label>
+            <input type="email" id="rec-client-email" required placeholder="seuemail@empresa.com.br" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4682B4]" />
+          </div>
+
+          <div id="rec-client-step2" class="hidden space-y-3">
+            <div id="rec-client-code-banner" class="bg-sky-50 border border-sky-200 text-sky-900 rounded-lg p-2.5 text-xs font-mono"></div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">Código de 6 dígitos *</label>
+              <input type="text" id="rec-client-code" maxlength="6" placeholder="000000" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">Nova Senha (mín. 8 caracteres) *</label>
+              <input type="password" id="rec-client-newpass" minlength="8" placeholder="Nova senha segura" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" id="rec-client-btn" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-sm py-3 rounded-xl transition-colors">
+            Gerar Código de Recuperação →
+          </button>
+
+          <button type="button" onclick="switchAuthTab('login')" class="w-full text-xs font-bold text-zinc-500 hover:text-[#111318] py-1">
+            ← Voltar ao Login
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CAIXA 2: MODAL EXCLUSIVO DO ADMINISTRADOR (5 CLIQUES NO PONTO DOURADO) -->
+  <!-- ===================================================================== -->
+  <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#111318] text-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-zinc-700 relative page-fade">
+      <button type="button" onclick="closeAdminAuthModal()" aria-label="Fechar janela administrativa" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-zinc-300 font-bold">
+        ✕
+      </button>
+
+      <div class="mb-5 pb-4 border-b border-white/10">
+        <span class="inline-block bg-[#E5B842] text-[#111318] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mb-2">
+          ACESSO RESTRITO · ADMINISTRAÇÃO
+        </span>
+        <div class="brand-logo text-2xl flex items-baseline">
+          <span class="font-bold text-white">Senor</span><span class="font-normal text-zinc-300">Lab</span>
+          <span class="inline-block w-2 h-2 rounded-full bg-[#E5B842] ml-1"></span>
+        </div>
+        <p class="text-xs text-zinc-400 mt-1">Autenticação exclusiva para gestão operacional e financeira.</p>
       </div>
 
-      <div class="grid grid-cols-2 bg-[#F4F5F7] p-1 rounded-xl mb-4 border border-zinc-200">
-        <button type="button" onclick="switchAuthTab('login')" id="tab-auth-login" class="py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors">
-          Entrar
-        </button>
-        <button type="button" onclick="switchAuthTab('register')" id="tab-auth-register" class="py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors">
-          Criar Conta
-        </button>
-      </div>
+      <div id="admin-auth-alert" class="hidden mb-4 rounded-xl p-3 text-xs font-semibold"></div>
 
-      <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
-        <div id="register-name-field" class="hidden">
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">Nome Completo ou Empresa *</label>
-          <input type="text" id="auth-name" placeholder="Ex.: Clínica Vida / João Silva" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#4682B4]" />
+      <form id="admin-login-form" onsubmit="handleAdminLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-300 mb-1">E-mail Administrativo *</label>
+          <input type="email" id="admin-login-email" required value="contato@senorlab.com.br"
+                 class="w-full bg-[#1A1E26] border border-zinc-700 text-white rounded-lg px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-[#E5B842]" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">E-mail *</label>
-          <input type="email" id="auth-email" required placeholder="seuemail@empresa.com.br" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#4682B4]" />
+          <div class="flex items-center justify-between mb-1">
+            <label id="admin-pass-label" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-300">Senha Administrativa *</label>
+            <button type="button" onclick="toggleAdminRecoverPanel(true)" class="text-[11px] font-bold text-[#E5B842] hover:underline">
+              Redefinir senha
+            </button>
+          </div>
+          <input type="password" id="admin-login-password" required minlength="8" placeholder="Digite sua senha de administrador"
+                 class="w-full bg-[#1A1E26] border border-zinc-700 text-white rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#E5B842]" />
+          <p id="admin-first-setup-hint" class="hidden text-[11px] text-[#E5B842] mt-1.5">
+            Primeiro acesso detectado: defina acima a senha oficial (mín. 8 caracteres) que ficará vinculada à conta contato@senorlab.com.br.
+          </p>
+        </div>
+
+        <button type="submit" id="admin-login-submit-btn" class="w-full bg-[#E5B842] hover:bg-amber-300 text-[#111318] font-extrabold text-sm py-3 rounded-xl transition-colors shadow-md">
+          Entrar no Painel Administrativo →
+        </button>
+      </form>
+
+      <form id="admin-recover-form" onsubmit="handleAdminRecoverSubmit(event)" class="hidden space-y-3.5">
+        <div id="admin-rec-code-banner" class="bg-amber-500/15 border border-amber-400/40 text-amber-200 rounded-lg p-2.5 text-xs font-mono"></div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-300 mb-1">Código de Segurança *</label>
+          <input type="text" id="admin-rec-code" required maxlength="6" placeholder="000000"
+                 class="w-full bg-[#1A1E26] border border-zinc-700 text-white rounded-lg px-3.5 py-2.5 text-sm font-mono tracking-widest focus:outline-none focus:border-[#E5B842]" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-700 mb-1">Senha *</label>
-          <input type="password" id="auth-password" required placeholder="••••••••" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-base sm:text-sm focus:outline-none focus:border-[#4682B4]" />
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-300 mb-1">Nova Senha Administrativa (mín. 8 caracteres) *</label>
+          <input type="password" id="admin-rec-newpass" required minlength="8" placeholder="Nova senha mestre"
+                 class="w-full bg-[#1A1E26] border border-zinc-700 text-white rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#E5B842]" />
         </div>
 
-        <button type="submit" id="auth-submit-btn" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-sm py-3 rounded-xl transition-colors shadow-md">
-          Acessar Minha Conta →
+        <button type="submit" class="w-full bg-[#E5B842] hover:bg-amber-300 text-[#111318] font-extrabold text-sm py-3 rounded-xl transition-colors">
+          Salvar Nova Senha Admin →
+        </button>
+
+        <button type="button" onclick="toggleAdminRecoverPanel(false)" class="w-full text-xs text-zinc-400 hover:text-white py-1">
+          ← Voltar
         </button>
       </form>
     </div>
@@ -281,7 +483,7 @@
 
   <!-- MODAL DE CHECKOUT PIX & CARTÃO DE CRÉDITO -->
   <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div id="payment-modal-content" class="bg-white text-[#111318] rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-zinc-200 relative page-fade"></div>
+    <div id="payment-modal-content" class="bg-white text-[#111318] rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-zinc-200 relative page-fade max-h-[92vh] overflow-y-auto"></div>
   </div>
 
   <!-- CONTEÚDO PRINCIPAL (NAVEGAÇÃO NA MESMA ABA) -->
@@ -382,12 +584,102 @@
       © 2026 SenorLab. Engenharia de Software &amp; Produtos Digitais. Todos os direitos reservados.
     </div>
   </footer>
+
   <script>
     const WHATSAPP_NUMBER = "5521999999999";
+    const ADMIN_EMAIL = "contato@senorlab.com.br";
+    const STORAGE_KEYS = {
+      USERS: "senorlab_prod_users_v1",
+      ADMIN: "senorlab_prod_admin_v1",
+      INVOICES: "senorlab_prod_invoices_v1",
+      TICKETS: "senorlab_prod_tickets_v1",
+      NOTIFS: "senorlab_prod_notifs_v1",
+      SESSION: "senorlab_prod_session_v1"
+    };
 
     function getWhatsAppUrl(customMessage = "Olá! Vim pelo site da SenorLab. e gostaria de um orçamento.") {
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(customMessage)}`;
     }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function sha256Hash(text) {
+      const salted = "SENORLAB_PROD_2026::" + text;
+      if (window.crypto && window.crypto.subtle) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(salted);
+        const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 0;
+      for (let i = 0; i < salted.length; i++) {
+        h = ((h << 5) - h) + salted.charCodeAt(i);
+        h |= 0;
+      }
+      return "fb_" + Math.abs(h).toString(16);
+    }
+
+    function loadStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStore(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    // Banco Real (Zero Dados Fictícios)
+    let REAL_USERS = loadStore(STORAGE_KEYS.USERS, []);
+    let REAL_ADMIN = loadStore(STORAGE_KEYS.ADMIN, null);
+    let REAL_INVOICES = loadStore(STORAGE_KEYS.INVOICES, []);
+    let REAL_TICKETS = loadStore(STORAGE_KEYS.TICKETS, []);
+    let REAL_NOTIFS = loadStore(STORAGE_KEYS.NOTIFS, []);
+    let currentUser = loadStore(STORAGE_KEYS.SESSION, null);
+
+    let authMode = 'login';
+    let activeClientTab = 'servicos';
+    let activeNotifFilter = 'todas';
+    let regPersonType = 'PF';
+    let socialPersonType = 'PF';
+    let pendingSocialUser = null;
+    let clientRecoverCode = null;
+    let adminRecoverCode = null;
+
+    // Gatilho Secreto Admin: 5 cliques no ponto dourado da logo ou Ctrl+Shift+L
+    let goldDotClicks = 0;
+    let goldDotTimer = null;
+
+    function handleSecretAdminTrigger(e) {
+      if (e) e.stopPropagation();
+      goldDotClicks++;
+      clearTimeout(goldDotTimer);
+      goldDotTimer = setTimeout(() => { goldDotClicks = 0; }, 2200);
+      if (goldDotClicks >= 5) {
+        goldDotClicks = 0;
+        openAdminAuthModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === 'L') {
+        e.preventDefault();
+        openAdminAuthModal();
+      }
+    });
 
     const HERO_SLIDES = [
       {
@@ -470,7 +762,7 @@
           "Painel de acompanhamento e testes completos antes de colocar no ar"
         ],
         steps: [
-          { num: "01", title: "Mapeamento do Atendimento", desc: " Levantamos as perguntas mais comuns, regras do negócio e o caminho ideal até o fechamento." },
+          { num: "01", title: "Mapeamento do Atendimento", desc: "Levantamos as perguntas mais comuns, regras do negócio e o caminho ideal até o fechamento." },
           { num: "02", title: "Construção & Integração", desc: "Configuramos o agente de IA, os gatilhos automáticos e a conexão com seu CRM ou WhatsApp." },
           { num: "03", title: "Validação & Ativação", desc: "Testamos cenários reais, ajustamos respostas e ativamos o fluxo com monitoramento inicial." }
         ],
@@ -736,74 +1028,13 @@
     let touchStartX = 0;
     let touchEndX = 0;
 
-    let currentUser = null;
-    let authMode = 'login';
-    let activeClientTab = 'servicos';
-
-    const DEMO_INVOICES = [
-      {
-        id: "FAT-2026-01",
-        clientName: "Clínica Vida & Saúde",
-        clientEmail: "cliente@senorlab.com.br",
-        service: "Automações & Agentes de IA",
-        description: "Agente WhatsApp 24/7 + agendamento integrado",
-        amount: 1200.00,
-        status: "PAGO",
-        method: "Pix Instantâneo",
-        date: "10/12/2026",
-        deliveryStatus: "Ativo e operando 24/7"
-      },
-      {
-        id: "FAT-2026-02",
-        clientName: "Clínica Vida & Saúde",
-        clientEmail: "cliente@senorlab.com.br",
-        service: "Criação de Sites & Landing Pages",
-        description: "Landing page de captação mobile + domínio SSL",
-        amount: 850.00,
-        status: "PENDENTE",
-        method: "Aguardando pagamento",
-        date: "14/12/2026",
-        deliveryStatus: "Em finalização · Aguardando quitação"
-      },
-      {
-        id: "FAT-2026-03",
-        clientName: "Imobiliária Horizonte",
-        clientEmail: "contato@horizonte.com.br",
-        service: "Vendas & Implantação de CRM",
-        description: "Funil comercial + integração de leads do WhatsApp",
-        amount: 1450.00,
-        status: "PENDENTE",
-        method: "Aguardando pagamento",
-        date: "15/12/2026",
-        deliveryStatus: "Proposta aprovada"
-      }
-    ];
-
-    const DEMO_TICKETS = [
-      {
-        id: "CH-104",
-        clientName: "Clínica Vida & Saúde",
-        clientEmail: "cliente@senorlab.com.br",
-        service: "Automações & Agentes de IA",
-        subject: "Ajustar mensagem de boas-vindas para convênios odontológicos",
-        status: "CONCLUÍDO",
-        date: "12/12/2026",
-        reply: "Fluxo atualizado e testado no WhatsApp da recepção."
-      },
-      {
-        id: "CH-115",
-        clientName: "Clínica Vida & Saúde",
-        clientEmail: "cliente@senorlab.com.br",
-        service: "Redes Wi-Fi & Roteadores",
-        subject: "Configurar rede separada para sala de espera dos pacientes",
-        status: "EM ANDAMENTO",
-        date: "15/12/2026",
-        reply: "Diagnóstico iniciado; agendamento técnico confirmado."
-      }
-    ];
-
     function formatBRL(value) {
-      return Number(value).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatDateNow() {
+      const d = new Date();
+      return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     }
 
     function getUserInitials(name) {
@@ -814,6 +1045,618 @@
         : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
+    // =====================================================================
+    // CONTROLE PF (CPF) / PJ (CNPJ)
+    // =====================================================================
+    function setPersonType(context, type) {
+      if (context === 'reg') {
+        regPersonType = type;
+        const btnPF = document.getElementById('reg-btn-pf');
+        const btnPJ = document.getElementById('reg-btn-pj');
+        const nameLabel = document.getElementById('reg-name-label');
+        const nameInput = document.getElementById('auth-name');
+        const docLabel = document.getElementById('reg-doc-label');
+        const docInput = document.getElementById('auth-doc');
+
+        if (type === 'PF') {
+          btnPF.className = "py-2 px-3 rounded-lg text-xs font-bold border border-[#4682B4] bg-[#4682B4] text-white transition-colors";
+          btnPJ.className = "py-2 px-3 rounded-lg text-xs font-bold border border-zinc-300 bg-[#F4F5F7] text-zinc-700 transition-colors";
+          nameLabel.textContent = "Nome Completo *";
+          nameInput.placeholder = "Ex.: João Silva";
+          docLabel.textContent = "CPF *";
+          docInput.placeholder = "000.000.000-00";
+        } else {
+          btnPJ.className = "py-2 px-3 rounded-lg text-xs font-bold border border-[#4682B4] bg-[#4682B4] text-white transition-colors";
+          btnPF.className = "py-2 px-3 rounded-lg text-xs font-bold border border-zinc-300 bg-[#F4F5F7] text-zinc-700 transition-colors";
+          nameLabel.textContent = "Razão Social ou Nome Fantasia *";
+          nameInput.placeholder = "Ex.: Clínica Vida Ltda.";
+          docLabel.textContent = "CNPJ *";
+          docInput.placeholder = "00.000.000/0000-00";
+        }
+        docInput.value = "";
+      } else {
+        socialPersonType = type;
+        const btnPF = document.getElementById('social-btn-pf');
+        const btnPJ = document.getElementById('social-btn-pj');
+        const docLabel = document.getElementById('social-doc-label');
+        const docInput = document.getElementById('social-doc-input');
+
+        if (type === 'PF') {
+          btnPF.className = "py-2 px-3 rounded-lg text-xs font-bold border border-[#4682B4] bg-[#4682B4] text-white";
+          btnPJ.className = "py-2 px-3 rounded-lg text-xs font-bold border border-zinc-300 bg-[#F4F5F7] text-zinc-700";
+          docLabel.textContent = "CPF *";
+          docInput.placeholder = "000.000.000-00";
+        } else {
+          btnPJ.className = "py-2 px-3 rounded-lg text-xs font-bold border border-[#4682B4] bg-[#4682B4] text-white";
+          btnPF.className = "py-2 px-3 rounded-lg text-xs font-bold border border-zinc-300 bg-[#F4F5F7] text-zinc-700";
+          docLabel.textContent = "CNPJ *";
+          docInput.placeholder = "00.000.000/0000-00";
+        }
+        docInput.value = "";
+      }
+    }
+
+    function applyPersonDocMask(input, context) {
+      const type = context === 'reg' ? regPersonType : socialPersonType;
+      let d = input.value.replace(/\D/g, '');
+      if (type === 'PF') {
+        d = d.slice(0, 11);
+        input.value = d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      } else {
+        d = d.slice(0, 14);
+        input.value = d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
+      }
+    }
+
+    function isValidPersonDoc(doc, type) {
+      const digits = doc.replace(/\D/g, '');
+      return type === 'PF' ? digits.length === 11 : digits.length === 14;
+    }
+
+    function showAlert(id, msg, isErr = true) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      if (id === 'admin-auth-alert') {
+        el.className = `mb-4 rounded-xl p-3 text-xs font-semibold ${isErr ? 'bg-rose-500/20 border border-rose-400/40 text-rose-200' : 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-200'}`;
+      } else {
+        el.className = `mb-4 rounded-xl p-3 text-xs font-semibold ${isErr ? 'bg-rose-50 border border-rose-200 text-rose-800' : 'bg-emerald-50 border border-emerald-200 text-emerald-800'}`;
+      }
+      el.classList.remove('hidden');
+    }
+
+    function hideAlert(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // =====================================================================
+    // CAIXA 1: MODAL EXCLUSIVO DO CLIENTE (BONEQUINHO)
+    // =====================================================================
+    function openAuthModal(defaultTab = 'login') {
+      closeAdminAuthModal();
+      closeAccountPopover();
+      closeNotifPopover();
+      hideAlert('client-auth-alert');
+      document.getElementById('social-complete-box').classList.add('hidden');
+      document.getElementById('client-main-auth-box').classList.remove('hidden');
+      authMode = defaultTab;
+      switchAuthTab(defaultTab);
+      const modal = document.getElementById('auth-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      authMode = tab;
+      hideAlert('client-auth-alert');
+      const tabsBar = document.getElementById('client-tabs-bar');
+      const tabLogin = document.getElementById('tab-auth-login');
+      const tabRegister = document.getElementById('tab-auth-register');
+      const mainForm = document.getElementById('client-main-form');
+      const recForm = document.getElementById('client-recover-form');
+      const extraFields = document.getElementById('register-extra-fields');
+      const forgotLink = document.getElementById('client-forgot-link');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      mainForm.classList.add('hidden');
+      recForm.classList.add('hidden');
+
+      if (tab === 'register') {
+        tabsBar.classList.remove('hidden');
+        mainForm.classList.remove('hidden');
+        tabRegister.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
+        tabLogin.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
+        extraFields.classList.remove('hidden');
+        forgotLink.classList.add('hidden');
+        document.getElementById('auth-name').required = true;
+        document.getElementById('auth-doc').required = true;
+        submitBtn.textContent = "Criar Conta & Acessar →";
+      } else if (tab === 'recover') {
+        tabsBar.classList.add('hidden');
+        clientRecoverCode = null;
+        document.getElementById('rec-client-step2').classList.add('hidden');
+        document.getElementById('rec-client-btn').textContent = "Gerar Código de Recuperação →";
+        recForm.classList.remove('hidden');
+      } else {
+        tabsBar.classList.remove('hidden');
+        mainForm.classList.remove('hidden');
+        tabLogin.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
+        tabRegister.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
+        extraFields.classList.add('hidden');
+        forgotLink.classList.remove('hidden');
+        document.getElementById('auth-name').required = false;
+        document.getElementById('auth-doc').required = false;
+        submitBtn.textContent = "Acessar Minha Conta →";
+      }
+    }
+
+    function loginWithSocial(providerName) {
+      hideAlert('client-auth-alert');
+      const typedEmail = window.prompt(`Autenticação ${providerName} — informe o e-mail da sua conta ${providerName}:`);
+      if (!typedEmail || !typedEmail.includes('@')) return;
+      const email = typedEmail.trim().toLowerCase();
+
+      if (email === ADMIN_EMAIL) {
+        showAlert('client-auth-alert', 'Este e-mail é reservado à administração.');
+        return;
+      }
+
+      const existing = REAL_USERS.find(u => u.email === email);
+      if (existing) {
+        setSession(existing);
+        closeAuthModal();
+        navigateTo('portal');
+        return;
+      }
+
+      pendingSocialUser = { email, provider: providerName };
+      document.getElementById('client-main-auth-box').classList.add('hidden');
+      document.getElementById('social-complete-box').classList.remove('hidden');
+      document.getElementById('social-complete-title').textContent = `Conta ${providerName}: ${email}`;
+      document.getElementById('social-name-input').value = email.split('@')[0];
+      setPersonType('social', 'PF');
+    }
+
+    function handleSocialProfileComplete(e) {
+      e.preventDefault();
+      if (!pendingSocialUser) return;
+      const name = document.getElementById('social-name-input').value.trim();
+      const doc = document.getElementById('social-doc-input').value.trim();
+
+      if (!isValidPersonDoc(doc, socialPersonType)) {
+        showAlert('client-auth-alert', socialPersonType === 'PF' ? 'Informe um CPF válido com 11 dígitos.' : 'Informe um CNPJ válido com 14 dígitos.');
+        return;
+      }
+
+      const newUser = {
+        id: 'CLI-' + Date.now(),
+        name,
+        company: socialPersonType === 'PJ' ? name : 'Pessoa Física',
+        personType: socialPersonType,
+        document: doc,
+        email: pendingSocialUser.email,
+        passwordHash: 'OAUTH_' + pendingSocialUser.provider,
+        role: 'client',
+        provider: pendingSocialUser.provider,
+        createdAt: formatDateNow()
+      };
+
+      REAL_USERS.push(newUser);
+      saveStore(STORAGE_KEYS.USERS, REAL_USERS);
+      pendingSocialUser = null;
+
+      pushNotif({
+        target: 'admin',
+        category: 'admin_cliente',
+        title: `Novo cadastro via ${newUser.provider} (${newUser.personType})`,
+        message: `${newUser.name} (${newUser.document}) criou conta no portal.`,
+        date: formatDateNow()
+      });
+
+      setSession(newUser);
+      closeAuthModal();
+      navigateTo('portal');
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      hideAlert('client-auth-alert');
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+
+      if (email === ADMIN_EMAIL) {
+        showAlert('client-auth-alert', 'Esta caixa é exclusiva para clientes. Utilize o acesso restrito da administração.');
+        return;
+      }
+
+      if (authMode === 'register') {
+        const customName = document.getElementById('auth-name').value.trim();
+        const doc = document.getElementById('auth-doc').value.trim();
+
+        if (!customName) {
+          showAlert('client-auth-alert', 'Informe seu nome completo ou razão social.');
+          return;
+        }
+        if (!isValidPersonDoc(doc, regPersonType)) {
+          showAlert('client-auth-alert', regPersonType === 'PF' ? 'Informe um CPF válido com 11 dígitos.' : 'Informe um CNPJ válido com 14 dígitos.');
+          return;
+        }
+        if (REAL_USERS.some(u => u.email === email)) {
+          showAlert('client-auth-alert', 'Este e-mail já está cadastrado. Use a aba Entrar.');
+          return;
+        }
+
+        const passwordHash = await sha256Hash(password);
+        const newUser = {
+          id: 'CLI-' + Date.now(),
+          name: customName,
+          company: regPersonType === 'PJ' ? customName : 'Pessoa Física',
+          personType: regPersonType,
+          document: doc,
+          email,
+          passwordHash,
+          role: 'client',
+          provider: 'E-mail e Senha',
+          createdAt: formatDateNow()
+        };
+
+        REAL_USERS.push(newUser);
+        saveStore(STORAGE_KEYS.USERS, REAL_USERS);
+
+        pushNotif({
+          target: 'admin',
+          category: 'admin_cliente',
+          title: `Novo cliente cadastrado (${newUser.personType})`,
+          message: `${newUser.name} (${newUser.document}) cadastrou-se no portal.`,
+          date: formatDateNow()
+        });
+
+        setSession(newUser);
+        closeAuthModal();
+        navigateTo('portal');
+        return;
+      }
+
+      // Login de Cliente Existente
+      const user = REAL_USERS.find(u => u.email === email);
+      if (!user) {
+        showAlert('client-auth-alert', 'E-mail não cadastrado. Clique na aba "Criar Conta" para se cadastrar.');
+        return;
+      }
+
+      const passHash = await sha256Hash(password);
+      if (user.passwordHash !== passHash) {
+        showAlert('client-auth-alert', 'Senha incorreta. Tente novamente ou clique em "Esqueci minha senha".');
+        return;
+      }
+
+      setSession(user);
+      closeAuthModal();
+      navigateTo('portal');
+    }
+
+    async function handleClientRecoverSubmit(e) {
+      e.preventDefault();
+      hideAlert('client-auth-alert');
+      const email = document.getElementById('rec-client-email').value.trim().toLowerCase();
+      const user = REAL_USERS.find(u => u.email === email);
+      if (!user) {
+        showAlert('client-auth-alert', 'Nenhuma conta de cliente encontrada com este e-mail.');
+        return;
+      }
+
+      if (!clientRecoverCode) {
+        clientRecoverCode = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('rec-client-step2').classList.remove('hidden');
+        document.getElementById('rec-client-code-banner').textContent = `Código de verificação gerado: ${clientRecoverCode}`;
+        document.getElementById('rec-client-btn').textContent = "Salvar Nova Senha →";
+        return;
+      }
+
+      const code = document.getElementById('rec-client-code').value.trim();
+      const newPass = document.getElementById('rec-client-newpass').value;
+      if (code !== clientRecoverCode) {
+        showAlert('client-auth-alert', 'Código de verificação inválido.');
+        return;
+      }
+      if (newPass.length < 8) {
+        showAlert('client-auth-alert', 'A nova senha deve ter no mínimo 8 caracteres.');
+        return;
+      }
+
+      user.passwordHash = await sha256Hash(newPass);
+      saveStore(STORAGE_KEYS.USERS, REAL_USERS);
+      clientRecoverCode = null;
+      switchAuthTab('login');
+      document.getElementById('auth-email').value = email;
+      showAlert('client-auth-alert', 'Senha atualizada com sucesso! Faça login abaixo.', false);
+    }
+
+    // =====================================================================
+    // CAIXA 2: MODAL EXCLUSIVO DO ADMINISTRADOR (PONTO DOURADO)
+    // =====================================================================
+    function openAdminAuthModal() {
+      closeAuthModal();
+      closeAccountPopover();
+      closeNotifPopover();
+      hideAlert('admin-auth-alert');
+      toggleAdminRecoverPanel(false);
+
+      const hint = document.getElementById('admin-first-setup-hint');
+      const label = document.getElementById('admin-pass-label');
+      const btn = document.getElementById('admin-login-submit-btn');
+
+      if (!REAL_ADMIN) {
+        hint.classList.remove('hidden');
+        label.textContent = "Defina a Senha Mestre do Administrador *";
+        btn.textContent = "Cadastrar Senha Admin & Entrar →";
+      } else {
+        hint.classList.add('hidden');
+        label.textContent = "Senha Administrativa *";
+        btn.textContent = "Entrar no Painel Administrativo →";
+      }
+
+      document.getElementById('admin-auth-modal').classList.remove('hidden');
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById('admin-auth-modal').classList.add('hidden');
+    }
+
+    function toggleAdminRecoverPanel(showRec) {
+      hideAlert('admin-auth-alert');
+      const loginForm = document.getElementById('admin-login-form');
+      const recForm = document.getElementById('admin-recover-form');
+
+      if (showRec) {
+        adminRecoverCode = String(Math.floor(100000 + Math.random() * 900000));
+        document.getElementById('admin-rec-code-banner').textContent = `Código de segurança admin: ${adminRecoverCode}`;
+        loginForm.classList.add('hidden');
+        recForm.classList.remove('hidden');
+      } else {
+        recForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+      }
+    }
+
+    async function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      hideAlert('admin-auth-alert');
+      const email = document.getElementById('admin-login-email').value.trim().toLowerCase();
+      const password = document.getElementById('admin-login-password').value;
+
+      if (email !== ADMIN_EMAIL) {
+        showAlert('admin-auth-alert', 'Acesso negado. Apenas contato@senorlab.com.br é autorizado neste painel.');
+        return;
+      }
+
+      const passHash = await sha256Hash(password);
+      if (!REAL_ADMIN) {
+        REAL_ADMIN = {
+          name: "Gestor SenorLab",
+          email: ADMIN_EMAIL,
+          company: "SenorLab Engenharia & Tecnologia",
+          passwordHash: passHash,
+          role: "admin",
+          provider: "Acesso Restrito"
+        };
+        saveStore(STORAGE_KEYS.ADMIN, REAL_ADMIN);
+      } else if (REAL_ADMIN.passwordHash !== passHash) {
+        showAlert('admin-auth-alert', 'Senha administrativa incorreta.');
+        return;
+      }
+
+      setSession({
+        name: "Gestor SenorLab",
+        email: ADMIN_EMAIL,
+        company: "SenorLab Engenharia & Tecnologia",
+        role: "admin",
+        provider: "Acesso Restrito"
+      });
+      document.getElementById('admin-login-password').value = "";
+      closeAdminAuthModal();
+      navigateTo('portal');
+    }
+
+    async function handleAdminRecoverSubmit(e) {
+      e.preventDefault();
+      hideAlert('admin-auth-alert');
+      const code = document.getElementById('admin-rec-code').value.trim();
+      const newPass = document.getElementById('admin-rec-newpass').value;
+
+      if (code !== adminRecoverCode) {
+        showAlert('admin-auth-alert', 'Código de segurança inválido.');
+        return;
+      }
+
+      const passHash = await sha256Hash(newPass);
+      REAL_ADMIN = {
+        name: "Gestor SenorLab",
+        email: ADMIN_EMAIL,
+        company: "SenorLab Engenharia & Tecnologia",
+        passwordHash: passHash,
+        role: "admin",
+        provider: "Acesso Restrito"
+      };
+      saveStore(STORAGE_KEYS.ADMIN, REAL_ADMIN);
+      adminRecoverCode = null;
+      toggleAdminRecoverPanel(false);
+      showAlert('admin-auth-alert', 'Senha administrativa redefinida com sucesso.', false);
+    }
+
+    function setSession(userObj) {
+      currentUser = userObj;
+      activeClientTab = 'servicos';
+      saveStore(STORAGE_KEYS.SESSION, currentUser);
+      updateHeaderAccountUI();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      activeClientTab = 'servicos';
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      closeAccountPopover();
+      closeNotifPopover();
+      updateHeaderAccountUI();
+      navigateTo('home');
+    }
+
+    // =====================================================================
+    // CENTRAL DE NOTIFICAÇÕES CATEGORIZADA
+    // =====================================================================
+    function pushNotif({ target, recipientEmail = null, category, title, message, date }) {
+      REAL_NOTIFS.unshift({
+        id: 'NTF-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        target,
+        recipientEmail,
+        category,
+        title,
+        message,
+        date,
+        read: false
+      });
+      saveStore(STORAGE_KEYS.NOTIFS, REAL_NOTIFS);
+      updateHeaderAccountUI();
+    }
+
+    function getMyNotifs() {
+      if (!currentUser) return [];
+      if (currentUser.role === 'admin') {
+        return REAL_NOTIFS.filter(n => n.target === 'admin');
+      }
+      return REAL_NOTIFS.filter(n => n.target === 'client' && n.recipientEmail === currentUser.email);
+    }
+
+    function toggleNotifPopover(forceClose = false) {
+      const pop = document.getElementById('notif-popover');
+      if (!pop) return;
+      const isOpen = !pop.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : !isOpen;
+      if (shouldOpen) {
+        closeAccountPopover();
+        toggleMobileMenu(true);
+        activeNotifFilter = 'todas';
+        renderNotifPopoverContent();
+        pop.classList.remove('hidden');
+      } else {
+        pop.classList.add('hidden');
+      }
+    }
+
+    function closeNotifPopover() {
+      toggleNotifPopover(true);
+    }
+
+    function setNotifFilter(cat) {
+      activeNotifFilter = cat;
+      renderNotifPopoverContent();
+    }
+
+    function markAllNotifsRead() {
+      getMyNotifs().forEach(n => { n.read = true; });
+      saveStore(STORAGE_KEYS.NOTIFS, REAL_NOTIFS);
+      updateHeaderAccountUI();
+      renderNotifPopoverContent();
+    }
+
+    function renderNotifPopoverContent() {
+      const box = document.getElementById('notif-popover-content');
+      if (!box) return;
+
+      if (!currentUser) {
+        box.innerHTML = `
+          <div class="p-4 border-b border-zinc-800">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-white">Central de Notificações</span>
+          </div>
+          <div class="p-5 text-center space-y-3">
+            <p class="text-xs text-zinc-300">Entre na Área do Cliente para acompanhar retornos técnicos, datas agendadas e serviços iniciados.</p>
+            <button type="button" onclick="closeNotifPopover(); openAuthModal('login');"
+                    class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white text-xs font-bold py-2.5 rounded-lg">
+              Entrar na Área do Cliente →
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const mine = getMyNotifs();
+      const isAdmin = currentUser.role === 'admin';
+      const tabs = isAdmin
+        ? [
+            { id: 'todas', label: 'Todas' },
+            { id: 'admin_solicitacao', label: 'Solicitações' },
+            { id: 'admin_pagamento', label: 'Pagamentos' },
+            { id: 'admin_cliente', label: 'Clientes' }
+          ]
+        : [
+            { id: 'todas', label: 'Todas' },
+            { id: 'servico_iniciado', label: 'Iniciados' },
+            { id: 'agendamento', label: 'Agendados' },
+            { id: 'retorno', label: 'Retornos' },
+            { id: 'pagamento', label: 'Faturas' }
+          ];
+
+      const filtered = activeNotifFilter === 'todas' ? mine : mine.filter(n => n.category === activeNotifFilter);
+
+      const catLabels = {
+        servico_iniciado: { label: 'SERVIÇO INICIADO', cls: 'bg-sky-500/20 text-sky-300 border-sky-400/30' },
+        servico_concluido: { label: 'CONCLUÍDO', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' },
+        agendamento: { label: 'DATA AGENDADA', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/30' },
+        retorno: { label: 'RETORNO TÉCNICO', cls: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30' },
+        pagamento: { label: 'FINANCEIRO', cls: 'bg-rose-500/20 text-rose-300 border-rose-400/30' },
+        admin_solicitacao: { label: 'NOVA SOLICITAÇÃO', cls: 'bg-sky-500/20 text-sky-300 border-sky-400/30' },
+        admin_pagamento: { label: 'PAGAMENTO CONFIRMADO', cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' },
+        admin_cliente: { label: 'NOVO CADASTRO', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/30' }
+      };
+
+      box.innerHTML = `
+        <div class="p-3.5 bg-[#151D2B] border-b border-zinc-800 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-white">
+              ${isAdmin ? 'Notificações Administrativas' : 'Central de Notificações'}
+            </p>
+            <p class="text-[10px] text-zinc-400">${mine.filter(n => !n.read).length} não lidas</p>
+          </div>
+          ${mine.length > 0 ? `<button type="button" onclick="markAllNotifsRead()" class="text-[11px] font-bold text-[#E5B842] hover:underline">Marcar lidas</button>` : ''}
+        </div>
+
+        <div class="px-3 py-2 bg-[#0D131D] border-b border-zinc-800 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          ${tabs.map(t => `
+            <button type="button" onclick="setNotifFilter('${t.id}')"
+                    class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full transition-colors ${activeNotifFilter === t.id ? 'bg-[#4682B4] text-white' : 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700'}">
+              ${t.label}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="max-h-80 overflow-y-auto divide-y divide-zinc-800/90">
+          ${filtered.length === 0 ? `
+            <div class="p-6 text-center text-xs text-zinc-400">Nenhuma notificação nesta categoria.</div>
+          ` : filtered.map(n => {
+            const meta = catLabels[n.category] || { label: 'AVISO', cls: 'bg-zinc-700 text-zinc-200 border-zinc-600' };
+            return `
+              <div class="p-3.5 ${n.read ? 'bg-[#0D131D]' : 'bg-[#141D2E]'}">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[9px] font-extrabold px-2 py-0.5 rounded border ${meta.cls}">${meta.label}</span>
+                  <span class="text-[10px] text-zinc-400">${escapeHTML(n.date)}</span>
+                </div>
+                <p class="text-xs font-bold text-white leading-snug">${escapeHTML(n.title)}</p>
+                <p class="text-[11px] text-zinc-300 mt-0.5 leading-relaxed">${escapeHTML(n.message)}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =====================================================================
+    // MENU DO BONEQUINHO (CLIENTE)
+    // =====================================================================
     function toggleAccountPopover(forceClose = false) {
       const popover = document.getElementById('account-popover');
       const chevron = document.getElementById('account-chevron');
@@ -824,6 +1667,7 @@
       const shouldOpen = forceClose ? false : !isOpen;
 
       if (shouldOpen) {
+        closeNotifPopover();
         toggleMobileMenu(true);
         renderAccountPopoverContent();
         popover.classList.remove('hidden');
@@ -846,149 +1690,48 @@
 
       if (!currentUser) {
         box.innerHTML = `
-          <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-            <span class="text-xs font-semibold text-zinc-200">Visitante</span>
-            <span class="text-[11px] text-zinc-400">Sem sessão</span>
+          <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+            <span class="text-xs font-semibold text-zinc-200">Área do Cliente</span>
+            <span class="text-[11px] text-zinc-400">Visitante</span>
           </div>
 
           <button type="button" onclick="closeAccountPopover(); openAuthModal('login');"
                   class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5 mb-2">
-            <span>Entrar ou Criar Conta</span>
+            <span>Entrar como Cliente</span>
             <span aria-hidden="true">→</span>
           </button>
 
-          <button type="button" onclick="closeAccountPopover(); quickDemoLogin('client');"
-                  class="w-full text-left text-xs text-zinc-300 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors flex items-center justify-between">
-            <span>Testar visão do Cliente</span>
-            <span class="text-[10px] text-[#E5B842] font-semibold">Demo</span>
-          </button>
-
-          <button type="button" onclick="closeAccountPopover(); quickDemoLogin('admin');"
-                  class="w-full text-left text-xs text-zinc-400 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors flex items-center justify-between">
-            <span>Painel Gestor SenorLab</span>
-            <span class="text-[10px] font-mono text-zinc-500">Admin</span>
+          <button type="button" onclick="closeAccountPopover(); openAuthModal('register');"
+                  class="w-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs py-2 px-3 rounded-lg transition-colors">
+            Criar Conta (CPF ou CNPJ)
           </button>
         `;
       } else {
         box.innerHTML = `
-          <div class="pb-3 mb-2.5 border-b border-white/10">
-            <p class="text-xs font-bold text-white truncate">${currentUser.name}</p>
-            <p class="text-[11px] text-zinc-400 truncate">${currentUser.email}</p>
+          <div class="pb-3 mb-2.5 border-b border-zinc-800">
+            <p class="text-xs font-bold text-white truncate">${escapeHTML(currentUser.name)}</p>
+            <p class="text-[11px] text-zinc-400 truncate">${escapeHTML(currentUser.email)}</p>
+            ${currentUser.document ? `<p class="text-[10px] font-mono text-[#E5B842] mt-1">${escapeHTML(currentUser.personType)}: ${escapeHTML(currentUser.document)}</p>` : ''}
           </div>
 
           <button type="button" onclick="closeAccountPopover(); handlePortalShortcut('servicos');"
-                  class="w-full text-left text-xs text-zinc-200 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors font-medium">
-            Meus Serviços &amp; Chamados
+                  class="w-full text-left text-xs text-zinc-200 hover:text-white hover:bg-zinc-800 px-2.5 py-2 rounded-lg transition-colors font-medium">
+            ${currentUser.role === 'admin' ? 'Painel Administrativo' : 'Meus Serviços & Chamados'}
           </button>
 
-          <button type="button" onclick="closeAccountPopover(); handlePortalShortcut('pagamentos');"
-                  class="w-full text-left text-xs text-zinc-200 hover:text-white hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors font-medium">
-            Pagamentos (Pix &amp; Cartão)
-          </button>
+          ${currentUser.role === 'client' ? `
+            <button type="button" onclick="closeAccountPopover(); handlePortalShortcut('pagamentos');"
+                    class="w-full text-left text-xs text-zinc-200 hover:text-white hover:bg-zinc-800 px-2.5 py-2 rounded-lg transition-colors font-medium">
+              Pagamentos (Pix &amp; Cartão)
+            </button>
+          ` : ''}
 
           <button type="button" onclick="closeAccountPopover(); logoutUser();"
-                  class="w-full text-left text-xs text-rose-300 hover:text-rose-200 hover:bg-white/5 px-2.5 py-2 rounded-lg transition-colors mt-1 pt-2 border-t border-white/10">
+                  class="w-full text-left text-xs text-rose-300 hover:text-rose-200 hover:bg-zinc-800 px-2.5 py-2 rounded-lg transition-colors mt-1 pt-2 border-t border-zinc-800">
             Sair da conta
           </button>
         `;
       }
-    }
-
-    function openAuthModal(defaultTab = 'login') {
-      authMode = defaultTab;
-      switchAuthTab(defaultTab);
-      const modal = document.getElementById('auth-modal');
-      if (modal) modal.classList.remove('hidden');
-    }
-
-    function closeAuthModal() {
-      const modal = document.getElementById('auth-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function switchAuthTab(tab) {
-      authMode = tab;
-      const tabLogin = document.getElementById('tab-auth-login');
-      const tabRegister = document.getElementById('tab-auth-register');
-      const nameField = document.getElementById('register-name-field');
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      if (tab === 'register') {
-        tabRegister.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
-        tabLogin.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
-        nameField.classList.remove('hidden');
-        submitBtn.textContent = "Criar Conta & Acessar →";
-      } else {
-        tabLogin.className = "py-2 rounded-lg text-xs font-bold bg-[#4682B4] text-white shadow-2xs transition-colors";
-        tabRegister.className = "py-2 rounded-lg text-xs font-bold text-zinc-600 hover:text-[#111318] transition-colors";
-        nameField.classList.add('hidden');
-        submitBtn.textContent = "Acessar Minha Conta →";
-      }
-    }
-
-    function quickDemoLogin(role) {
-      if (role === 'admin') {
-        currentUser = {
-          name: "Gestor SenorLab",
-          email: "contato@senorlab.com.br",
-          company: "SenorLab Engenharia & Tecnologia",
-          role: "admin",
-          provider: "Conta Corporativa"
-        };
-      } else {
-        currentUser = {
-          name: "Clínica Vida & Saúde",
-          email: "cliente@senorlab.com.br",
-          company: "Clínica Vida & Saúde Ltda.",
-          role: "client",
-          provider: "Portal do Cliente"
-        };
-      }
-      activeClientTab = 'servicos';
-      updateHeaderAccountUI();
-      navigateTo('portal');
-    }
-
-    function loginWithSocial(providerName) {
-      currentUser = {
-        name: "Cliente " + providerName,
-        email: "cliente." + providerName.toLowerCase().replace(/[^a-z]/g, '') + "@empresa.com.br",
-        company: "Empresa Conectada via " + providerName,
-        role: "client",
-        provider: providerName
-      };
-      activeClientTab = 'servicos';
-      closeAuthModal();
-      updateHeaderAccountUI();
-      navigateTo('portal');
-    }
-
-    function handleLoginSubmit(event) {
-      event.preventDefault();
-      const email = document.getElementById('auth-email').value.trim();
-      const customName = document.getElementById('auth-name').value.trim();
-      const isAdmin = email.toLowerCase() === 'contato@senorlab.com.br' || email.toLowerCase().includes('admin@senorlab');
-
-      currentUser = {
-        name: isAdmin ? "Gestor SenorLab" : (customName || email.split('@')[0]),
-        email: email,
-        company: isAdmin ? "SenorLab Engenharia & Tecnologia" : (customName || "Empresa Cliente"),
-        role: isAdmin ? "admin" : "client",
-        provider: "E-mail e Senha"
-      };
-
-      activeClientTab = 'servicos';
-      closeAuthModal();
-      updateHeaderAccountUI();
-      navigateTo('portal');
-    }
-
-    function logoutUser() {
-      currentUser = null;
-      activeClientTab = 'servicos';
-      closeAccountPopover();
-      updateHeaderAccountUI();
-      navigateTo('home');
     }
 
     function updateHeaderAccountUI() {
@@ -1006,7 +1749,11 @@
           avatarCircle.className = "w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4682B4] text-white border border-[#E5B842] flex items-center justify-center font-extrabold text-xs shadow-xs";
           avatarCircle.textContent = getUserInitials(currentUser.name);
         }
-        if (notifDot) notifDot.classList.remove('hidden');
+        const unread = getMyNotifs().filter(n => !n.read).length;
+        if (notifDot) {
+          if (unread > 0) notifDot.classList.remove('hidden');
+          else notifDot.classList.add('hidden');
+        }
       }
       renderAccountPopoverContent();
     }
@@ -1029,8 +1776,12 @@
         navigateTo('portal');
       }
     }
+
+    // =====================================================================
+    // CHECKOUT PIX & CARTÃO + OPERAÇÕES REAIS
+    // =====================================================================
     function openPaymentModal(invoiceId) {
-      const inv = DEMO_INVOICES.find(i => i.id === invoiceId);
+      const inv = REAL_INVOICES.find(i => i.id === invoiceId);
       if (!inv) return;
 
       const modal = document.getElementById('payment-modal');
@@ -1044,10 +1795,10 @@
                 class="absolute top-4 right-4 w-8 h-8 rounded-full bg-zinc-100 hover:bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold">✕</button>
 
         <span class="inline-block bg-[#E5B842] text-[#111318] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mb-2">
-          PAGAMENTO DA FATURA · ${inv.id}
+          PAGAMENTO DA FATURA · ${escapeHTML(inv.id)}
         </span>
-        <h3 class="text-lg font-extrabold text-[#111318] mb-1">${inv.service}</h3>
-        <p class="text-xs text-zinc-500 mb-4">${inv.description}</p>
+        <h3 class="text-lg font-extrabold text-[#111318] mb-1">${escapeHTML(inv.service)}</h3>
+        <p class="text-xs text-zinc-500 mb-4">${escapeHTML(inv.description)}</p>
 
         <div class="bg-[#F4F5F7] border border-zinc-200 rounded-xl p-4 flex items-center justify-between mb-5">
           <span class="text-xs font-semibold text-zinc-600">Valor a pagar:</span>
@@ -1078,13 +1829,13 @@
                    class="w-full bg-white border border-zinc-300 rounded-lg px-2.5 py-2 text-[11px] font-mono text-zinc-700 select-all" />
           </div>
 
-          <button type="button" onclick="confirmSimulatedPayment('${inv.id}', 'Pix Instantâneo')"
+          <button type="button" onclick="confirmRealPayment('${inv.id}', 'Pix Instantâneo')"
                   class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs sm:text-sm py-3 rounded-xl transition-colors shadow-sm">
-            Simular Confirmação de Pagamento Pix ✓
+            Confirmar Pagamento Pix ✓
           </button>
         </div>
 
-        <form id="pay-panel-card" onsubmit="event.preventDefault(); confirmSimulatedPayment('${inv.id}', 'Cartão de Crédito');" class="hidden space-y-3">
+        <form id="pay-panel-card" onsubmit="event.preventDefault(); confirmRealPayment('${inv.id}', 'Cartão de Crédito');" class="hidden space-y-3">
           <div>
             <label class="block text-[10px] font-bold uppercase text-zinc-600 mb-1">Número do Cartão</label>
             <input type="text" required placeholder="0000 0000 0000 0000"
@@ -1098,7 +1849,7 @@
             </div>
             <div>
               <label class="block text-[10px] font-bold uppercase text-zinc-600 mb-1">CVV</label>
-              <input type="text" required placeholder="123"
+              <input type="password" required placeholder="•••"
                      class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#4682B4]" />
             </div>
           </div>
@@ -1141,13 +1892,22 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    function confirmSimulatedPayment(invoiceId, methodLabel) {
-      const inv = DEMO_INVOICES.find(i => i.id === invoiceId);
+    function confirmRealPayment(invoiceId, methodLabel) {
+      const inv = REAL_INVOICES.find(i => i.id === invoiceId);
       if (inv) {
         inv.status = "PAGO";
         inv.method = methodLabel;
-        inv.date = "15/12/2026 (Hoje)";
+        inv.date = formatDateNow();
         inv.deliveryStatus = "Pagamento aprovado · Em execução";
+        saveStore(STORAGE_KEYS.INVOICES, REAL_INVOICES);
+
+        pushNotif({
+          target: 'admin',
+          category: 'admin_pagamento',
+          title: `Pagamento confirmado: ${formatBRL(inv.amount)}`,
+          message: `${inv.clientName} quitou a fatura ${inv.id} (${inv.service}) via ${methodLabel}.`,
+          date: formatDateNow()
+        });
       }
       closePaymentModal();
       activeClientTab = 'pagamentos';
@@ -1156,50 +1916,219 @@
 
     function handleNewClientTicket(event) {
       event.preventDefault();
+      if (!currentUser) return;
       const service = document.getElementById('ticket-service').value;
       const subject = document.getElementById('ticket-subject').value.trim();
       if (!subject) return;
 
-      DEMO_TICKETS.unshift({
-        id: `CH-${Math.floor(116 + Math.random() * 80)}`,
-        clientName: currentUser ? currentUser.name : "Cliente",
-        clientEmail: currentUser ? currentUser.email : "cliente@senorlab.com.br",
+      const newTicket = {
+        id: `OS-${Math.floor(1000 + Math.random() * 9000)}`,
+        clientName: currentUser.name,
+        clientEmail: currentUser.email,
+        clientDoc: `${currentUser.personType}: ${currentUser.document}`,
         service: service,
         subject: subject,
-        status: "ABERTO",
-        date: "15/12/2026 (Agora)",
+        scheduledDate: "",
+        status: "AGUARDANDO INÍCIO",
+        date: formatDateNow(),
         reply: "Solicitação registrada no painel SenorLab. Nossa equipe técnica já recebeu o alerta."
+      };
+
+      REAL_TICKETS.unshift(newTicket);
+      saveStore(STORAGE_KEYS.TICKETS, REAL_TICKETS);
+
+      pushNotif({
+        target: 'admin',
+        category: 'admin_solicitacao',
+        title: `Nova solicitação: ${service}`,
+        message: `${currentUser.name} (${currentUser.document}) abriu o pedido ${newTicket.id}.`,
+        date: formatDateNow()
       });
 
       activeClientTab = 'servicos';
       navigateTo('portal');
     }
 
+    function adminScheduleTicket(ticketId) {
+      const t = REAL_TICKETS.find(x => x.id === ticketId);
+      const input = document.getElementById(`sched-${ticketId}`);
+      if (!t || !input || !input.value.trim()) return;
+      t.scheduledDate = input.value.trim();
+      t.status = "AGENDADO";
+      saveStore(STORAGE_KEYS.TICKETS, REAL_TICKETS);
+
+      pushNotif({
+        target: 'client',
+        recipientEmail: t.clientEmail,
+        category: 'agendamento',
+        title: `Data agendada: ${t.service}`,
+        message: `Seu atendimento (${t.id}) foi agendado para ${t.scheduledDate}.`,
+        date: formatDateNow()
+      });
+      navigateTo('portal');
+    }
+
+    function adminStartTicket(ticketId) {
+      const t = REAL_TICKETS.find(x => x.id === ticketId);
+      if (!t) return;
+      t.status = "SERVIÇO INICIADO";
+      saveStore(STORAGE_KEYS.TICKETS, REAL_TICKETS);
+
+      pushNotif({
+        target: 'client',
+        recipientEmail: t.clientEmail,
+        category: 'servico_iniciado',
+        title: `Serviço iniciado: ${t.service}`,
+        message: `A equipe SenorLab. iniciou a execução da ordem ${t.id}.`,
+        date: formatDateNow()
+      });
+      navigateTo('portal');
+    }
+
+    function adminReplyTicket(ticketId) {
+      const t = REAL_TICKETS.find(x => x.id === ticketId);
+      const input = document.getElementById(`reply-${ticketId}`);
+      if (!t || !input || !input.value.trim()) return;
+      t.reply = input.value.trim();
+      saveStore(STORAGE_KEYS.TICKETS, REAL_TICKETS);
+
+      pushNotif({
+        target: 'client',
+        recipientEmail: t.clientEmail,
+        category: 'retorno',
+        title: `Retorno técnico em ${t.service}`,
+        message: t.reply,
+        date: formatDateNow()
+      });
+      navigateTo('portal');
+    }
+
+    function adminFinishTicket(ticketId) {
+      const t = REAL_TICKETS.find(x => x.id === ticketId);
+      if (!t) return;
+      t.status = "CONCLUÍDO";
+      saveStore(STORAGE_KEYS.TICKETS, REAL_TICKETS);
+
+      pushNotif({
+        target: 'client',
+        recipientEmail: t.clientEmail,
+        category: 'servico_concluido',
+        title: `Serviço concluído: ${t.service}`,
+        message: `A ordem ${t.id} foi concluída pela equipe SenorLab.`,
+        date: formatDateNow()
+      });
+      navigateTo('portal');
+    }
+
     function handleAdminCreateInvoice(event) {
       event.preventDefault();
-      const clientName = document.getElementById('adm-client-name').value.trim();
+      const clientEmail = document.getElementById('adm-client-email').value;
+      const clientObj = REAL_USERS.find(u => u.email === clientEmail);
       const service = document.getElementById('adm-service').value;
       const amount = parseFloat(document.getElementById('adm-amount').value);
       const desc = document.getElementById('adm-desc').value.trim() || "Serviço técnico sob medida";
 
-      if (!clientName || isNaN(amount)) return;
+      if (!clientObj || isNaN(amount)) return;
 
-      DEMO_INVOICES.unshift({
-        id: `FAT-2026-0${DEMO_INVOICES.length + 1}`,
-        clientName: clientName,
-        clientEmail: "cliente@empresa.com.br",
+      const inv = {
+        id: `FAT-${Math.floor(10000 + Math.random() * 90000)}`,
+        clientName: clientObj.name,
+        clientEmail: clientObj.email,
+        clientDoc: `${clientObj.personType}: ${clientObj.document}`,
         service: service,
         description: desc,
         amount: amount,
         status: "PENDENTE",
         method: "Aguardando pagamento",
-        date: "15/12/2026",
-        deliveryStatus: "Aguardando aprovação do cliente"
+        date: formatDateNow(),
+        deliveryStatus: "Aguardando pagamento do cliente"
+      };
+
+      REAL_INVOICES.unshift(inv);
+      saveStore(STORAGE_KEYS.INVOICES, REAL_INVOICES);
+
+      pushNotif({
+        target: 'client',
+        recipientEmail: clientObj.email,
+        category: 'pagamento',
+        title: `Nova fatura disponível (${formatBRL(amount)})`,
+        message: `Fatura ${inv.id} referente a ${service} liberada para pagamento via Pix ou Cartão.`,
+        date: formatDateNow()
       });
 
       navigateTo('portal');
     }
 
+    function printDocument(type, id) {
+      const sheet = document.getElementById('print-sheet');
+      if (!sheet) return;
+
+      if (type === 'invoice') {
+        const inv = REAL_INVOICES.find(i => i.id === id);
+        if (!inv) return;
+        sheet.innerHTML = `
+          <div style="font-family: Inter, sans-serif; max-width: 720px; margin: 0 auto; border: 1px solid #d4d4d8; border-radius: 12px; padding: 28px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111318; padding-bottom:16px; margin-bottom:20px;">
+              <div>
+                <strong style="font-size:24px; color:#111318;">SenorLab<span style="color:#E5B842;">.</span></strong>
+                <p style="font-size:12px; color:#52525b; margin:4px 0 0;">Engenharia de Software, Automação &amp; Infraestrutura · contato@senorlab.com.br</p>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:11px; font-weight:700; background:#F4F5F7; padding:4px 10px; border-radius:6px;">COMPROVANTE FINANCEIRO</span>
+                <p style="font-size:12px; font-family:monospace; margin:6px 0 0;">${escapeHTML(inv.id)}</p>
+              </div>
+            </div>
+            <div style="font-size:13px; line-height:1.7;">
+              <p><strong>Cliente:</strong> ${escapeHTML(inv.clientName)} (${escapeHTML(inv.clientDoc || '')})</p>
+              <p><strong>E-mail:</strong> ${escapeHTML(inv.clientEmail)}</p>
+              <p><strong>Serviço:</strong> ${escapeHTML(inv.service)}</p>
+              <p><strong>Descrição:</strong> ${escapeHTML(inv.description)}</p>
+              <p><strong>Status:</strong> ${escapeHTML(inv.status)}</p>
+              <p><strong>Forma de Pagamento:</strong> ${escapeHTML(inv.method)}</p>
+              <p><strong>Data:</strong> ${escapeHTML(inv.date)}</p>
+              <div style="margin-top:18px; padding:14px; background:#F4F5F7; border-radius:8px; display:flex; justify-content:space-between;">
+                <strong>VALOR TOTAL:</strong>
+                <strong style="font-size:18px; color:#4682B4;">${formatBRL(inv.amount)}</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const t = REAL_TICKETS.find(x => x.id === id);
+        if (!t) return;
+        sheet.innerHTML = `
+          <div style="font-family: Inter, sans-serif; max-width: 720px; margin: 0 auto; border: 1px solid #d4d4d8; border-radius: 12px; padding: 28px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #111318; padding-bottom:16px; margin-bottom:20px;">
+              <div>
+                <strong style="font-size:24px; color:#111318;">SenorLab<span style="color:#E5B842;">.</span></strong>
+                <p style="font-size:12px; color:#52525b; margin:4px 0 0;">Ordem de Serviço Técnico · contato@senorlab.com.br</p>
+              </div>
+              <div style="text-align:right;">
+                <span style="font-size:11px; font-weight:700; background:#F4F5F7; padding:4px 10px; border-radius:6px;">ORDEM DE SERVIÇO</span>
+                <p style="font-size:12px; font-family:monospace; margin:6px 0 0;">${escapeHTML(t.id)}</p>
+              </div>
+            </div>
+            <div style="font-size:13px; line-height:1.7;">
+              <p><strong>Cliente:</strong> ${escapeHTML(t.clientName)} (${escapeHTML(t.clientDoc || '')})</p>
+              <p><strong>Serviço:</strong> ${escapeHTML(t.service)}</p>
+              <p><strong>Status:</strong> ${escapeHTML(t.status)}</p>
+              ${t.scheduledDate ? `<p><strong>Data Agendada:</strong> ${escapeHTML(t.scheduledDate)}</p>` : ''}
+              <p><strong>Solicitação:</strong> ${escapeHTML(t.subject)}</p>
+              <p><strong>Retorno Técnico:</strong> ${escapeHTML(t.reply)}</p>
+              <p><strong>Abertura:</strong> ${escapeHTML(t.date)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      sheet.classList.remove('hidden');
+      window.print();
+      setTimeout(() => { sheet.classList.add('hidden'); }, 400);
+    }
+
+    // =====================================================================
+    // RENDERIZAÇÃO DO PORTAL (CLIENTE VS ADMIN)
+    // =====================================================================
     function renderPortalPage() {
       if (!currentUser) {
         openAuthModal('login');
@@ -1207,8 +2136,8 @@
       }
 
       if (currentUser.role === 'admin') {
-        const totalPaid = DEMO_INVOICES.filter(i => i.status === 'PAGO').reduce((acc, i) => acc + i.amount, 0);
-        const totalPending = DEMO_INVOICES.filter(i => i.status === 'PENDENTE').reduce((acc, i) => acc + i.amount, 0);
+        const totalPaid = REAL_INVOICES.filter(i => i.status === 'PAGO').reduce((acc, i) => acc + i.amount, 0);
+        const totalPending = REAL_INVOICES.filter(i => i.status === 'PENDENTE').reduce((acc, i) => acc + i.amount, 0);
 
         return `
           <div class="page-fade max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10">
@@ -1218,7 +2147,7 @@
                   PAINEL ADMINISTRATIVO · SENORLAB
                 </span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111318]">Gestão de Clientes, Receitas &amp; Chamados</h1>
-                <p class="text-xs sm:text-sm text-zinc-500 mt-1">Visão consolidada dos pagamentos confirmados via Pix/Cartão e solicitações abertas.</p>
+                <p class="text-xs sm:text-sm text-zinc-500 mt-1">Visão consolidada dos clientes cadastrados, agendamentos, pagamentos e solicitações.</p>
               </div>
               <button type="button" onclick="logoutUser()" class="self-start sm:self-auto text-xs font-bold bg-[#F4F5F7] hover:bg-zinc-200 text-zinc-700 px-4 py-2.5 rounded-lg">
                 Sair do Painel
@@ -1229,42 +2158,94 @@
               <div class="bg-[#111318] text-white rounded-2xl p-5 shadow-sm">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Receita Confirmada (Pix / Cartão)</p>
                 <p class="text-2xl sm:text-3xl font-extrabold text-[#E5B842] mt-1">${formatBRL(totalPaid)}</p>
-                <p class="text-xs text-zinc-400 mt-1">${DEMO_INVOICES.filter(i => i.status === 'PAGO').length} faturas quitadas</p>
+                <p class="text-xs text-zinc-400 mt-1">${REAL_INVOICES.filter(i => i.status === 'PAGO').length} faturas quitadas</p>
               </div>
               <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-2xs">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Cobranças em Aberto</p>
                 <p class="text-2xl sm:text-3xl font-extrabold text-[#4682B4] mt-1">${formatBRL(totalPending)}</p>
-                <p class="text-xs text-zinc-500 mt-1">${DEMO_INVOICES.filter(i => i.status === 'PENDENTE').length} aguardando pagamento</p>
+                <p class="text-xs text-zinc-500 mt-1">${REAL_INVOICES.filter(i => i.status === 'PENDENTE').length} aguardando pagamento</p>
               </div>
               <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-2xs">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Solicitações de Atendimento</p>
-                <p class="text-2xl sm:text-3xl font-extrabold text-[#111318] mt-1">${DEMO_TICKETS.length}</p>
-                <p class="text-xs text-zinc-500 mt-1">Chamados registrados pelos clientes</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Clientes &amp; Solicitações</p>
+                <p class="text-2xl sm:text-3xl font-extrabold text-[#111318] mt-1">${REAL_USERS.length} <span class="text-sm font-normal text-zinc-500">clientes</span> · ${REAL_TICKETS.length} <span class="text-sm font-normal text-zinc-500">pedidos</span></p>
+                <p class="text-xs text-zinc-500 mt-1">Cadastros reais PF e CNPJ</p>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-              <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
-                <h2 class="text-base sm:text-lg font-extrabold text-[#111318] mb-4">Controle de Pagamentos &amp; Faturas</h2>
-                <div class="space-y-3">
-                  ${DEMO_INVOICES.map(inv => `
-                    <div class="border border-zinc-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F4F5F7]/50">
-                      <div>
-                        <div class="flex items-center gap-2 mb-1">
-                          <span class="text-[11px] font-mono font-bold text-zinc-500">${inv.id}</span>
-                          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${inv.status === 'PAGO' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                            ${inv.status}
-                          </span>
+              <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+                  <h2 class="text-base sm:text-lg font-extrabold text-[#111318] mb-4">Solicitações &amp; Agendamentos</h2>
+                  ${REAL_TICKETS.length === 0 ? `
+                    <p class="text-xs text-zinc-500 bg-[#F4F5F7] rounded-xl p-4">Nenhuma solicitação aberta pelos clientes ainda.</p>
+                  ` : `
+                    <div class="space-y-4">
+                      ${REAL_TICKETS.map(t => `
+                        <div class="border border-zinc-200 rounded-xl p-4 bg-[#F4F5F7]/50 space-y-3">
+                          <div class="flex items-center justify-between gap-2">
+                            <div>
+                              <span class="font-bold text-xs text-[#4682B4]">${escapeHTML(t.id)} · ${escapeHTML(t.clientName)}</span>
+                              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-200 text-zinc-800 ml-1.5">${escapeHTML(t.status)}</span>
+                            </div>
+                            <button type="button" onclick="printDocument('ticket', '${t.id}')" class="text-xs font-bold bg-white hover:bg-zinc-100 border border-zinc-300 px-2.5 py-1 rounded-lg">
+                              🖨️ Imprimir
+                            </button>
+                          </div>
+                          <div>
+                            <p class="text-sm font-bold text-[#111318]">${escapeHTML(t.service)}</p>
+                            <p class="text-xs text-zinc-600 mt-0.5">${escapeHTML(t.subject)}</p>
+                            ${t.scheduledDate ? `<p class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded px-2.5 py-1 mt-2 inline-block">📅 Agendado: ${escapeHTML(t.scheduledDate)}</p>` : ''}
+                          </div>
+
+                          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-zinc-200">
+                            <div class="flex gap-1.5">
+                              <input type="text" id="sched-${t.id}" placeholder="Ex.: 22/12 às 14h" value="${escapeHTML(t.scheduledDate || '')}" class="w-full bg-white border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs" />
+                              <button type="button" onclick="adminScheduleTicket('${t.id}')" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">Agendar</button>
+                            </div>
+                            <div class="flex gap-1.5 justify-end">
+                              <button type="button" onclick="adminStartTicket('${t.id}')" class="bg-[#4682B4] hover:bg-[#36648B] text-white text-xs font-bold px-3 py-1.5 rounded-lg">▶ Iniciar</button>
+                              <button type="button" onclick="adminFinishTicket('${t.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">✓ Concluir</button>
+                            </div>
+                          </div>
+
+                          <div class="flex gap-1.5">
+                            <input type="text" id="reply-${t.id}" placeholder="Enviar retorno técnico para o cliente..." class="w-full bg-white border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs" />
+                            <button type="button" onclick="adminReplyTicket('${t.id}')" class="shrink-0 bg-[#111318] hover:bg-black text-white text-xs font-bold px-3 py-1.5 rounded-lg">Enviar Retorno</button>
+                          </div>
                         </div>
-                        <p class="text-sm font-bold text-[#111318]">${inv.clientName}</p>
-                        <p class="text-xs text-zinc-600">${inv.service} · <span class="text-zinc-400">${inv.method}</span></p>
-                      </div>
-                      <div class="text-left sm:text-right shrink-0">
-                        <p class="text-base font-extrabold text-[#111318]">${formatBRL(inv.amount)}</p>
-                        <p class="text-[11px] text-zinc-500">${inv.date}</p>
-                      </div>
+                      `).join('')}
                     </div>
-                  `).join('')}
+                  `}
+                </div>
+
+                <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+                  <h2 class="text-base sm:text-lg font-extrabold text-[#111318] mb-4">Controle de Pagamentos &amp; Faturas</h2>
+                  ${REAL_INVOICES.length === 0 ? `
+                    <p class="text-xs text-zinc-500 bg-[#F4F5F7] rounded-xl p-4">Nenhuma fatura lançada ainda.</p>
+                  ` : `
+                    <div class="space-y-3">
+                      ${REAL_INVOICES.map(inv => `
+                        <div class="border border-zinc-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F4F5F7]/50">
+                          <div>
+                            <div class="flex items-center gap-2 mb-1">
+                              <span class="text-[11px] font-mono font-bold text-zinc-500">${escapeHTML(inv.id)}</span>
+                              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${inv.status === 'PAGO' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${escapeHTML(inv.status)}
+                              </span>
+                            </div>
+                            <p class="text-sm font-bold text-[#111318]">${escapeHTML(inv.clientName)}</p>
+                            <p class="text-xs text-zinc-600">${escapeHTML(inv.service)} · <span class="text-zinc-400">${escapeHTML(inv.method)}</span></p>
+                          </div>
+                          <div class="flex items-center gap-3 shrink-0">
+                            <p class="text-base font-extrabold text-[#111318]">${formatBRL(inv.amount)}</p>
+                            <button type="button" onclick="printDocument('invoice', '${inv.id}')" class="text-xs font-bold bg-white hover:bg-zinc-100 border border-zinc-300 px-2.5 py-1.5 rounded-lg">
+                              🖨️ Imprimir
+                            </button>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `}
                 </div>
               </div>
 
@@ -1272,33 +2253,43 @@
                 <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
                   <h2 class="text-base font-extrabold text-[#111318] mb-1">Lançar Nova Cobrança para Cliente</h2>
                   <p class="text-xs text-zinc-500 mb-4">Gera fatura imediata com Pix e Cartão no portal do cliente.</p>
-                  <form onsubmit="handleAdminCreateInvoice(event)" class="space-y-3">
-                    <input type="text" id="adm-client-name" required placeholder="Nome do Cliente / Empresa" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm" />
-                    <select id="adm-service" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm">
-                      ${SERVICES_CATALOG.map(s => `<option value="${s.title}">${s.title}</option>`).join('')}
-                    </select>
-                    <input type="number" id="adm-amount" step="0.01" required placeholder="Valor em R$ (Ex.: 750.00)" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm" />
-                    <input type="text" id="adm-desc" placeholder="Descrição breve da entrega" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm" />
-                    <button type="submit" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs py-3 rounded-xl transition-colors">
-                      + Criar Fatura &amp; Liberar Checkout
-                    </button>
-                  </form>
+                  ${REAL_USERS.length === 0 ? `
+                    <p class="text-xs text-zinc-500 bg-[#F4F5F7] rounded-xl p-3.5">Aguardando cadastro de clientes para lançar faturas.</p>
+                  ` : `
+                    <form onsubmit="handleAdminCreateInvoice(event)" class="space-y-3">
+                      <select id="adm-client-email" required class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm">
+                        ${REAL_USERS.map(u => `<option value="${escapeHTML(u.email)}">${escapeHTML(u.name)} (${escapeHTML(u.personType)}: ${escapeHTML(u.document)})</option>`).join('')}
+                      </select>
+                      <select id="adm-service" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm">
+                        ${SERVICES_CATALOG.map(s => `<option value="${s.title}">${s.title}</option>`).join('')}
+                      </select>
+                      <input type="number" id="adm-amount" step="0.01" required placeholder="Valor em R$ (Ex.: 750.00)" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm" />
+                      <input type="text" id="adm-desc" placeholder="Descrição breve da entrega" class="w-full bg-[#F4F5F7] border border-zinc-300 rounded-lg px-3.5 py-2.5 text-sm" />
+                      <button type="submit" class="w-full bg-[#4682B4] hover:bg-[#36648B] text-white font-bold text-xs py-3 rounded-xl transition-colors">
+                        + Criar Fatura &amp; Liberar Checkout
+                      </button>
+                    </form>
+                  `}
                 </div>
 
                 <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
-                  <h2 class="text-base font-extrabold text-[#111318] mb-3">Solicitações Recentes</h2>
-                  <div class="space-y-3">
-                    ${DEMO_TICKETS.map(t => `
-                      <div class="border border-zinc-200 rounded-xl p-3.5 text-xs">
-                        <div class="flex items-center justify-between mb-1">
-                          <span class="font-bold text-[#4682B4]">${t.id} · ${t.clientName}</span>
-                          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-100 text-zinc-700">${t.status}</span>
+                  <h2 class="text-base font-extrabold text-[#111318] mb-3">Clientes Cadastrados (PF &amp; CNPJ)</h2>
+                  ${REAL_USERS.length === 0 ? `
+                    <p class="text-xs text-zinc-500">Nenhum cliente cadastrado ainda.</p>
+                  ` : `
+                    <div class="space-y-2.5">
+                      ${REAL_USERS.map(u => `
+                        <div class="border border-zinc-200 rounded-xl p-3 bg-[#F4F5F7]/50 text-xs">
+                          <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-[#111318]">${escapeHTML(u.name)}</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-[#4682B4]/15 text-[#4682B4]">${escapeHTML(u.personType)}</span>
+                          </div>
+                          <p class="font-mono text-zinc-700">${escapeHTML(u.document)}</p>
+                          <p class="text-zinc-500 mt-0.5">${escapeHTML(u.email)} · via ${escapeHTML(u.provider)}</p>
                         </div>
-                        <p class="font-bold text-[#111318]">${t.subject}</p>
-                        <p class="text-zinc-500 mt-1">${t.service} · ${t.date}</p>
-                      </div>
-                    `).join('')}
-                  </div>
+                      `).join('')}
+                    </div>
+                  `}
                 </div>
               </div>
             </div>
@@ -1306,7 +2297,8 @@
         `;
       }
 
-      const myInvoices = DEMO_INVOICES.slice(0, 2);
+      const myInvoices = REAL_INVOICES.filter(i => i.clientEmail === currentUser.email);
+      const myTickets = REAL_TICKETS.filter(t => t.clientEmail === currentUser.email);
       const myPaid = myInvoices.filter(i => i.status === 'PAGO').reduce((acc, i) => acc + i.amount, 0);
       const myPending = myInvoices.filter(i => i.status === 'PENDENTE').reduce((acc, i) => acc + i.amount, 0);
       const isServicosTab = activeClientTab === 'servicos';
@@ -1316,10 +2308,12 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-6">
             <div>
               <span class="inline-block bg-[#4682B4] text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded mb-1.5">
-                ÁREA EXCLUSIVA DO CLIENTE
+                ÁREA EXCLUSIVA DO CLIENTE · ${escapeHTML(currentUser.personType === 'PF' ? 'PESSOA FÍSICA' : 'PESSOA JURÍDICA')}
               </span>
-              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111318]">Olá, ${currentUser.name}</h1>
-              <p class="text-xs sm:text-sm text-zinc-500 mt-1">${currentUser.company} · ${currentUser.email}</p>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#111318]">Olá, ${escapeHTML(currentUser.name)}</h1>
+              <p class="text-xs sm:text-sm text-zinc-500 mt-1">
+                <span class="font-mono font-semibold text-zinc-700">${escapeHTML(currentUser.personType)}: ${escapeHTML(currentUser.document)}</span> · ${escapeHTML(currentUser.email)}
+              </p>
             </div>
             <div class="flex items-center gap-2.5">
               <button type="button" onclick="navigateTo('solucoes')" class="bg-[#4682B4] hover:bg-[#36648B] text-white text-xs font-bold px-4 py-2.5 rounded-lg">
@@ -1335,7 +2329,7 @@
             <button type="button" onclick="switchClientTab('servicos')"
                     class="flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${isServicosTab ? 'bg-[#4682B4] text-white shadow-sm' : 'text-zinc-600 hover:text-[#111318]'}">
               <span>Meus Serviços</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isServicosTab ? 'bg-white/20 text-white' : 'bg-zinc-200 text-zinc-700'}">${myInvoices.length}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isServicosTab ? 'bg-white/20 text-white' : 'bg-zinc-200 text-zinc-700'}">${myTickets.length}</span>
             </button>
 
             <button type="button" onclick="switchClientTab('pagamentos')"
@@ -1347,40 +2341,10 @@
 
           ${isServicosTab ? `
             <div class="space-y-8 page-fade">
-              <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-7 shadow-2xs">
-                <div class="mb-4">
-                  <h2 class="text-lg font-extrabold text-[#111318]">Serviços Contratados &amp; Andamento Técnico</h2>
-                  <p class="text-xs text-zinc-500 mt-0.5">Acompanhe o status operacional de cada projeto contratado com a SenorLab.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  ${myInvoices.map(srv => `
-                    <div class="border border-zinc-200 rounded-xl p-4 sm:p-5 bg-[#F4F5F7]/50 flex flex-col justify-between gap-4">
-                      <div>
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                          <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded ${srv.status === 'PAGO' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-900'}">
-                            ${srv.deliveryStatus}
-                          </span>
-                          <span class="text-[11px] font-mono text-zinc-400">${srv.id}</span>
-                        </div>
-                        <p class="text-base font-bold text-[#111318]">${srv.service}</p>
-                        <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${srv.description}</p>
-                      </div>
-                      <div class="pt-3 border-t border-zinc-200/70 flex items-center justify-between text-xs">
-                        <span class="text-zinc-500">Data: ${srv.date}</span>
-                        <button type="button" onclick="switchClientTab('pagamentos')" class="font-bold text-[#4682B4] hover:underline">
-                          Ver fatura →
-                        </button>
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
-              </div>
-
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-5 bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
                   <h2 class="text-base font-extrabold text-[#111318] mb-1">Abrir Solicitação de Atendimento</h2>
-                  <p class="text-xs text-zinc-500 mb-4">Envie um chamado técnico ou solicitação de ajuste direto para nossa equipe.</p>
+                  <p class="text-xs text-zinc-500 mb-4">Escolha o serviço e descreva o que precisa para iniciarmos o atendimento.</p>
                   <form onsubmit="handleNewClientTicket(event)" class="space-y-3">
                     <div>
                       <label class="block text-[11px] font-bold uppercase text-zinc-600 mb-1">Serviço Relacionado</label>
@@ -1399,77 +2363,87 @@
                 </div>
 
                 <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
-                  <h2 class="text-base font-extrabold text-[#111318] mb-4">Histórico de Atendimentos</h2>
-                  <div class="space-y-3">
-                    ${DEMO_TICKETS.slice(0, 2).map(t => `
-                      <div class="border border-zinc-200 rounded-xl p-4 bg-[#F4F5F7]/40">
-                        <div class="flex items-center justify-between gap-2 mb-1">
-                          <span class="text-xs font-mono font-bold text-[#4682B4]">${t.id} · ${t.service}</span>
-                          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${t.status === 'CONCLUÍDO' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-900'}">
-                            ${t.status}
-                          </span>
+                  <h2 class="text-base font-extrabold text-[#111318] mb-4">Meus Serviços &amp; Agendamentos</h2>
+                  ${myTickets.length === 0 ? `
+                    <p class="text-xs text-zinc-500 bg-[#F4F5F7] rounded-xl p-4">Você ainda não abriu nenhuma solicitação. Use o formulário ao lado para iniciar.</p>
+                  ` : `
+                    <div class="space-y-3">
+                      ${myTickets.map(t => `
+                        <div class="border border-zinc-200 rounded-xl p-4 bg-[#F4F5F7]/40 space-y-2">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-mono font-bold text-[#4682B4]">${escapeHTML(t.id)} · ${escapeHTML(t.service)}</span>
+                            <div class="flex items-center gap-2">
+                              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-sky-100 text-sky-900">
+                                ${escapeHTML(t.status)}
+                              </span>
+                              <button type="button" onclick="printDocument('ticket', '${t.id}')" class="text-[11px] font-bold bg-white border border-zinc-300 px-2 py-0.5 rounded">
+                                🖨️
+                              </button>
+                            </div>
+                          </div>
+                          <p class="text-sm font-bold text-[#111318]">${escapeHTML(t.subject)}</p>
+                          ${t.scheduledDate ? `<p class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded px-2.5 py-1 inline-block">📅 Agendado para: ${escapeHTML(t.scheduledDate)}</p>` : ''}
+                          <p class="text-xs text-zinc-600 bg-white border border-zinc-200 rounded-lg p-2.5">
+                            <strong class="text-[#111318]">Retorno SenorLab:</strong> ${escapeHTML(t.reply)}
+                          </p>
                         </div>
-                        <p class="text-sm font-bold text-[#111318]">${t.subject}</p>
-                        <p class="text-xs text-zinc-600 mt-1.5 bg-white border border-zinc-200 rounded-lg p-2.5">
-                          <strong class="text-[#111318]">Retorno SenorLab:</strong> ${t.reply}
-                        </p>
-                      </div>
-                    `).join('')}
-                  </div>
+                      `).join('')}
+                    </div>
+                  `}
                 </div>
               </div>
             </div>
           ` : `
             <div class="space-y-8 page-fade">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-2xs">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total Já Pago</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">${formatBRL(myPaid)}</p>
-                  <p class="text-xs text-zinc-500 mt-1">Pagamentos confirmados e quitados no sistema</p>
+              ${myPending > 0 ? `
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-center justify-between">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Saldo em Aberto</p>
+                    <p class="text-2xl font-extrabold text-[#111318] mt-0.5">${formatBRL(myPending)}</p>
+                    <p class="text-xs text-amber-900/80 mt-0.5">Disponível para quitação via Pix ou Cartão (este aviso desaparece após a quitação).</p>
+                  </div>
                 </div>
-                <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-2xs">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Saldo em Aberto</p>
-                  <p class="text-2xl sm:text-3xl font-extrabold text-[#4682B4] mt-1">${formatBRL(myPending)}</p>
-                  <p class="text-xs text-zinc-500 mt-1">Disponível para quitação via Pix ou Cartão</p>
-                </div>
-              </div>
+              ` : ''}
 
               <div class="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-7 shadow-2xs">
                 <div class="mb-4">
                   <h2 class="text-lg font-extrabold text-[#111318]">Faturas &amp; Comprovantes Financeiros</h2>
-                  <p class="text-xs text-zinc-500 mt-0.5">Visualize valores já pagos ou realize o pagamento de faturas em aberto.</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">Visualize valores já pagos, imprima recibos ou realize o pagamento de faturas em aberto.</p>
                 </div>
 
-                <div class="space-y-3.5">
-                  ${myInvoices.map(inv => `
-                    <div class="border border-zinc-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F4F5F7]/50">
-                      <div>
-                        <div class="flex items-center gap-2 mb-1">
-                          <span class="text-xs font-mono font-bold text-zinc-500">${inv.id}</span>
-                          <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${inv.status === 'PAGO' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-                            ${inv.status}
-                          </span>
-                          <span class="text-xs text-zinc-400">· ${inv.date}</span>
+                ${myInvoices.length === 0 ? `
+                  <p class="text-xs text-zinc-500 bg-[#F4F5F7] rounded-xl p-4">Nenhuma fatura emitida para sua conta até o momento.</p>
+                ` : `
+                  <div class="space-y-3.5">
+                    ${myInvoices.map(inv => `
+                      <div class="border border-zinc-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F4F5F7]/50">
+                        <div>
+                          <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-mono font-bold text-zinc-500">${escapeHTML(inv.id)}</span>
+                            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${inv.status === 'PAGO' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                              ${escapeHTML(inv.status)}
+                            </span>
+                            <span class="text-xs text-zinc-400">· ${escapeHTML(inv.date)}</span>
+                          </div>
+                          <p class="text-base font-bold text-[#111318]">${escapeHTML(inv.service)}</p>
+                          <p class="text-xs text-zinc-600 mt-0.5">${escapeHTML(inv.description)} (${escapeHTML(inv.method)})</p>
                         </div>
-                        <p class="text-base font-bold text-[#111318]">${inv.service}</p>
-                        <p class="text-xs text-zinc-600 mt-0.5">${inv.description} (${inv.method})</p>
-                      </div>
 
-                      <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-200">
-                        <span class="text-lg font-extrabold text-[#111318]">${formatBRL(inv.amount)}</span>
-                        ${inv.status === 'PENDENTE' ? `
-                          <button type="button" onclick="openPaymentModal('${inv.id}')" class="bg-[#4682B4] hover:bg-[#36648B] text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-sm transition-colors">
-                            Pagar (Pix / Cartão)
+                        <div class="flex items-center justify-between sm:justify-end gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-zinc-200">
+                          <span class="text-lg font-extrabold text-[#111318]">${formatBRL(inv.amount)}</span>
+                          <button type="button" onclick="printDocument('invoice', '${inv.id}')" class="text-xs font-bold bg-white hover:bg-zinc-100 border border-zinc-300 px-3 py-2 rounded-lg">
+                            🖨️ Imprimir
                           </button>
-                        ` : `
-                          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg">
-                            ✓ Recibo Quitado
-                          </span>
-                        `}
+                          ${inv.status === 'PENDENTE' ? `
+                            <button type="button" onclick="openPaymentModal('${inv.id}')" class="bg-[#4682B4] hover:bg-[#36648B] text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-sm transition-colors">
+                              Pagar (Pix / Cartão)
+                            </button>
+                          ` : ''}
+                        </div>
                       </div>
-                    </div>
-                  `).join('')}
-                </div>
+                    `).join('')}
+                  </div>
+                `}
               </div>
             </div>
           `}
@@ -1489,6 +2463,7 @@
 
       if (shouldOpen) {
         closeAccountPopover();
+        closeNotifPopover();
         drawer.classList.remove('hidden');
         btn.setAttribute('aria-expanded', 'true');
         iconOpen.classList.add('hidden');
@@ -2372,11 +3347,19 @@
       const service = document.getElementById('lead-service').value;
       const notes = document.getElementById('lead-notes').value.trim();
 
+      pushNotif({
+        target: 'admin',
+        category: 'admin_solicitacao',
+        title: `Novo pedido de diagnóstico: ${service}`,
+        message: `${name} (${company}) · WhatsApp: ${phone} — ${notes}`,
+        date: formatDateNow()
+      });
+
       const feedback = document.getElementById('proposal-feedback');
       feedback.classList.remove('hidden');
       feedback.innerHTML = `
-        <p class="font-bold text-base text-[#4682B4] mb-1">Solicitação registrada com sucesso, ${name}!</p>
-        <p class="mb-3 text-zinc-700">Preparamos o resumo do seu pedido para <strong>${service}</strong>. Clique abaixo para enviar direto no WhatsApp da SenorLab. e agilizar seu atendimento:</p>
+        <p class="font-bold text-base text-[#4682B4] mb-1">Solicitação registrada com sucesso, ${escapeHTML(name)}!</p>
+        <p class="mb-3 text-zinc-700">Preparamos o resumo do seu pedido para <strong>${escapeHTML(service)}</strong>. Clique abaixo para enviar direto no WhatsApp da SenorLab. e agilizar seu atendimento:</p>
         <a target="_blank" rel="noopener noreferrer"
            href="${getWhatsAppUrl(`Olá! Sou ${name} (${company}). Gostaria de proposta para: ${service}.\nDetalhes: ${notes}\nContato: ${phone}`)}"
            class="inline-flex items-center justify-center w-full sm:w-auto gap-2 bg-[#4682B4] hover:bg-[#36648B] text-white px-4 py-3 rounded-lg text-xs font-bold">
@@ -2395,6 +3378,7 @@
     function navigateTo(page) {
       toggleMobileMenu(true);
       closeAccountPopover();
+      closeNotifPopover();
       const root = document.getElementById('app-root');
       updateActiveNav(page === 'servico-detalhe' ? 'solucoes' : page);
 
@@ -2420,9 +3404,13 @@
     }
 
     document.addEventListener('click', (e) => {
-      const wrapper = document.getElementById('account-menu-wrapper');
-      if (wrapper && !wrapper.contains(e.target)) {
+      const accWrapper = document.getElementById('account-menu-wrapper');
+      if (accWrapper && !accWrapper.contains(e.target)) {
         closeAccountPopover();
+      }
+      const notifWrapper = document.getElementById('notif-menu-wrapper');
+      if (notifWrapper && !notifWrapper.contains(e.target)) {
+        closeNotifPopover();
       }
     });
 
